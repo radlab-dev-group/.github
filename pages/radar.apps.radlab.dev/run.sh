@@ -8,7 +8,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Wymagane zmienne środowiskowe (opcjonalne) ---
-export PORT="${PORT:-5100}"
+export PORT="${PORT:-5006}"
 export FLASK_DEBUG="${FLASK_DEBUG:-0}"
 export CONFIG_PATH="${CONFIG_PATH:-${SCRIPT_DIR}/config/config.json}"
 
