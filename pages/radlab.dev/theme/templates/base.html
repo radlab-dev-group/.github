@@ -46,6 +46,20 @@
 <script src="{{ base }}/assets/js/preferences.js"></script>
 <link rel="stylesheet" href="{{ base }}/assets/css/site.css">
 <link rel="stylesheet" href="{{ base }}/assets/css/highlight.css">
+{% if (content and ('$' in content or '\\(' in content)) or (post and post.meta and post.meta.get('math')) %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+{% endif %}
 </head>
 <body id="top" data-copy-code="{{ ui.copy_code }}" data-code-copied="{{ ui.code_copied }}" data-copy-failed="{{ ui.copy_failed }}">
 {#- One inline sprite: every icon is stroke + currentColor, so the twenty-odd
