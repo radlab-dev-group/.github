@@ -229,10 +229,21 @@ if [ "$FETCH_TAGS" -eq 1 ]; then
 fi
 
 # --- interpreter ------------------------------------------------------------
+# build_docs.py bootstraps .venv-docs itself on first run, so before that the
+# venv does not exist yet and any working python3 is enough to start it.
 PYTHON="${PYTHON:-}"
 if [ -z "$PYTHON" ] && [ -x "$REPO_ROOT/.venv-docs/bin/python" ]; then
   PYTHON="$REPO_ROOT/.venv-docs/bin/python"
 fi
+if [ -z "$PYTHON" ]; then
+  for candidate in python3 python; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      PYTHON="$(command -v -- "$candidate")"
+      break
+    fi
+  done
+fi
+[ -n "$PYTHON" ] || die "no Python interpreter found: install python3 or create $REPO_ROOT/.venv-docs"
 
 # --- build ------------------------------------------------------------------
 cmd=("$PYTHON" "$BUILDER" --source "$ROUTER_SRC" --output "$OUTPUT")
