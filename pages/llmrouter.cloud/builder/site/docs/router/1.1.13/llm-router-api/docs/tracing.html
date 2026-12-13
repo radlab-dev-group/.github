@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../../../assets/consent.js" defer data-privacy="../../../../../privacy.html"></script>
+<title>Request Tracing — the id a request is known by · v1.1.13 · llm-router docs</title>
+<meta name="description" content="# Request Tracing — the id a request is known by A request that fails somewhere inside the router is only traceable if the same identifier is in the client&#x27;s hands, in the logs of every component it passed through, and — when a tracer is c…">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Request Tracing — the id a request is known by · v1.1.13 · llm-router docs">
+<meta property="og:description" content="# Request Tracing — the id a request is known by A request that fails somewhere inside the router is only traceable if the same identifier is in the client&#x27;s hands, in the logs of every component it passed through, and — when a tracer is c…">
+<meta name="docs-version" content="1.1.13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070a'/%3E%3Cpath d='M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7' stroke='%2300e59b' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../../assets/docs.css">
+<link rel="stylesheet" href="../../../../assets/pygments.css">
+<script src="../../../../assets/docs.js" defer></script>
+</head>
+<body class="page" data-version="1.1.13" data-search="../../search.json" data-latest="1.1.13" data-repo="router" data-docs-root="../../../../">
+<a class="skip" href="#main">skip to content</a>
+<header class="topbar">
+<div class="topbar-inner">
+<button class="burger" id="burger" aria-label="Toggle documentation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+<a class="brand" href="../../../../.."><svg width="21" height="21" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b1119" stroke="#1a232e"/><path d="M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7" stroke="#00e59b" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>llm<span class="dash">-</span>router</span><span class="brand-docs">/docs</span></a>
+<div class="topbar-right">
+<form class="search" id="search" role="search" autocomplete="off">
+<span class="search-icon" aria-hidden="true">&#8981;</span>
+<input id="q" type="search" placeholder="search this version" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<kbd>/</kbd>
+<div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+</form>
+
+<a class="iconbtn" href="https://github.com/radlab-dev-group/llm-router" aria-label="Repository on GitHub" title="Repository on GitHub"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.46-.53.42-.02.72.39.82.55.48.81 1.25.94 1.56.73.2-.27.6-.94.94-1.13-.01-.2-.05-.82-.14-.98-.6.1-1.22.2-1.87.2-1.9 0-3.62-1.13-3.62-3.53 0-.78.28-1.42.74-1.92-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.8 6.8 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.5.74 1.14.74 1.92 0 2.41-1.47 3.53-3.87 3.72.3.26.57.77.57 1.56 0 1.13-.012.04-.01 2.32 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</div>
+</div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav-tree" aria-label="Documentation"><div data-nav-repo="router"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router</span></summary><div data-router-context><div class="side-head"><span class="side-v mono">v1.1.13</span><span class="side-tag live">latest</span></div><a class="side-hub" href="../../index.html">documentation index</a></div><label class="vselect side-versions"><span class="sr-only">llm-router version</span><select id="versions-router" data-switch="router" aria-label="llm-router documentation version"><option value="tracing.html" data-version="1.1.13" data-root="../../index.html" selected>1.1.13  · latest</option>
+<option value="../../../1.1.12/index.html" data-version="1.1.12" data-root="../../../1.1.12/index.html">1.1.12</option>
+<option value="../../../1.1.11/index.html" data-version="1.1.11" data-root="../../../1.1.11/index.html">1.1.11</option>
+<option value="../../../1.1.10/index.html" data-version="1.1.10" data-root="../../../1.1.10/index.html">1.1.10</option>
+<option value="../../../1.1.9/index.html" data-version="1.1.9" data-root="../../../1.1.9/index.html">1.1.9</option>
+<option value="../../../1.1.8/index.html" data-version="1.1.8" data-root="../../../1.1.8/index.html">1.1.8</option>
+<option value="../../../1.1.7/index.html" data-version="1.1.7" data-root="../../../1.1.7/index.html">1.1.7</option>
+<option value="../../../1.1.6/index.html" data-version="1.1.6" data-root="../../../1.1.6/index.html">1.1.6</option>
+<option value="../../../1.1.5/index.html" data-version="1.1.5" data-root="../../../1.1.5/index.html">1.1.5</option>
+<option value="../../../1.1.4/index.html" data-version="1.1.4" data-root="../../../1.1.4/index.html">1.1.4</option>
+<option value="../../../1.1.3/index.html" data-version="1.1.3" data-root="../../../1.1.3/index.html">1.1.3</option>
+<option value="../../../1.1.2/index.html" data-version="1.1.2" data-root="../../../1.1.2/index.html">1.1.2</option>
+<option value="../../../1.1.1/index.html" data-version="1.1.1" data-root="../../../1.1.1/index.html">1.1.1</option>
+<option value="../../../1.1.0/index.html" data-version="1.1.0" data-root="../../../1.1.0/index.html">1.1.0</option>
+<option value="../../../1.0.8/index.html" data-version="1.0.8" data-root="../../../1.0.8/index.html">1.0.8</option>
+<option value="../../../1.0.7/index.html" data-version="1.0.7" data-root="../../../1.0.7/index.html">1.0.7</option>
+<option value="../../../1.0.6/index.html" data-version="1.0.6" data-root="../../../1.0.6/index.html">1.0.6</option>
+<option value="../../../1.0.5/index.html" data-version="1.0.5" data-root="../../../1.0.5/index.html">1.0.5</option>
+<option value="../../../1.0.4/index.html" data-version="1.0.4" data-root="../../../1.0.4/index.html">1.0.4</option>
+<option value="../../../1.0.3/index.html" data-version="1.0.3" data-root="../../../1.0.3/index.html">1.0.3</option>
+<option value="../../../1.0.1/index.html" data-version="1.0.1" data-root="../../../1.0.1/index.html">1.0.1</option>
+<option value="../../../1.0.0/index.html" data-version="1.0.0" data-root="../../../1.0.0/index.html">1.0.0</option>
+<option value="../../../0.9.6/index.html" data-version="0.9.6" data-root="../../../0.9.6/index.html">0.9.6</option>
+<option value="../../../0.9.5/index.html" data-version="0.9.5" data-root="../../../0.9.5/index.html">0.9.5</option>
+<option value="../../../0.9.4/index.html" data-version="0.9.4" data-root="../../../0.9.4/index.html">0.9.4</option>
+<option value="../../../0.9.2/index.html" data-version="0.9.2" data-root="../../../0.9.2/index.html">0.9.2</option>
+<option value="../../../0.9.1/index.html" data-version="0.9.1" data-root="../../../0.9.1/index.html">0.9.1</option>
+<option value="../../../0.9.0/index.html" data-version="0.9.0" data-root="../../../0.9.0/index.html">0.9.0</option>
+<option value="../../../0.8.0/index.html" data-version="0.8.0" data-root="../../../0.8.0/index.html">0.8.0</option>
+<option value="../../../0.7.0/index.html" data-version="0.7.0" data-root="../../../0.7.0/index.html">0.7.0</option>
+<option value="../../../0.6.9/index.html" data-version="0.6.9" data-root="../../../0.6.9/index.html">0.6.9</option>
+<option value="../../../0.6.8/index.html" data-version="0.6.8" data-root="../../../0.6.8/index.html">0.6.8</option>
+<option value="../../../0.6.7/index.html" data-version="0.6.7" data-root="../../../0.6.7/index.html">0.6.7</option>
+<option value="../../../0.6.6/index.html" data-version="0.6.6" data-root="../../../0.6.6/index.html">0.6.6</option>
+<option value="../../../0.6.5/index.html" data-version="0.6.5" data-root="../../../0.6.5/index.html">0.6.5</option>
+<option value="../../../0.6.4/index.html" data-version="0.6.4" data-root="../../../0.6.4/index.html">0.6.4</option>
+<option value="../../../0.6.3/index.html" data-version="0.6.3" data-root="../../../0.6.3/index.html">0.6.3</option>
+<option value="../../../0.6.2/index.html" data-version="0.6.2" data-root="../../../0.6.2/index.html">0.6.2</option>
+<option value="../../../0.6.1/index.html" data-version="0.6.1" data-root="../../../0.6.1/index.html">0.6.1</option>
+<option value="../../../0.6.0/index.html" data-version="0.6.0" data-root="../../../0.6.0/index.html">0.6.0</option>
+<option value="../../../0.5.2/index.html" data-version="0.5.2" data-root="../../../0.5.2/index.html">0.5.2</option>
+<option value="../../../0.5.1/index.html" data-version="0.5.1" data-root="../../../0.5.1/index.html">0.5.1</option>
+<option value="../../../0.5.0/index.html" data-version="0.5.0" data-root="../../../0.5.0/index.html">0.5.0</option>
+<option value="../../../0.4.6/index.html" data-version="0.4.6" data-root="../../../0.4.6/index.html">0.4.6</option>
+<option value="../../../0.4.5/index.html" data-version="0.4.5" data-root="../../../0.4.5/index.html">0.4.5</option>
+<option value="../../../0.4.4/index.html" data-version="0.4.4" data-root="../../../0.4.4/index.html">0.4.4</option>
+<option value="../../../0.4.3/index.html" data-version="0.4.3" data-root="../../../0.4.3/index.html">0.4.3</option>
+<option value="../../../0.4.2/index.html" data-version="0.4.2" data-root="../../../0.4.2/index.html">0.4.2</option>
+<option value="../../../0.4.1/index.html" data-version="0.4.1" data-root="../../../0.4.1/index.html">0.4.1</option>
+<option value="../../../0.4.0/index.html" data-version="0.4.0" data-root="../../../0.4.0/index.html">0.4.0</option>
+<option value="../../../0.3.1/index.html" data-version="0.3.1" data-root="../../../0.3.1/index.html">0.3.1</option>
+<option value="../../../0.3.0/index.html" data-version="0.3.0" data-root="../../../0.3.0/index.html">0.3.0</option>
+<option value="../../../0.2.3/index.html" data-version="0.2.3" data-root="../../../0.2.3/index.html">0.2.3</option>
+<option value="../../../0.2.2/index.html" data-version="0.2.2" data-root="../../../0.2.2/index.html">0.2.2</option>
+<option value="../../../0.2.1/index.html" data-version="0.2.1" data-root="../../../0.2.1/index.html">0.2.1</option>
+<option value="../../../0.2.0/index.html" data-version="0.2.0" data-root="../../../0.2.0/index.html">0.2.0</option>
+<option value="../../../0.1.1/index.html" data-version="0.1.1" data-root="../../../0.1.1/index.html">0.1.1</option>
+<option value="../../../0.1.0/index.html" data-version="0.1.0" data-root="../../../0.1.0/index.html">0.1.0</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../overview.html">Getting started</a></h2><ul><li><a href="../../overview.html">Overview</a></li><li><a href="installation.html">Installation</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="env-definitions.html">Configuration</a></h2><ul><li><a href="env-definitions.html">Environment Variables</a></li><li><a href="models-config.html">Models configuration description (JSON)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="keepalive.html">Routing &amp; resilience</a></h2><ul><li><a href="keepalive.html">Keep‑Alive Utility Overview</a></li><li><a href="lb-strategies.html">Load Balancing Strategies</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../core/auditor/index.html">Security &amp; auditing</a></h2><ul><li><a href="../core/auditor/index.html">Auditing subsystem – llm-router</a></li><li><a href="authentication.html">Authentication &amp; Authorization</a></li><li><a href="rate-limiting.html">Rate Limiting</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="routing-metrics.html">Observability</a></h2><ul><li><a href="routing-metrics.html">Router Prometheus Metrics</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../index.html">REST API</a></h2><ul><li><a href="../index.html">REST API reference</a></li><li><a href="../endpoints/index.html">Endpoints Overview</a></li><li><a href="endpoint-dev.html">Endpoint Development Guide</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../llm-router-cli/index.html">CLI</a></h2><ul><li><a href="../../llm-router-cli/index.html">llm-router CLI — Command Reference</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../llm-router-lib/index.html">Python library</a></h2><ul><li><a href="../../llm-router-lib/index.html">llmrouterlib</a></li><li><a href="../../llm-router-lib/response-models.html">Response models</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../helm-charts/index.html">Deployment</a></h2><ul><li><a href="../../helm-charts/index.html">LLM‑Router Helm Chart</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../examples/index.html">Examples</a></h2><ul><li><a href="../../examples/index.html">Integration Examples with LLM Router</a></li><li><a href="../../examples/quickstart/index.html">Full Stack with Local Models</a></li><li><a href="../../examples/integration/index.html">Integration smoke scripts</a></li><li><a href="../../examples/readme-llamaindex.html">Using LlamaIndex with Local Models via the LLM‑Router</a></li><li><a href="../../examples/quickstart/google-gemma3-12b-it/vllm.html">vLLM + google/gemma‑3‑12b‑it – Quick‑Start Guide (Ubuntu)</a></li><li><a href="../../examples/quickstart/speakleash-bielik-11b-v2-3-instruct/vllm.html">vLLM + speakleash/Bielik-11B-v2.3-Instruct – Przewodnik Szybkiego Startu (Ubuntu)</a></li><li><a href="../../examples/quickstart/speakleash-bielik-11b-v2-3-instruct/index.html">🚀 Przewodnik Szybkiego Startu dla speakleash/Bielik-11B-v2.3-Instruct z vLLM &amp; LLM‑Router</a></li><li><a href="../../examples/quickstart/google-gemma3-12b-it/index.html">🚀 Quick‑Start Guide for google/gemma-3-12b‑it with vLLM &amp; LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../changelog.html">Release notes</a></h2><ul><li><a href="../../changelog.html">Changelog</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../docs/ci.html">Other docs</a></h2><ul><li><a href="../../docs/ci.html">CI/CD</a></li><li><a href="tracing.html" class="active">Request Tracing — the id a request is known by</a></li></ul></section></details></div><div data-nav-repo="plugins"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-plugins</span></summary><div class="side-head"><span class="side-v mono">v0.1.10</span><span class="side-tag live">latest</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-plugins version</span><select id="versions-plugins" data-switch="plugins" aria-label="llm-router-plugins documentation version"><option value="../../../../plugins/0.1.10/index.html" data-version="0.1.10" data-root="../../../../plugins/0.1.10/index.html" selected>v0.1.10  · latest</option>
+<option value="../../../../plugins/0.1.9/index.html" data-version="0.1.9" data-root="../../../../plugins/0.1.9/index.html">v0.1.9</option>
+<option value="../../../../plugins/0.1.8/index.html" data-version="0.1.8" data-root="../../../../plugins/0.1.8/index.html">v0.1.8</option>
+<option value="../../../../plugins/0.1.7/index.html" data-version="0.1.7" data-root="../../../../plugins/0.1.7/index.html">v0.1.7</option>
+<option value="../../../../plugins/0.1.6/index.html" data-version="0.1.6" data-root="../../../../plugins/0.1.6/index.html">v0.1.6</option>
+<option value="../../../../plugins/0.1.5/index.html" data-version="0.1.5" data-root="../../../../plugins/0.1.5/index.html">v0.1.5</option>
+<option value="../../../../plugins/0.1.4/index.html" data-version="0.1.4" data-root="../../../../plugins/0.1.4/index.html">v0.1.4</option>
+<option value="../../../../plugins/0.1.3/index.html" data-version="0.1.3" data-root="../../../../plugins/0.1.3/index.html">v0.1.3</option>
+<option value="../../../../plugins/0.1.2/index.html" data-version="0.1.2" data-root="../../../../plugins/0.1.2/index.html">v0.1.2</option>
+<option value="../../../../plugins/0.1.1/index.html" data-version="0.1.1" data-root="../../../../plugins/0.1.1/index.html">v0.1.1</option>
+<option value="../../../../plugins/0.1.0/index.html" data-version="0.1.0" data-root="../../../../plugins/0.1.0/index.html">v0.1.0</option>
+<option value="../../../../plugins/0.0.6/index.html" data-version="0.0.6" data-root="../../../../plugins/0.0.6/index.html">v0.0.6</option>
+<option value="../../../../plugins/0.0.5/index.html" data-version="0.0.5" data-root="../../../../plugins/0.0.5/index.html">v0.0.5</option>
+<option value="../../../../plugins/0.0.2/index.html" data-version="0.0.2" data-root="../../../../plugins/0.0.2/index.html">v0.0.2</option>
+<option value="../../../../plugins/0.0.1/index.html" data-version="0.0.1" data-root="../../../../plugins/0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/index-2.html">Plugins overview</a></h2><ul><li><a href="../../../../plugins/index-2.html">Plugins overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/llm-router-plugins/maskers/fast-masker/index.html">Masker plugins</a></h2><ul><li><a href="../../../../plugins/llm-router-plugins/maskers/fast-masker/index.html">Overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/claude-code/index.html">Routing plugins</a></h2><ul><li><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/claude-code/index.html">Claude Code Model Swap (agenticroutingclaude_code)</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/codex/index.html">Codex CLI Routing (agenticroutingcodex)</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/codex/codex-eval-howto-en.html">Codex routing calibration and evaluation</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/codex/codex-eval-howto-pl.html">Kalibracja i ewaluacja routingu Codexa</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/agentic-routing/readme-learning.html">Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/semantic-biencoder/index.html">Semantic BiEncoder Routing (semanticbiencoderrouting)</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/index.html">Semantic Routing Plugins</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/routing/simple-semantic/index.html">Simple Semantic Routing (simplesemanticrouting)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/llm-router-plugins/utils/knowledge/agentic-knowledge/index.html">Utility plugins</a></h2><ul><li><a href="../../../../plugins/llm-router-plugins/utils/knowledge/agentic-knowledge/index.html">Agentic knowledge layer (agentic_knowledge)</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/codex-mcp/index.html">Codex MCP tool compatibility (codexmcpcompat)</a></li><li><a href="../../../../plugins/llm-router-plugins/utils/rag/langchain-rag.html">LangChain RAG Plugin for LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/scripts/plugins/auto-codex/eval/index.html">Plugin scripts</a></h2><ul><li><a href="../../../../plugins/scripts/plugins/auto-codex/eval/index.html">Codex routing — offline corpus and replay</a></li><li><a href="../../../../plugins/scripts/plugins/auto-codex/payload-parser/index.html">Codex routing — per-request payload export</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../plugins/docs/plugin-agentic-routing-claude-code.html">Other plugins docs</a></h2><ul><li><a href="../../../../plugins/docs/plugin-agentic-routing-claude-code.html">Agentic Claude Code routing guide</a></li><li><a href="../../../../plugins/docs/plugin-agentic-routing-codex.html">Agentic Codex routing guide</a></li><li><a href="../../../../plugins/docs/plugin-semantic-biencoder-routing.html">Bi-encoder semantic routing guide</a></li><li><a href="../../../../plugins/changelog.html">Changelog</a></li><li><a href="../../../../plugins/docs/plugin-fast-masker.html">FastMasker plugin guide</a></li><li><a href="../../../../plugins/docs/knowledge-base.en.html">Knowledge base operator guide</a></li><li><a href="../../../../plugins/docs/plugin-langchain-rag.html">LangChain RAG plugin guide</a></li><li><a href="../../../../plugins/docs/plugin-nask-guard.html">NASK guardrail guide</a></li><li><a href="../../../../plugins/docs/plugin-pii-masker.html">PII masker plugin guide</a></li><li><a href="../../../../plugins/docs/kb-fix-plan.pl.html">Plan naprawy warstwy wiedzy (agentic_knowledge)</a></li><li><a href="../../../../plugins/docs/knowledge-base.pl.html">Przewodnik operatora bazy wiedzy</a></li><li><a href="../../../../plugins/docs/plugin-simple-semantic-routing.html">Simple semantic routing guide</a></li><li><a href="../../../../plugins/docs/plugin-sojka-guard.html">Sojka guardrail guide</a></li></ul></section></details></div><div data-nav-repo="services"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-services</span></summary><div class="side-head"><span class="side-v mono">v0.0.4</span><span class="side-tag live">latest</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-services version</span><select id="versions-services" data-switch="services" aria-label="llm-router-services documentation version"><option value="../../../../services/0.0.4/index.html" data-version="0.0.4" data-root="../../../../services/0.0.4/index.html" selected>v0.0.4  · latest</option>
+<option value="../../../../services/0.0.3/index.html" data-version="0.0.3" data-root="../../../../services/0.0.3/index.html">v0.0.3</option>
+<option value="../../../../services/0.0.2/index.html" data-version="0.0.2" data-root="../../../../services/0.0.2/index.html">v0.0.2</option>
+<option value="../../../../services/0.0.1/index.html" data-version="0.0.1" data-root="../../../../services/0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../services/index-2.html">Services overview</a></h2><ul><li><a href="../../../../services/index-2.html">llm-router services</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../services/llm-router-services/guardrails/index.html">Guardrail services</a></h2><ul><li><a href="../../../../services/llm-router-services/guardrails/index.html">Guardrails Package</a></li><li><a href="../../../../services/llm-router-services/guardrails/speakleash/index.html">Integration of Bielik‑Guard‑0.1B as llm‑router guardrail service (Sojka)</a></li><li><a href="../../../../services/llm-router-services/guardrails/nask/index.html">Integration of HerBERT‑PL‑Guard with the naskpibguard_app.py Service</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../services/docker/index.html">Docker &amp; deployment</a></h2><ul><li><a href="../../../../services/docker/index.html">LLM‑Router Services – Docker Build &amp; Run Guide</a></li></ul></section></details></div></nav><div class="side-foot"><a href="../../../../..">&larr;&nbsp;landing page</a><a class="mono" href="../../search.json">search.json</a></div></aside>
+<main class="main" id="main"><nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../../../..">llm-router</a><span class="sep">/</span><a href="../../index.html">docs</a><span class="sep">/</span><a href="../../docs/ci.html">Other docs</a><span class="sep">/</span><em>Request Tracing — the id a request is known by</em>
+</nav>
+<article class="prose"><h1 id="request-tracing-the-id-a-request-is-known-by">Request Tracing — the id a request is known by<a class="headerlink" href="#request-tracing-the-id-a-request-is-known-by" title="link to this section">#</a></h1>
+<p>A request that fails somewhere inside the router is only traceable if the same identifier is in the
+client's hands, in the logs of every component it passed through, and — when a tracer is configured
+— in the spans of the whole call graph. None of that existed: the endpoint object is built once at
+startup and shared by every concurrent request, so a per-request value on <code>self</code> belongs to whichever
+request wrote it last, and nothing else named a request at all.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What lives there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>llm_router_api/core/request_context.py</code></td>
+<td>the per-request context variables — the clock and the id</td>
+</tr>
+<tr>
+<td><code>llm_router_api/core/tracing.py</code></td>
+<td>the HTTP side: header adoption, the response echo, the log filter, the trace and the spans</td>
+</tr>
+</tbody>
+</table>
+<p>Installed by <code>FlaskEngine.prepare_flask_app()</code> — <strong>first</strong>, ahead of the auth and Prometheus hooks,
+so an auth failure is already stamped with the id that answers it.</p>
+<hr />
+<h2 id="1-the-id">1. The id<a class="headerlink" href="#1-the-id" title="link to this section">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="err">POST /v1/chat/completions</span>
+<span class="err">X-Request-ID: my-own-handle-42</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">X-Request-ID</span><span class="o">:</span> <span class="l">my-own-handle-42</span>
+</code></pre></div>
+
+<ul>
+<li><strong>A client that sends one gets it back.</strong> The id of a request is only useful if the system that
+  started it can find its way through the router's logs too.</li>
+<li><strong>A client that does not gets one.</strong> <code>X-Request-ID</code> is 32 lowercase hex characters (a UUID without
+  the dashes) on every response, success or error — including a <code>500</code>, which leaves through the same
+  <code>after_request</code> hook as a <code>200</code>.</li>
+<li>Aliases are accepted on the way in, in this order: <code>X-Request-ID</code>,
+  <code>X-Correlation-Id</code>. Gateways often name the id whatever their gateway calls it.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">llm_router_api.core.request_context</span> <span class="kn">import</span> <span class="n">current_request_id</span>
+<span class="kn">from</span> <span class="nn">flask</span> <span class="kn">import</span> <span class="n">g</span>
+
+<span class="n">current_request_id</span><span class="p">()</span>   <span class="c1"># &quot;my-own-handle-42&quot;, or None outside a request</span>
+<span class="n">g</span><span class="o">.</span><span class="n">request_id</span>           <span class="c1"># the same, stashed by the before_request hook</span>
+</code></pre></div>
+
+<p><strong>An id from a client is matched, not trusted.</strong> It ends up in log lines and back out of a response
+header, so it must be a string of at most 128 characters matching <code>[A-Za-z0-9][A-Za-z0-9._-]*</code> —
+anything else (a newline, a tab, a colon, a 4 KiB of <code>a</code>) is replaced by a freshly minted id. Without
+that check a client could pad a log line or smuggle a field into it.</p>
+<hr />
+<h2 id="2-the-logs">2. The logs<a class="headerlink" href="#2-the-logs" title="link to this section">#</a></h2>
+<p><code>RequestIdFilter</code> stamps every log record with <code>record.request_id</code>, and the install splices
+<code>[request_id=%(request_id)s]</code> onto the format of every handler of the root logger that does not
+carry it yet — which is where <code>prepare_logger(use_default_config=True)</code> puts the console and file
+handlers. One grep by id then returns the whole request:</p>
+<div class="codehilite"><pre><span></span><code>grep<span class="w"> </span><span class="s1">&#39;my-own-handle-42&#39;</span><span class="w"> </span>llm-router.log
+</code></pre></div>
+
+<p>The attribute is set on <strong>every</strong> record (<code>-</code> outside a request), so a custom format can use
+<code>%(request_id)s</code> without blowing up on a background thread:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> </span><span class="si">%(name)s</span><span class="s2"> </span><span class="si">%(levelname)s</span><span class="s2"> [</span><span class="si">%(request_id)s</span><span class="s2">] </span><span class="si">%(message)s</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Pass <code>log_format=False</code> to <code>install_request_context()</code> to install the filter without touching the
+formats — the attribute is still there, a formatter of your own just has to print it.</p>
+<hr />
+<h2 id="3-the-trace">3. The trace<a class="headerlink" href="#3-the-trace" title="link to this section">#</a></h2>
+<p>A W3C <a href="https://www.w3.org/TR/trace-context/#traceparent-header" target="_blank" rel="noopener noreferrer"><code>traceparent</code></a> is parsed off the
+incoming request and continued, so the router joins the trace of whoever called it instead of
+starting a second one:</p>
+<div class="codehilite"><pre><span></span><code><span class="err">POST /v1/chat/completions</span>
+<span class="err">X-Request-ID: my-own-handle-42</span>
+<span class="err">traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</span>
+</code></pre></div>
+
+<p><code>g.traceparent</code> then carries <code>(version, trace_id, parent_id, flags)</code>, and <code>trace_context()</code> turns the
+same headers into an OpenTelemetry <code>Context</code> that <code>start_span()</code> parents the span under. Both id
+fields are checked for <em>not all zeroes</em> the way the specification requires, so a malformed header
+from a broken proxy continues nothing rather than joining an invalid trace.</p>
+<p>Spans are recorded when a tracer is configured — either <code>LLM_ROUTER_TRACING</code> on (the router boots a
+<code>TracerProvider</code> at startup) or running under <code>opentelemetry-instrument</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span> <span class="nn">llm_router_api.core</span> <span class="kn">import</span> <span class="n">tracing</span>
+
+<span class="k">with</span> <span class="n">tracing</span><span class="o">.</span><span class="n">start_span</span><span class="p">(</span><span class="s2">&quot;llm-router.chat&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;llm.model&quot;</span><span class="p">:</span> <span class="n">model</span><span class="p">})</span> <span class="k">as</span> <span class="n">span</span><span class="p">:</span>
+    <span class="o">...</span>                                  <span class="c1"># span is None when nothing is configured</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LLM_ROUTER_TRACING</code></td>
+<td><code>false</code></td>
+<td>Boot a <code>TracerProvider</code> at startup.</td>
+</tr>
+<tr>
+<td><code>LLM_ROUTER_TRACING_EXPORTER</code></td>
+<td><code>otlp</code></td>
+<td><code>otlp</code>, <code>console</code> (stdout) or <code>none</code> (record, do not export).</td>
+</tr>
+<tr>
+<td><code>LLM_ROUTER_TRACING_OTLP_ENDPOINT</code></td>
+<td><code>http://localhost:4318/v1/traces</code></td>
+<td>Where the OTLP/HTTP collector listens.</td>
+</tr>
+<tr>
+<td><code>LLM_ROUTER_TRACING_SERVICE_NAME</code></td>
+<td><code>llm-router</code></td>
+<td><code>service.name</code>, i.e. the name the trace appears under in the backend.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OpenTelemetry is not a dependency.</strong> <code>init_tracing()</code> imports the SDK where it uses it and returns
+<code>False</code> when it is absent; <code>start_span()</code> yields <code>None</code> and the body runs either way, so no caller
+checks whether tracing is on. A request that has to be debugged on a cluster without a collector is
+debugged by id in the logs, which is the point of sections 1 and 2.</p>
+<p>The other way to get spans is to let a distributor do the bootstrapping:</p>
+<div class="codehilite"><pre><span></span><code>opentelemetry-instrument<span class="w"> </span>--traces_exporter<span class="w"> </span>otlp<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>llm_router_api.rest_api
+</code></pre></div>
+
+<p>With <code>LLM_ROUTER_TRACING_EXPORTER=none</code> the router installs a provider of its own but attaches no
+exporter to it, so a provider the distributor already set up is not fought over.</p>
+<hr />
+<h2 id="4-notes">4. Notes<a class="headerlink" href="#4-notes" title="link to this section">#</a></h2>
+<ul>
+<li><strong>The id does not survive a provider failover as a new request.</strong> It is one request; the retries
+  and the <code>fallback_model</code> hops are the same id, which is what makes the log readable. (Same rule as
+  the whole-request deadline in <code>request_context.request_start_time</code>.)</li>
+<li><strong>It is not a metric label.</strong> Cardinality would be one series per request. Use it in logs and
+  spans; use <code>llm_router_provider_calls_total</code> and friends for the graphs.</li>
+<li><strong>Concurrent requests cannot see each other's id</strong> — the context variable is per thread/greenlet,
+  which is the reason it is a context variable at all.</li>
+</ul>
+<hr />
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="link to this section">#</a></h2>
+<ul>
+<li><a href="authentication.html"><code>AUTHENTICATION.md</code></a> — the auth hooks that run after the id is set</li>
+<li><a href="routing-metrics.html"><code>ROUTING_METRICS.md</code></a> — the metrics that <em>do</em> have labels</li>
+</ul></article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="../../docs/ci.html"><span class="dir">&larr; previous</span><span class="pt">CI/CD</span></a></nav>
+<footer class="doc-meta">
+<div class="meta-row"><span class="meta-k">repository</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router">llm-router</a></div>
+<div class="meta-row"><span class="meta-k">source</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router/blob/v1.1.13/llm_router_api/docs/TRACING.md">llm_router_api/docs/TRACING.md</a></div>
+<div class="meta-row"><span class="meta-k">last commit</span><time datetime="2026-12-06T01:40:19+01:00"><a href="https://github.com/radlab-dev-group/llm-router/commit/d6d048c">2026-12-06</a></time></div>
+<div class="meta-row"><span class="meta-k">built from</span><span class="mono"><a href="https://github.com/radlab-dev-group/llm-router/tree/v1.1.13">v1.1.13</a>&nbsp;@&nbsp;<a href="https://github.com/radlab-dev-group/llm-router/commit/d6d048c">d6d048c</a></span></div>
+<p class="hint">Generated from the Markdown file in the repository: commit a change and the next build republishes it.</p>
+</footer>
+<footer class="foot"><div class="foot-inner">
+<span class="mono">llm-router &middot; docs are generated from the repository by <code>tools/build_docs.py</code></span>
+<span class="mono"><a href="https://github.com/radlab-dev-group/llm-router/tree/v1.1.13">1.1.13</a> @ <a href="https://github.com/radlab-dev-group/llm-router/commit/d6d048c">d6d048c</a></span>
+<span class="mono"><a href="../../../../../privacy.html">privacy</a> &middot; <a href="../../../../../privacy.html#cookies" data-consent-open>cookie settings</a></span>
+</div></footer>
+</main>
+<aside class="dtoc" id="dtoc"><h2 class="toc-title">on this page</h2><div class="toc-body"><ul><li><a href="#1-the-id">1. The id</a></li><li><a href="#2-the-logs">2. The logs</a></li><li><a href="#3-the-trace">3. The trace</a></li><li><a href="#4-notes">4. Notes</a></li><li><a href="#see-also">See Also</a></li></ul></div></aside>
+</div>
+</body>
+</html>
