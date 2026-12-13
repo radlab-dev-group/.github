@@ -643,7 +643,7 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
 <section id="plugins">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">03 / PLUGINS</span>
+      <span class="sec-num">02 / PLUGINS</span>
     </div>
     <h2 class="reveal">Pluggable processing pipeline</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -686,6 +686,8 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
           <li>Routes plan mode to a fast reasoning model, implementation to a larger model</li>
           <li>Uses <code>auto_codex</code> as a stable model alias &mdash; no per-developer config needed</li>
           <li>Ranks real work above Codex housekeeping &mdash; <code>compaction</code> and auxiliary title calls are classified apart from main turns</li>
+          <li>Redis-backed shared session memory (<code>memory</code> or <code>redis</code> backend, own key prefix and TTL) keeps a session consistent across replicas; <code>MEMORY_CARRY_DECISIONS</code> carries an accepted decision across one command generation</li>
+          <li>Offline routing evaluation with calibration replay &mdash; score the classifier against recorded sessions before rolling it out</li>
         </ul>
         <p class="hint" style="margin-top:8px">Enable: <code>LLM_ROUTER_UTILS_PLUGINS_PIPELINE="agentic_routing_codex"</code></p>
         <p class="hint" style="margin-top:4px;font-size:12.5px">Codex config: <code>model = "auto_codex"</code> in <code>~/.codex/config.toml</code></p>
@@ -735,8 +737,21 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
           <li><b>agentic_knowledge</b> retrieves context from a Semantic Search Engine and injects it into the request after agentic routing</li>
           <li>Learns from verified fixes and dead ends via a separately run indexing worker; can escalate a stuck agent to a stronger model</li>
           <li>Fail-open: unavailable knowledge services do not block requests; retrieval needs SSE and persistent learning needs Redis</li>
+          <li>A green compiler, linter, type-checker or shell run is accepted as a verified fix (<code>verification_type</code>); the miner adds <code>task_solution</code> and <code>tool_recipe</code> kinds and scores injected knowledge, so a debunked recipe sinks and a proven one rises</li>
         </ul>
         <p class="hint" style="margin-top:8px">Enable after routing: <code>LLM_ROUTER_UTILS_PLUGINS_PIPELINE="agentic_routing_codex,agentic_knowledge"</code></p>
+      </div>
+
+      <div class="panel reveal">
+        <h3><span class="mono-i">08</span> MCP tool compatibility</h3>
+        <p class="hint">Let a Codex CLI session with MCP servers talk to local backends.</p>
+        <ul class="feature-list">
+          <li>Codex sends MCP tools as <code>type: "namespace"</code> groups; llama.cpp, vLLM and Ollama understand only flat <code>type: "function"</code> &mdash; <b>codex_mcp_compat</b> flattens each tool to <code>&lt;namespace&gt;__&lt;tool&gt;</code></li>
+          <li>On the way back it restores the declared name and namespace on every <code>function_call</code>, streamed and non-streaming; <code>call_id</code> stays untouched, so tool results keep correlating</li>
+          <li>The mapping lives for one request &mdash; concurrent Codex sessions may carry different tool sets &mdash; and both directions are fail-open</li>
+        </ul>
+        <p class="hint" style="margin-top:8px">Enable: <code>LLM_ROUTER_UTILS_PLUGINS_PIPELINE="agentic_routing_codex,codex_mcp_compat"</code></p>
+        <p class="hint" style="margin-top:4px;font-size:12.5px">Off switch / separator: <code>LLM_ROUTER_CODEX_MCP_ENABLED</code> (default <code>true</code>), <code>LLM_ROUTER_CODEX_MCP_SEPARATOR</code> (default <code>__</code>)</p>
       </div>
     </div>
   </div>
@@ -744,7 +759,7 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
 
 <section id="features">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">02 / FEATURES</span></div>
+    <div class="sec-head reveal"><span class="sec-num">03 / FEATURES</span></div>
     <h2 class="reveal">The boring infrastructure you&nbsp;needed anyway</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
       Everything below is off by default until you switch it on with an env var or a config file.
@@ -757,7 +772,10 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
         <h3>One OpenAI-compatible surface</h3>
         <p>Point existing clients at the router and keep them there: <code>/v1/chat/completions</code>,
         <code>/v1/responses</code>, <code>/v1/embeddings</code> plus native <code>/v1/messages</code>
-        for Anthropic. SSE streaming honors the <code>stream</code> flag with correct cache headers.</p>
+        for Anthropic. SSE streaming honors the <code>stream</code> flag with correct cache headers.
+        Retrieval joins in: <code>POST /api/rewrite_query</code> turns the latest user statement (plus
+        optional history) into a standalone search query, and <code>POST /api/generative_answer_with_citations</code>
+        answers from numbered documents and fails validation on any <code>[n]</code> citation that was never supplied.</p>
         <div class="tagrow"><span class="on">openai</span><span class="on">anthropic</span><span class="on">vertex_ai</span><span class="on">bedrock</span><span>vllm</span><span>ollama</span><span>llama.cpp</span><span>lm studio</span></div>
       </article>
 
@@ -842,7 +860,7 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
 <section id="config">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">03 / CONFIG</span>
+      <span class="sec-num">04 / CONFIG</span>
     </div>
     <h2 class="reveal">One JSON file, one env file.<br>That's the whole control plane.</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -992,7 +1010,7 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
 <section id="balancing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">04 / LOAD BALANCING</span>
+      <span class="sec-num">05 / LOAD BALANCING</span>
     </div>
     <h2 class="reveal">Pick a strategy, not a religion</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1093,7 +1111,10 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
           <code>llm_router_retry_exhausted_total{model_name,last_error_code}</code> tell you when a
           model is genuinely out of capacity rather than briefly grumpy.
         </p>
-        <div class="tagrow"><span class="on">capped attempts</span><span>backoff + jitter</span><span>exhaustion counter</span></div>
+        <ul class="ticks">
+          <li><b>Deadline</b> &mdash; <code>LLM_ROUTER_REQUEST_DEADLINE</code> bounds the whole failover chain by wall-clock (default <code>2&times;LLM_ROUTER_EXTERNAL_TIMEOUT</code>, <code>0</code> disables), so a chain of hanging providers cannot hold one request open for minutes</li>
+        </ul>
+        <div class="tagrow"><span class="on">capped attempts</span><span>request deadline</span><span>backoff + jitter</span><span>exhaustion counter</span></div>
       </div>
       <div class="panel">
         <h3><span class="mono-i">;</span> Redis is optional, not required</h3>
@@ -1106,6 +1127,32 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
         <div class="tagrow"><span>memory</span><span class="on">redis</span><span>vault</span></div>
       </div>
     </div>
+
+    <div class="split reveal">
+      <div class="panel">
+        <h3><span class="mono-i">&#8644;</span> Connection reuse and split timeouts</h3>
+        <p class="hint">
+          Outbound calls share a keep-alive connection pool (<code>LLM_ROUTER_HTTP_POOL_MAXSIZE</code>)
+          instead of paying a fresh TCP/TLS handshake per call, with connect and read phases timed
+          separately: <code>LLM_ROUTER_HTTP_CONNECT_TIMEOUT</code> (default <code>5&nbsp;s</code>)
+          drops a host that never accepts a connection so failover can start, while a long generation
+          keeps the full <code>LLM_ROUTER_EXTERNAL_TIMEOUT</code> read budget.
+        </p>
+        <ul class="ticks">
+          <li><b>Connect-only retries</b> &mdash; <code>LLM_ROUTER_HTTP_CONNECT_RETRIES</code> retriggers transport retries only on connection-establishment failures, so a retried call can never have been executed and billed twice</li>
+        </ul>
+        <div class="tagrow"><span class="on">keep-alive pool</span><span>connect 5 s</span><span>read budget</span></div>
+      </div>
+      <div class="panel">
+        <h3><span class="mono-i">&#8634;</span> Idempotent replays</h3>
+        <p class="hint">
+          SDK clients (<code>llm_router_lib</code>) never re-send a non-idempotent <code>POST</code>
+          on <code>429/5xx</code> &mdash; a completion the provider may already have executed and
+          billed is never replayed at the transport layer. Connection-level retries are unchanged.
+        </p>
+        <div class="tagrow"><span class="on">billed at most once</span><span>connection retries kept</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1113,7 +1160,7 @@ ul.ticks li b{color:#dce7f1;font-weight:600}
 <section id="security">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">05 / SECURITY &amp; COMPLIANCE</span>
+      <span class="sec-num">06 / SECURITY &amp; COMPLIANCE</span>
     </div>
     <h2 class="reveal">Redact before you route,<br>log what you can prove</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1193,7 +1240,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
 <section id="metrics">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">06 / OBSERVABILITY</span>
+      <span class="sec-num">07 / OBSERVABILITY</span>
     </div>
     <h2 class="reveal">Scrape one path. Alert on everything.</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1216,7 +1263,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
           <tr><td class="name">llm_router_pipeline_stage_total{stage,result}</td><td class="mono">counter</td><td><code>guardrail_request</code> pass|block, <code>masking</code> applied|skipped, <code>request_received</code>, <code>provider_resolved</code>.</td></tr>
           <tr><td class="name">llm_router_retry_total<br>llm_router_retry_exhausted_total</td><td class="mono">counter</td><td>Failover pressure vs. hard capacity loss &mdash; the difference between flaky and full.</td></tr>
           <tr><td class="name">llm_router_model_fallback_total</td><td class="mono">counter</td><td>Requests served by a model&rsquo;s <code>fallback_model</code> &mdash; who is quietly carrying whose traffic.</td></tr>
-          <tr><td class="name">llm_router_tokens_total{direction}</td><td class="mono">counter</td><td>Prompt and completion tokens &mdash; cost attribution per service or key.</td></tr>
+          <tr><td class="name">llm_router_tokens_total{direction}</td><td class="mono">counter</td><td>Prompt and completion tokens on every answer, streamed or not &mdash; usage is tapped from the raw provider bytes (OpenAI/vLLM, Anthropic's two-event split, Vertex, Bedrock, Ollama/LM Studio), so a re-emitted usage frame cannot double-count. Cost attribution per service or key.</td></tr>
           <tr><td class="name">llm_router_response_format_total<br>llm_router_payload_conversion_total</td><td class="mono">counter</td><td>Schema compatibility across <code>openai</code> / <code>vllm</code> / <code>ollama</code> dialects.</td></tr>
         </tbody>
       </table>
@@ -1258,7 +1305,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
 <section id="cli">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">07 / OPS SURFACE</span>
+      <span class="sec-num">08 / OPS SURFACE</span>
     </div>
     <h2 class="reveal">One console script, no web console required</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1323,7 +1370,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
 <section id="deploy">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">08 / DEPLOY</span>
+      <span class="sec-num">09 / DEPLOY</span>
     </div>
     <h2 class="reveal">Container, Helm chart or a bare port &mdash;<br>no control plane to babysit</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1432,7 +1479,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
 <section id="ecosystem">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">09 / ECOSYSTEM</span>
+      <span class="sec-num">10 / ECOSYSTEM</span>
     </div>
     <h2 class="reveal">Five repos, one wire format</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1510,15 +1557,31 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
           <span class="on">vLLM</span><span class="on">Ollama</span><span class="on">llama.cpp</span>
           <span class="on">LM Studio</span><span class="on">OpenAI-compatible</span>
           <span class="on">Anthropic</span><span class="on">Google Vertex AI</span>
-          <span class="on">Amazon Bedrock</span><span>local GGUF</span>
+          <span class="on">Amazon Bedrock</span><span class="on">Azure OpenAI</span><span>local GGUF</span>
         </div>
         <p class="hint" style="margin-top:12px">
-          Use <code>api_type</code> <code>vertex_ai</code> for Gemini on Google Vertex AI
-          (chat, streaming, tools and embeddings), or <code>bedrock</code> for Amazon Bedrock
-          Converse/ConverseStream and supported embeddings with AWS SigV4 authentication.
-          Anthropic supports the native <code>/v1/messages</code> endpoint.
+          Anthropic supports the native <code>/v1/messages</code> endpoint; the commercial
+          <code>api_type</code>s below carry the provider-specific wire details.
         </p>
       </div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <article class="card reveal">
+        <div class="ico"><svg width="16" height="16"><use href="#i-cpu"/></svg></div>
+        <h3><code>vertex_ai</code></h3>
+        <p>Gemini on Google Vertex AI &mdash; chat, streaming, tools and embeddings.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="16" height="16"><use href="#i-box"/></svg></div>
+        <h3><code>bedrock</code></h3>
+        <p>Amazon Bedrock Converse/ConverseStream and supported embeddings, with AWS SigV4 authentication.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="16" height="16"><use href="#i-key"/></svg></div>
+        <h3><code>azure_openai</code></h3>
+        <p>The deployment lives in the URL (<code>/openai/deployments/{deployment}/&hellip;</code>) with the mandatory <code>api-version</code> (default <code>2024-10-21</code>, overridable via <code>provider_options.api_version</code>), authenticated with the <code>api-key</code> header or a Microsoft Entra ID bearer token.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -1527,7 +1590,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
 <section id="compare" class="cmp">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">10 / COMPARISON</span>
+      <span class="sec-num">11 / COMPARISON</span>
     </div>
     <h2 class="reveal">Local-first, by design</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1545,7 +1608,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
     </div>
 
     <p class="hint reveal" style="margin-top:12px">
-      Ratings read from public docs, READMEs and repository trees, checked September 2026: LiteLLM
+      Ratings read from public docs, READMEs and repository trees, checked December 2026: LiteLLM
       ~59k stars and 136 provider directories, Portkey ~13k and 75, Bifrost ~8k and 23+. Rows an
       alternative wins stay in the table &mdash; the point is where each tool is strongest, not a
       clean sweep.
@@ -1572,7 +1635,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
             <td><span class="dot part"></span></td>
           </tr>
           <tr>
-            <td class="name">anthropic / vertex ai / bedrock backends</td>
+            <td class="name">anthropic / vertex ai / bedrock / azure openai backends</td>
             <td class="hl"><span class="dot ok"></span></td>
             <td><span class="dot ok"></span></td>
             <td><span class="dot ok"></span></td>
@@ -1629,7 +1692,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
           </tr>
           <tr>
             <td class="name">rag context injection in the gateway</td>
-            <td class="hl"><span class="dot ok"></span><span class="st">&#9733;</span></td>
+            <td class="hl"><span class="dot ok"></span><span class="st">&#9733;&#9733;</span></td>
             <td><span class="dot part"></span></td>
             <td><span class="dot no"></span></td>
             <td><span class="dot part"></span></td>
@@ -1699,7 +1762,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
           </tr>
           <tr>
             <td class="name">audit trail + prometheus metrics</td>
-            <td class="hl"><span class="dot ok"></span></td>
+            <td class="hl"><span class="dot ok"></span><span class="st">&#9733;&#9733;</span></td>
             <td><span class="dot ok"></span><span class="st">&#9733;&#9733;</span></td>
             <td><span class="dot ok"></span></td>
             <td><span class="dot part"></span></td>
@@ -1717,6 +1780,13 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
             <td><span class="dot ok"></span><span class="st">&#9733;&#9733;</span></td>
             <td><span class="dot part"></span></td>
             <td><span class="dot ok"></span></td>
+          </tr>
+          <tr>
+            <td class="name">mcp tools over local backends (codex namespace compat)</td>
+            <td class="hl"><span class="dot ok"></span><span class="st">&#9733;&#9733;&#9733;</span></td>
+            <td><span class="dot no"></span></td>
+            <td><span class="dot no"></span></td>
+            <td><span class="dot no"></span></td>
           </tr>
           <tr>
             <td class="name">broad hosted-provider ecosystem</td>
@@ -1737,7 +1807,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
     </div>
 
     <div class="sec-head reveal" style="margin-top:46px">
-      <span class="sec-num">10b / PLUGIN SURFACE</span>
+      <span class="sec-num">11b / PLUGIN SURFACE</span>
     </div>
     <h2 class="reveal" style="font-size:clamp(1.15rem,1.9vw,1.45rem)">What the plugin layer adds</h2>
     <p class="sec-sub reveal" style="margin-top:12px">
@@ -1832,6 +1902,13 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
             <td><span class="dot ok"></span></td>
           </tr>
           <tr>
+            <td class="name">mcp namespace &rarr; flat tool translation (codex)</td>
+            <td class="hl"><span class="dot ok"></span><span class="st">&#9733;&#9733;&#9733;</span></td>
+            <td><span class="dot no"></span></td>
+            <td><span class="dot no"></span></td>
+            <td><span class="dot no"></span></td>
+          </tr>
+          <tr>
             <td class="name">all of the above free to self-host</td>
             <td class="hl"><span class="dot ok"></span><span class="st">&#9733;&#9733;&#9733;</span></td>
             <td><span class="dot part"></span></td>
@@ -1849,7 +1926,8 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
       first column is Apache-2.0 and runs on your own hardware &mdash; the guardrail plugins are
       plain HTTP clients, so NASK and S&oacute;jka are services you deploy and point them at.
       Secret managers on LiteLLM and Bifrost, and Bifrost's audit logs, require that Enterprise
-      license as well.
+      license as well. And none of the three flattens the Codex CLI's MCP namespace tools into
+      the shape local backends understand &mdash; that translation ships as a plugin.
     </p>
 
     <div class="split reveal">
@@ -1861,7 +1939,7 @@ $ <span class="k-str">./scripts/decrypt_auditor_logs.sh</span> 2026-09-09</pre>
             IBAN formats, with a PL NER model you run yourself for free text</li>
           <li><b>Guardrails on your own hardware</b> &mdash; NASK HerBERT-PL-Guard and SpeakLeash
             S&oacute;jka behind services you host, no third-party API in the request path</li>
-          <li><b>Agentic routing</b> &mdash; Codex work modes (plan / implement / test / review / debug), request classes ranked apart from main turns, and Claude Code tier swaps</li>
+          <li><b>Agentic routing</b> &mdash; Codex work modes (plan / implement / test / review / debug), request classes ranked apart from main turns, Claude Code tier swaps, and MCP tool compatibility for the same sessions</li>
           <li><b>Warm-cache routing</b> &mdash; keep talking to the host that already has the
             weights loaded instead of paying for a 30&ndash;100 GB reload elsewhere</li>
         </ul>

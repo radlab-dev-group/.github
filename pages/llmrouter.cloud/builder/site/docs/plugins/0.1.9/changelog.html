@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../assets/consent.js" defer data-privacy="../../../privacy.html"></script>
+<title>Changelog · v0.1.9 · llm-router docs</title>
+<meta name="description" content="# Changelog All notable changes to the `llm-router-plugins` package are documented here. Versions follow the `MAJOR.MINOR.PATCH` scheme; a new entry is added for every release tagged as `v&lt;version&gt;`. ## Summary | Version | Changelog | | --…">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Changelog · v0.1.9 · llm-router docs">
+<meta property="og:description" content="# Changelog All notable changes to the `llm-router-plugins` package are documented here. Versions follow the `MAJOR.MINOR.PATCH` scheme; a new entry is added for every release tagged as `v&lt;version&gt;`. ## Summary | Version | Changelog | | --…">
+<meta name="docs-version" content="0.1.9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070a'/%3E%3Cpath d='M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7' stroke='%2300e59b' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="stylesheet" href="../../assets/pygments.css">
+<script src="../../assets/docs.js" defer></script>
+</head>
+<body class="page" data-version="0.1.9" data-search="search.json" data-latest="1.1.13" data-repo="plugins" data-docs-root="../../">
+<a class="skip" href="#main">skip to content</a>
+<header class="topbar">
+<div class="topbar-inner">
+<button class="burger" id="burger" aria-label="Toggle documentation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+<a class="brand" href="../../.."><svg width="21" height="21" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b1119" stroke="#1a232e"/><path d="M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7" stroke="#00e59b" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>llm<span class="dash">-</span>router</span><span class="brand-docs">/docs</span></a>
+<div class="topbar-right">
+<form class="search" id="search" role="search" autocomplete="off">
+<span class="search-icon" aria-hidden="true">&#8981;</span>
+<input id="q" type="search" placeholder="search this version" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<kbd>/</kbd>
+<div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+</form>
+
+<a class="iconbtn" href="https://github.com/radlab-dev-group/llm-router-plugins" aria-label="Repository on GitHub" title="Repository on GitHub"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.46-.53.42-.02.72.39.82.55.48.81 1.25.94 1.56.73.2-.27.6-.94.94-1.13-.01-.2-.05-.82-.14-.98-.6.1-1.22.2-1.87.2-1.9 0-3.62-1.13-3.62-3.53 0-.78.28-1.42.74-1.92-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.8 6.8 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.5.74 1.14.74 1.92 0 2.41-1.47 3.53-3.87 3.72.3.26.57.77.57 1.56 0 1.13-.012.04-.01 2.32 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</div>
+</div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav-tree" aria-label="Documentation"><div data-nav-repo="router"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router</span></summary><div data-router-context><div class="side-head"><span class="side-v mono">v1.1.13</span><span class="side-tag live">latest</span></div><a class="side-hub" href="../../router/1.1.13/index.html">documentation index</a></div><label class="vselect side-versions"><span class="sr-only">llm-router version</span><select id="versions-router" data-switch="router" aria-label="llm-router documentation version"><option value="../../router/1.1.13/index.html" data-version="1.1.13" data-root="../../router/1.1.13/index.html" selected>1.1.13  · latest</option>
+<option value="../../router/1.1.12/index.html" data-version="1.1.12" data-root="../../router/1.1.12/index.html">1.1.12</option>
+<option value="../../router/1.1.11/index.html" data-version="1.1.11" data-root="../../router/1.1.11/index.html">1.1.11</option>
+<option value="../../router/1.1.10/index.html" data-version="1.1.10" data-root="../../router/1.1.10/index.html">1.1.10</option>
+<option value="../../router/1.1.9/index.html" data-version="1.1.9" data-root="../../router/1.1.9/index.html">1.1.9</option>
+<option value="../../router/1.1.8/index.html" data-version="1.1.8" data-root="../../router/1.1.8/index.html">1.1.8</option>
+<option value="../../router/1.1.7/index.html" data-version="1.1.7" data-root="../../router/1.1.7/index.html">1.1.7</option>
+<option value="../../router/1.1.6/index.html" data-version="1.1.6" data-root="../../router/1.1.6/index.html">1.1.6</option>
+<option value="../../router/1.1.5/index.html" data-version="1.1.5" data-root="../../router/1.1.5/index.html">1.1.5</option>
+<option value="../../router/1.1.4/index.html" data-version="1.1.4" data-root="../../router/1.1.4/index.html">1.1.4</option>
+<option value="../../router/1.1.3/index.html" data-version="1.1.3" data-root="../../router/1.1.3/index.html">1.1.3</option>
+<option value="../../router/1.1.2/index.html" data-version="1.1.2" data-root="../../router/1.1.2/index.html">1.1.2</option>
+<option value="../../router/1.1.1/index.html" data-version="1.1.1" data-root="../../router/1.1.1/index.html">1.1.1</option>
+<option value="../../router/1.1.0/index.html" data-version="1.1.0" data-root="../../router/1.1.0/index.html">1.1.0</option>
+<option value="../../router/1.0.8/index.html" data-version="1.0.8" data-root="../../router/1.0.8/index.html">1.0.8</option>
+<option value="../../router/1.0.7/index.html" data-version="1.0.7" data-root="../../router/1.0.7/index.html">1.0.7</option>
+<option value="../../router/1.0.6/index.html" data-version="1.0.6" data-root="../../router/1.0.6/index.html">1.0.6</option>
+<option value="../../router/1.0.5/index.html" data-version="1.0.5" data-root="../../router/1.0.5/index.html">1.0.5</option>
+<option value="../../router/1.0.4/index.html" data-version="1.0.4" data-root="../../router/1.0.4/index.html">1.0.4</option>
+<option value="../../router/1.0.3/index.html" data-version="1.0.3" data-root="../../router/1.0.3/index.html">1.0.3</option>
+<option value="../../router/1.0.1/index.html" data-version="1.0.1" data-root="../../router/1.0.1/index.html">1.0.1</option>
+<option value="../../router/1.0.0/index.html" data-version="1.0.0" data-root="../../router/1.0.0/index.html">1.0.0</option>
+<option value="../../router/0.9.6/index.html" data-version="0.9.6" data-root="../../router/0.9.6/index.html">0.9.6</option>
+<option value="../../router/0.9.5/index.html" data-version="0.9.5" data-root="../../router/0.9.5/index.html">0.9.5</option>
+<option value="../../router/0.9.4/index.html" data-version="0.9.4" data-root="../../router/0.9.4/index.html">0.9.4</option>
+<option value="../../router/0.9.2/index.html" data-version="0.9.2" data-root="../../router/0.9.2/index.html">0.9.2</option>
+<option value="../../router/0.9.1/index.html" data-version="0.9.1" data-root="../../router/0.9.1/index.html">0.9.1</option>
+<option value="../../router/0.9.0/index.html" data-version="0.9.0" data-root="../../router/0.9.0/index.html">0.9.0</option>
+<option value="../../router/0.8.0/index.html" data-version="0.8.0" data-root="../../router/0.8.0/index.html">0.8.0</option>
+<option value="../../router/0.7.0/index.html" data-version="0.7.0" data-root="../../router/0.7.0/index.html">0.7.0</option>
+<option value="../../router/0.6.9/index.html" data-version="0.6.9" data-root="../../router/0.6.9/index.html">0.6.9</option>
+<option value="../../router/0.6.8/index.html" data-version="0.6.8" data-root="../../router/0.6.8/index.html">0.6.8</option>
+<option value="../../router/0.6.7/index.html" data-version="0.6.7" data-root="../../router/0.6.7/index.html">0.6.7</option>
+<option value="../../router/0.6.6/index.html" data-version="0.6.6" data-root="../../router/0.6.6/index.html">0.6.6</option>
+<option value="../../router/0.6.5/index.html" data-version="0.6.5" data-root="../../router/0.6.5/index.html">0.6.5</option>
+<option value="../../router/0.6.4/index.html" data-version="0.6.4" data-root="../../router/0.6.4/index.html">0.6.4</option>
+<option value="../../router/0.6.3/index.html" data-version="0.6.3" data-root="../../router/0.6.3/index.html">0.6.3</option>
+<option value="../../router/0.6.2/index.html" data-version="0.6.2" data-root="../../router/0.6.2/index.html">0.6.2</option>
+<option value="../../router/0.6.1/index.html" data-version="0.6.1" data-root="../../router/0.6.1/index.html">0.6.1</option>
+<option value="../../router/0.6.0/index.html" data-version="0.6.0" data-root="../../router/0.6.0/index.html">0.6.0</option>
+<option value="../../router/0.5.2/index.html" data-version="0.5.2" data-root="../../router/0.5.2/index.html">0.5.2</option>
+<option value="../../router/0.5.1/index.html" data-version="0.5.1" data-root="../../router/0.5.1/index.html">0.5.1</option>
+<option value="../../router/0.5.0/index.html" data-version="0.5.0" data-root="../../router/0.5.0/index.html">0.5.0</option>
+<option value="../../router/0.4.6/index.html" data-version="0.4.6" data-root="../../router/0.4.6/index.html">0.4.6</option>
+<option value="../../router/0.4.5/index.html" data-version="0.4.5" data-root="../../router/0.4.5/index.html">0.4.5</option>
+<option value="../../router/0.4.4/index.html" data-version="0.4.4" data-root="../../router/0.4.4/index.html">0.4.4</option>
+<option value="../../router/0.4.3/index.html" data-version="0.4.3" data-root="../../router/0.4.3/index.html">0.4.3</option>
+<option value="../../router/0.4.2/index.html" data-version="0.4.2" data-root="../../router/0.4.2/index.html">0.4.2</option>
+<option value="../../router/0.4.1/index.html" data-version="0.4.1" data-root="../../router/0.4.1/index.html">0.4.1</option>
+<option value="../../router/0.4.0/index.html" data-version="0.4.0" data-root="../../router/0.4.0/index.html">0.4.0</option>
+<option value="../../router/0.3.1/index.html" data-version="0.3.1" data-root="../../router/0.3.1/index.html">0.3.1</option>
+<option value="../../router/0.3.0/index.html" data-version="0.3.0" data-root="../../router/0.3.0/index.html">0.3.0</option>
+<option value="../../router/0.2.3/index.html" data-version="0.2.3" data-root="../../router/0.2.3/index.html">0.2.3</option>
+<option value="../../router/0.2.2/index.html" data-version="0.2.2" data-root="../../router/0.2.2/index.html">0.2.2</option>
+<option value="../../router/0.2.1/index.html" data-version="0.2.1" data-root="../../router/0.2.1/index.html">0.2.1</option>
+<option value="../../router/0.2.0/index.html" data-version="0.2.0" data-root="../../router/0.2.0/index.html">0.2.0</option>
+<option value="../../router/0.1.1/index.html" data-version="0.1.1" data-root="../../router/0.1.1/index.html">0.1.1</option>
+<option value="../../router/0.1.0/index.html" data-version="0.1.0" data-root="../../router/0.1.0/index.html">0.1.0</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/overview.html">Getting started</a></h2><ul><li><a href="../../router/1.1.13/overview.html">Overview</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/installation.html">Installation</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-api/docs/env-definitions.html">Configuration</a></h2><ul><li><a href="../../router/1.1.13/llm-router-api/docs/env-definitions.html">Environment Variables</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/models-config.html">Models configuration description (JSON)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-api/docs/keepalive.html">Routing &amp; resilience</a></h2><ul><li><a href="../../router/1.1.13/llm-router-api/docs/keepalive.html">Keep‑Alive Utility Overview</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/lb-strategies.html">Load Balancing Strategies</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-api/core/auditor/index.html">Security &amp; auditing</a></h2><ul><li><a href="../../router/1.1.13/llm-router-api/core/auditor/index.html">Auditing subsystem – llm-router</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/authentication.html">Authentication &amp; Authorization</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/rate-limiting.html">Rate Limiting</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-api/docs/routing-metrics.html">Observability</a></h2><ul><li><a href="../../router/1.1.13/llm-router-api/docs/routing-metrics.html">Router Prometheus Metrics</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-api/index.html">REST API</a></h2><ul><li><a href="../../router/1.1.13/llm-router-api/index.html">REST API reference</a></li><li><a href="../../router/1.1.13/llm-router-api/endpoints/index.html">Endpoints Overview</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/endpoint-dev.html">Endpoint Development Guide</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-cli/index.html">CLI</a></h2><ul><li><a href="../../router/1.1.13/llm-router-cli/index.html">llm-router CLI — Command Reference</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/llm-router-lib/index.html">Python library</a></h2><ul><li><a href="../../router/1.1.13/llm-router-lib/index.html">llmrouterlib</a></li><li><a href="../../router/1.1.13/llm-router-lib/response-models.html">Response models</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/helm-charts/index.html">Deployment</a></h2><ul><li><a href="../../router/1.1.13/helm-charts/index.html">LLM‑Router Helm Chart</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/examples/index.html">Examples</a></h2><ul><li><a href="../../router/1.1.13/examples/index.html">Integration Examples with LLM Router</a></li><li><a href="../../router/1.1.13/examples/quickstart/index.html">Full Stack with Local Models</a></li><li><a href="../../router/1.1.13/examples/integration/index.html">Integration smoke scripts</a></li><li><a href="../../router/1.1.13/examples/readme-llamaindex.html">Using LlamaIndex with Local Models via the LLM‑Router</a></li><li><a href="../../router/1.1.13/examples/quickstart/google-gemma3-12b-it/vllm.html">vLLM + google/gemma‑3‑12b‑it – Quick‑Start Guide (Ubuntu)</a></li><li><a href="../../router/1.1.13/examples/quickstart/speakleash-bielik-11b-v2-3-instruct/vllm.html">vLLM + speakleash/Bielik-11B-v2.3-Instruct – Przewodnik Szybkiego Startu (Ubuntu)</a></li><li><a href="../../router/1.1.13/examples/quickstart/speakleash-bielik-11b-v2-3-instruct/index.html">🚀 Przewodnik Szybkiego Startu dla speakleash/Bielik-11B-v2.3-Instruct z vLLM &amp; LLM‑Router</a></li><li><a href="../../router/1.1.13/examples/quickstart/google-gemma3-12b-it/index.html">🚀 Quick‑Start Guide for google/gemma-3-12b‑it with vLLM &amp; LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/changelog.html">Release notes</a></h2><ul><li><a href="../../router/1.1.13/changelog.html">Changelog</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../router/1.1.13/docs/ci.html">Other docs</a></h2><ul><li><a href="../../router/1.1.13/docs/ci.html">CI/CD</a></li><li><a href="../../router/1.1.13/llm-router-api/docs/tracing.html">Request Tracing — the id a request is known by</a></li></ul></section></details></div><div data-nav-repo="plugins"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-plugins</span></summary><div class="side-head"><span class="side-v mono">v0.1.9</span><span class="side-tag old">archived</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-plugins version</span><select id="versions-plugins" data-switch="plugins" aria-label="llm-router-plugins documentation version"><option value="../0.1.10/changelog.html" data-version="0.1.10" data-root="../0.1.10/index.html">v0.1.10  · latest</option>
+<option value="changelog.html" data-version="0.1.9" data-root="index.html" selected>v0.1.9</option>
+<option value="../0.1.8/changelog.html" data-version="0.1.8" data-root="../0.1.8/index.html">v0.1.8</option>
+<option value="../0.1.7/changelog.html" data-version="0.1.7" data-root="../0.1.7/index.html">v0.1.7</option>
+<option value="../0.1.6/changelog.html" data-version="0.1.6" data-root="../0.1.6/index.html">v0.1.6</option>
+<option value="../0.1.5/changelog.html" data-version="0.1.5" data-root="../0.1.5/index.html">v0.1.5</option>
+<option value="../0.1.4/changelog.html" data-version="0.1.4" data-root="../0.1.4/index.html">v0.1.4</option>
+<option value="../0.1.3/index.html" data-version="0.1.3" data-root="../0.1.3/index.html">v0.1.3</option>
+<option value="../0.1.2/index.html" data-version="0.1.2" data-root="../0.1.2/index.html">v0.1.2</option>
+<option value="../0.1.1/index.html" data-version="0.1.1" data-root="../0.1.1/index.html">v0.1.1</option>
+<option value="../0.1.0/index.html" data-version="0.1.0" data-root="../0.1.0/index.html">v0.1.0</option>
+<option value="../0.0.6/index.html" data-version="0.0.6" data-root="../0.0.6/index.html">v0.0.6</option>
+<option value="../0.0.5/index.html" data-version="0.0.5" data-root="../0.0.5/index.html">v0.0.5</option>
+<option value="../0.0.2/index.html" data-version="0.0.2" data-root="../0.0.2/index.html">v0.0.2</option>
+<option value="../0.0.1/index.html" data-version="0.0.1" data-root="../0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="index-2.html">Plugins overview</a></h2><ul><li><a href="index-2.html">Plugins overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="llm-router-plugins/maskers/fast-masker/index.html">Masker plugins</a></h2><ul><li><a href="llm-router-plugins/maskers/fast-masker/index.html">Overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="llm-router-plugins/utils/routing/agentic-routing/claude-code/index.html">Routing plugins</a></h2><ul><li><a href="llm-router-plugins/utils/routing/agentic-routing/claude-code/index.html">Claude Code Model Swap (agenticroutingclaude_code)</a></li><li><a href="llm-router-plugins/utils/routing/agentic-routing/codex/index.html">Codex CLI Routing (agenticroutingcodex)</a></li><li><a href="llm-router-plugins/utils/routing/agentic-routing/codex/codex-eval-howto-en.html">Codex routing calibration and evaluation</a></li><li><a href="llm-router-plugins/utils/routing/agentic-routing/codex/codex-eval-howto-pl.html">Kalibracja i ewaluacja routingu Codexa</a></li><li><a href="llm-router-plugins/utils/routing/agentic-routing/readme-learning.html">Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved</a></li><li><a href="llm-router-plugins/utils/routing/semantic-biencoder/index.html">Semantic BiEncoder Routing (semanticbiencoderrouting)</a></li><li><a href="llm-router-plugins/utils/routing/index.html">Semantic Routing Plugins</a></li><li><a href="llm-router-plugins/utils/routing/simple-semantic/index.html">Simple Semantic Routing (simplesemanticrouting)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="llm-router-plugins/utils/knowledge/agentic-knowledge/index.html">Utility plugins</a></h2><ul><li><a href="llm-router-plugins/utils/knowledge/agentic-knowledge/index.html">Agentic knowledge layer (agentic_knowledge)</a></li><li><a href="llm-router-plugins/utils/rag/langchain-rag.html">LangChain RAG Plugin for LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="scripts/plugins/auto-codex/eval/index.html">Plugin scripts</a></h2><ul><li><a href="scripts/plugins/auto-codex/eval/index.html">Codex routing — offline corpus and replay</a></li><li><a href="scripts/plugins/auto-codex/payload-parser/index.html">Codex routing — per-request payload export</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="docs/plugin-agentic-routing-claude-code.html">Other plugins docs</a></h2><ul><li><a href="docs/plugin-agentic-routing-claude-code.html">Agentic Claude Code routing guide</a></li><li><a href="docs/plugin-agentic-routing-codex.html">Agentic Codex routing guide</a></li><li><a href="docs/plugin-semantic-biencoder-routing.html">Bi-encoder semantic routing guide</a></li><li><a href="changelog.html" class="active">Changelog</a></li><li><a href="docs/plugin-fast-masker.html">FastMasker plugin guide</a></li><li><a href="docs/knowledge-base.en.html">Knowledge base operator guide</a></li><li><a href="docs/plugin-langchain-rag.html">LangChain RAG plugin guide</a></li><li><a href="docs/plugin-nask-guard.html">NASK guardrail guide</a></li><li><a href="docs/plugin-pii-masker.html">PII masker plugin guide</a></li><li><a href="poprawa-kb.html">POPRAWAKB — plan naprawy warstwy wiedzy (agenticknowledge)</a></li><li><a href="docs/knowledge-base.pl.html">Przewodnik operatora bazy wiedzy</a></li><li><a href="docs/plugin-simple-semantic-routing.html">Simple semantic routing guide</a></li><li><a href="docs/plugin-sojka-guard.html">Sojka guardrail guide</a></li></ul></section></details></div><div data-nav-repo="services"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-services</span></summary><div class="side-head"><span class="side-v mono">v0.0.4</span><span class="side-tag live">latest</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-services version</span><select id="versions-services" data-switch="services" aria-label="llm-router-services documentation version"><option value="../../services/0.0.4/index.html" data-version="0.0.4" data-root="../../services/0.0.4/index.html" selected>v0.0.4  · latest</option>
+<option value="../../services/0.0.3/index.html" data-version="0.0.3" data-root="../../services/0.0.3/index.html">v0.0.3</option>
+<option value="../../services/0.0.2/index.html" data-version="0.0.2" data-root="../../services/0.0.2/index.html">v0.0.2</option>
+<option value="../../services/0.0.1/index.html" data-version="0.0.1" data-root="../../services/0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../services/index-2.html">Services overview</a></h2><ul><li><a href="../../services/index-2.html">llm-router services</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../services/llm-router-services/guardrails/index.html">Guardrail services</a></h2><ul><li><a href="../../services/llm-router-services/guardrails/index.html">Guardrails Package</a></li><li><a href="../../services/llm-router-services/guardrails/speakleash/index.html">Integration of Bielik‑Guard‑0.1B as llm‑router guardrail service (Sojka)</a></li><li><a href="../../services/llm-router-services/guardrails/nask/index.html">Integration of HerBERT‑PL‑Guard with the naskpibguard_app.py Service</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../services/docker/index.html">Docker &amp; deployment</a></h2><ul><li><a href="../../services/docker/index.html">LLM‑Router Services – Docker Build &amp; Run Guide</a></li></ul></section></details></div></nav><div class="side-foot"><a href="../../..">&larr;&nbsp;landing page</a><a class="mono" href="search.json">search.json</a></div></aside>
+<main class="main" id="main"><nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../..">llm-router</a><span class="sep">/</span><a href="index.html">docs</a><span class="sep">/</span><a href="docs/plugin-agentic-routing-claude-code.html">Other plugins docs</a><span class="sep">/</span><em>Changelog</em>
+</nav>
+<article class="prose"><h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="link to this section">#</a></h1>
+<p>All notable changes to the <code>llm-router-plugins</code> package are documented here.
+Versions follow the <code>MAJOR.MINOR.PATCH</code> scheme; a new entry is added for every
+release tagged as <code>v&lt;version&gt;</code>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Changelog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.10</td>
+<td><strong>Added:</strong> the read path asks a better question and answers it with less — keywords mined from the user's sentence, <code>path_scope_for</code> scoped by shared module instead of common prefix, <code>max_results</code> derived from the mode's source limits, and the debug query built from the line that names the failure; a contested top-5 is re-asked through the cross-encoder before the block is built (<code>rerank_when_contested</code>, off by default); the signature bonus is continuous (Jaccard of the failure tokens) and a superseded same-file recipe is damped; lockfile-only patches stop quoting themselves into recipes and a reverted change is mined as <code>reverted_paths</code>; <code>--bootstrap-git</code> seeds a scope from the fix commits of its own history; the attribution window spans 3 requests with a 0.85-per-turn discount and a verdict is checked against the change itself — <code>adopted</code> at ≥40% diff overlap, unattributed below 5%, <code>reverted</code> at −1.0; the ranker gains a <code>pairwise</code> (RankNet) objective beside <code>pointwise</code>, a cross-repository meta-prior for cold scopes (<code>meta_prior_enabled</code>, off by default), and a 22-feature candidate (interactions, loop level, <code>is_human_doc</code>, <code>patch_sim_prior</code>, <code>query_intent_align</code>, <code>error_class_match</code>) under <code>SNAPSHOT_SCHEMA</code> 2; the tune gains <code>--search bayesian</code> (seeded TPE on the multi-criteria objective) and <code>--write-policy</code>, which writes the chosen point as a reviewable <code>agentic_knowledge.tuned.json</code> proposal the layer never loads. <strong>Changed:</strong> snapshots of schema 1 are refused, not read under the wrong names. <strong>Fixed:</strong> the attribution window no longer drops an entry a no-verdict turn was not meant to judge; <code>_commit_patch</code> shows the patch in the repository it mines from; <code>LabelStore</code> logs a failed write instead of raising; the tune's <code>--search</code>/<code>--evaluations</code>/<code>--write-policy</code> flags exist.</td>
+</tr>
+<tr>
+<td>0.1.9</td>
+<td><strong>Added:</strong> the knowledge layer accepts a green compiler, linter, type-checker or shell run as a verified fix (<code>verification_type</code>), mines two new kinds (<code>task_solution</code>, <code>tool_recipe</code>), scores injected knowledge so a debunked recipe sinks and a proven one rises, warns before a known dead end, and retries a path-scoped search that came back empty. <strong>Changed:</strong> injected diffs keep their line structure in fenced <code>``diff blocks (quote ceiling 1800, truncation never opens a fence), the pre-compaction archive reads as a</code>Previous Conversation Milestones<code>timeline, the cross-encoder reranker (</code>rerank_results<code>) and adaptive model escalation ship enabled by default (</code>strong_recipe_score<code></code>0.6<code>),</code>.plans` is excluded from the documentation scan. <strong>Fixed:</strong> stores archived compaction windows as complete documents to preserve full knowledge state during compaction.</td>
+</tr>
+<tr>
+<td>0.1.8</td>
+<td><strong>Fixed:</strong> NIP number detection in <code>NipRule</code> to support spaces and 3-2-2-3 grouping format (<code>118 193 42 72</code>, <code>118-19-34-272</code>); restricted <code>KrsRule</code> regex to plain 10-digit strings (<code>\d{10}</code>), preventing space-separated or malformed NIP numbers from being erroneously classified as KRS in the masking pipeline. <strong>Added:</strong> dedicated test suite in <code>tests/test_nip_rule.py</code> for NIP formatting, boundary conditions, markdown markers, and pipeline precedence over KRS.</td>
+</tr>
+<tr>
+<td>0.1.7</td>
+<td><strong>Added:</strong> exported all built-in rule classes (<code>KrsRule</code>, <code>RegonRule</code>, <code>PostalCodeRule</code>, <code>NrbRule</code>, <code>UrlRule</code>, <code>EuVatRule</code>, etc.) in <code>fast_masker.rules.__init__</code>. <strong>Changed:</strong> unified pseudonym formatting across all <code>FastMasker</code> rules via <code>_format_pseudo</code> helper in <code>BaseRule</code>, preventing duplicate outer brackets when custom bracketed formats (e.g. <code>[TAG_1]</code>, <code>{TAG}</code>) are passed from <code>anonymizer_fn</code>. <strong>Fixed:</strong> phone number boundary matching in <code>PhoneRule</code> (<code>(?&lt;!\d)</code> / <code>(?!\d)</code>) allowing detection adjacent to punctuation, quotes, and brackets; expanded Polish phone prefix support (infolines <code>80x</code>, mobile <code>88</code>, landline area codes <code>12</code>-<code>95</code>) and support for parenthesized area/country codes in domestic and international rules; corrected EU VAT validation (<code>is_valid_eu_vat</code>) to enforce valid EU member state prefixes and structure (including Polish NIP checksum validation for <code>PL</code>), eliminating false-positive VAT/NIP matches on concatenated text (e.g. <code>waluty2026</code>).</td>
+</tr>
+<tr>
+<td>0.1.6</td>
+<td><strong>Changed:</strong> a hybrid search is read on the scale its scores were produced on — a fused (RRF) rank is remapped onto 0-1 inside the result set that produced it before a bonus or a threshold is applied to it, and a hit carries the name of the scale its score lives on (<code>score_scale</code>), so <code>strong_recipe_score</code> and <code>min_similarity</code> are no longer read against a number of another kind. The sources a mode reads are read in parallel under one shared budget instead of one after another, and the shipped <code>read.timeout_seconds</code> falls to 3.0. The injected annotation gains a <code>metrics</code> block: how many searches the read made and how many the budget could not start. <strong>Fixed:</strong> a scope that arrives padded or with non-ASCII letters is normalized, transliteration included, before it becomes a collection name; an edit made by the shell itself — a redirect, <code>tee</code>, <code>sed -i</code> — is evidence of changed code again in a CLI without a patch tool; the read cache is keyed by the policy the mode reads with, so switching to a mode that asks a different question no longer serves the previous mode's answer; a document is named for the day its event was created, so a re-index does not collide with the documents of another day; a documentation scan that was truncated holds its prune instead of retiring files it never saw; the escalation threshold is compared on the scale its score was produced on, so a cosine-tuned <code>strong_recipe_score</code> does not silently stop firing under <code>rerank_results</code> — where a squashed cross-encoder logit tops out below the threshold — and a recipe that matches the failure's own signature and carries its verification command now counts on identity (reason <code>strong_recipe_identity</code>) instead of being reported as no known fix, with the mismatch named by a warning at start. <strong>Fixed:</strong> the package declares the dependencies its modules import at module level — <code>pandas</code>, <code>requests</code> and <code>numpy</code> — a fresh install of a masker no longer fails on <code>import pandas</code>; a test now reads the setup.py metadata and fails the suite if a module reaches for a package no requirement or extra declares, so the gap is caught at the first commit instead of at the first clean install. <strong>Added:</strong> <code>git_review</code> reads the repository's documentation the way <code>review</code> does, and <code>review</code> is its alias; a repository without mined documents skips the mined search and is still answered from the archive and the documentation; the indexing worker reports <code>pending</code> and <code>oldest_age</code> in its heartbeat; the miner names, in its diagnostics, the turn it read as no failure and the failure nothing changed for; a shell command an operator edits is visible in the mined document that quotes it.</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td><strong>Changed:</strong> <code>agentic_knowledge</code> stores one repository in one collection. Every document kind — mined knowledge, the pre-compaction archive, the repository's own documentation — is now written into <code>&lt;prefix&gt;_&lt;scope&gt;</code> and told apart by its engine <code>category</code>, which the engine resolves to a document set before scoring, so a search that did not ask for a category never sees it. <code>collection_layout</code> (<code>single</code>, the shipped default, or <code>split</code>, the older three-collections spelling for a deployment indexed with it) decides the collection a reader asks and a worker writes; the split layout keeps working for legacy data, and retention still sweeps the <code>..._sessions</code> collections it left behind. A mode still asks one question per source group — mined knowledge, the archive restricted to its <code>thread_id</code>, the documentation restricted by <code>doc_type</code> — whatever collection the layout gives them. <strong>Fixed:</strong> a search of one repository now returns a document of only that repository under either layout, and the retention pass deletes only the document kinds it names, so a shared collection can no longer age a README on the archive's clock.</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td><strong>Added:</strong> <code>agentic_knowledge</code> — a knowledge layer that runs behind the Codex router: per-work-mode retrieval of verified fixes, dead ends and the pre-compaction archive from the Semantic Search Engine, a masked learn-from-traffic write path through a Redis Stream and an indexing worker, and optional knowledge-or-escalate model selection. Adapters for Codex (full) and Claude Code (read-only), plus offline counterfactual evaluation. <strong>Fix:</strong> the <code>agentic_knowledge</code> collection names are reduced to the engine's character set at configuration time, so a repository scope that would produce a hyphen can no longer make every indexing attempt fail with a 500 at collection creation; the retention pass still sweeps the legacy <code>prefix-&lt;scope&gt;-sessions</code> archives; the repository of a request is read from the leading messages, so a compaction (which re-sends the whole window) is filed under its own project instead of into a scope-less prefix, and a request with no known repository publishes nothing; a search of a repository that has not been indexed yet is an empty answer, not a failed search <strong>Added:</strong> engine login for a Semantic Search Engine that authenticates by username and password rather than by a pre-issued token (<code>SSE_API_USERNAME</code>/<code>SSE_API_PASSWORD</code>); every mined episode now carries the work <strong>phase</strong> its evidence names (<code>test</code>, <code>implement</code>, …) in its header and in <code>metadata_json.phase</code>, and a retrieval source can be restricted in its policy to phases (<code>"phases": ["test"]</code>) or to routing modes (<code>"modes": ["debug"]</code>) — the filter is engine-side, unions across names, intersects the source's categories, never touches the archived window whose <code>thread_id</code> owns the single metadata slot, and a policy cannot mix the two dimensions in one request. <strong>Added:</strong> <code>agentic_knowledge</code> indexes the repository's own documentation — a heading-aware scan of its <code>*.md</code> files published as <code>doc</code> documents, republished on content change, superseded documents retired through a <code>docs_prune</code> control message (never on a truncated scan), plus the <code>llm-router-agentic-kb-docs</code> command and the <code>docs</code> policy section. Documentation now lives in <code>&lt;prefix&gt;_&lt;scope&gt;_docs</code>, is read per work mode through <code>doc_types</code>, is searched on the turn's subject rather than its failure signature, and a guide about a file the turn edits outranks one that is not. On top of retrieval a session carries a <strong>standing documentation map</strong> — structural, stable per repository, budgeted first — and every mined fix or dead end points at the page that documents the module it touched. <strong>Fix:</strong> the Codex routing record follows the phase that was actually routed with instead of the last signal it could rebuild, so an interleaved command no longer freezes the record and repeats a conflict on every request of the turn (captured-session replay: 11 conflicts -&gt; 0). <strong>Added:</strong> <code>RememberResult</code> carries why a memory write was skipped; the log names the real cause instead of an undifferentiated <code>version conflict</code>. <strong>Added:</strong> <code>agentic_knowledge</code> mines <code>playbook</code> — a change a test run accepted with no failure in between — so the correct steps of a task are knowledge too, not only the ones that went wrong; a mode routing did not resolve is served by a <code>*</code> fallback policy instead of reading nothing; every mode now reads the kinds it ignored (<code>doc</code> in <code>debug</code>/<code>test</code>, <code>deadend</code> in <code>implement</code>, <code>playbook</code>/<code>recipe</code> where a plan or a review could use them). <strong>Fix:</strong> a read budget equal to one engine call started no search of any request — the deadline left no room for the call it budgeted — which looked like an empty knowledge base; the budget is now raised above one call at validation, defaults to three calls, and the "searches not started" warning names both numbers and repeats at most once per repository per interval.</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td><strong>Added:</strong> an accepted semantic decision can be carried across one command generation (<code>MEMORY_CARRY_DECISIONS</code>). <strong>Changed:</strong> semantic rankings are read against their own scale; the phase layer separates work states from shell noise; CLI-injected context is kept out of the intent text.</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td><strong>Added:</strong> optional Redis-backed shared session memory with <code>MEMORY_MAX_RETRIES</code>; offline routing evaluation with calibration replay; a configurable <code>phase</code> layer reading assistant actions and tool activity; heuristic <code>negation_pattern</code> / <code>min_margin</code> / <code>weights</code>; <code>per_target_top_k</code> aggregation. <strong>Changed:</strong> mode definitions refined; semantic context built from the latest assistant utterance only.</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td><strong>Added:</strong> <code>ClaudeCodeRoutingPlugin</code> (tier-to-model mapping); <code>lint_signals</code> start-up validation; <code>classify_max_chars</code> budget. <strong>Changed:</strong> <code>agentic_routing</code> consolidated into <code>CodexRoutingPlugin</code>; word-boundary heuristic matching; similarity threshold lowered to <code>0.51</code>; sliding-window encoding for over-length queries.</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td><strong>Deps:</strong> moved to <code>radlab-pii-classification</code>; additional files shipped in the distribution.</td>
+</tr>
+<tr>
+<td>0.0.6</td>
+<td><strong>Added:</strong> <code>SemanticBiEncoder</code> routing with a persisted FAISS store (<code>vector_store_path</code>) and persistence tests. <strong>Changed:</strong> <code>simple_semantic_routing</code> removed in favour of the BiEncoder; embedding model referenced by package identifier.</td>
+</tr>
+<tr>
+<td>0.0.5</td>
+<td><strong>Added:</strong> <code>TimeRule</code>, an IBAN masking test suite, spaced car-plate formats. <strong>Changed:</strong> multi-format IBAN anchors, <code>_iban_mod97</code> moved to <code>validators</code>, PEP 8 import cleanup and no <code>__init__.py</code> re-exports.</td>
+</tr>
+<tr>
+<td>0.0.2</td>
+<td><strong>Added:</strong> PII masking plugin, dynamic pseudonym generation with de-anonymization in <code>FastMasker</code>, LangChain RAG plugin with CLI, <code>SojkaGuardPlugin</code>, lint/format/type/security configuration. <strong>Changed:</strong> <code>mask()</code> returns <code>(masked_text, mappings)</code>; <code>numpy</code> loaded only when LangChain RAG is enabled.</td>
+</tr>
+<tr>
+<td>0.0.1</td>
+<td><strong>Added:</strong> <code>fast_masker</code> plugin (IP, KRS, JWT, NRB, NIP, URL, SSN and other rules), packaging (<code>setup.py</code>) with the initial <code>.version</code>, License section in the README.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="link to this section">#</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="link to this section">#</a></h3>
+<ul>
+<li><strong>The miner quotes fairly, and says when it cuts.</strong> The diff a document
+  carries is spent file by file under a budget: an envelope is split into its
+  per-file sections, source files are quoted before generated bookkeeping
+  (<code>dist/</code>, <code>build/</code>, lockfiles, snapshots, the miner's own list), a section
+  that fits only partly is cut in front of the next <code>*** Update File:</code> header
+  rather than in the middle of a hunk, and every file the budget could not
+  reach is named in a marker — a partial document that reads as complete
+  sends the next session to apply half of a fix. The kinds that carry a whole
+  task (<code>playbook</code>, <code>task_solution</code>) quote under a wider ceiling (8000,
+  against the 4000 of a single failure's fix; the read path already holds the
+  real ceiling, the assembler quotes 1800–3000 of whatever is retrieved), and
+  a ceiling an operator lowered below a kind's own wins for every kind. The
+  cut is counted: each mining pass reports a <code>truncated</code> diagnostic, the layer
+  records <code>mined_docs</code> / <code>mined_truncated</code> per scope, and <code>stats</code> prints them
+  as <code>mined</code> / <code>trunc</code> columns beside the new <code>truncated_share</code> rate.</li>
+<li><strong>The read path asks a better question, and answers it with less.</strong> <code>_extract_keywords</code>
+  mines the user's own sentence as well as the failure and the command — backticked
+  identifiers, <code>snake_case</code> and <code>CamelCase</code> tokens included — so a <code>plan</code> or <code>implement</code>
+  turn whose query was empty before now asks the text index something, and agent verbs
+  stop counting as keywords. <code>path_scope_for</code> reads the <em>module</em> the paths share instead
+  of their common prefix, so <code>src/auth/jwt.py</code> and <code>tests/auth/test_jwt.py</code> scope the
+  search to <code>auth</code> instead of zeroing the filter; a scope that would filter everything
+  back out is dropped, not applied. <code>max_results</code> is derived from the mode's source
+  limits as <code>max(6, min(limits × 2, 12))</code> — the old floor of 15 made the engine fetch
+  150 vectors per query and queue for seconds — and the debug query is built from the
+  line that names the failure, not the <code>Process exited</code> wrapper or the traceback frames
+  around it.</li>
+<li><strong>The store re-asks a contested result before the block is built.</strong> A <code>debug</code> request
+  whose top hits sit within <code>rerank_contested_gap</code> of each other (default <code>0.05</code>) is
+  answered by a second pass over the top five with the cross-encoder, under the same
+  deadline the first search ran under: the cost is paid only when the engine was not
+  confident, and a rerank that cannot finish in time is the first pass's answer, not a
+  timeout. <code>rerank_when_contested</code>, <code>rerank_contested_gap</code> and <code>rerank_top_k</code>
+  (<code>…_RERANK_WHEN_CONTESTED</code>, <code>…_RERANK_CONTESTED_GAP</code>, <code>…_RERANK_TOP_K</code>) keep it off by
+  default until a deployment's CPU can spare it.</li>
+<li><strong>The assembler ranks by resemblance, not by coincidence.</strong> The signature bonus is
+  continuous: a failure apart by one variable name from the document's earns a share of
+  the full bonus in proportion to the Jaccard of their tokens instead of nothing. A
+  recipe that is superseded — an older document for the same file whose failure the
+  newer, better-attested document also names — is damped by half a vote, so a block
+  does not carry two fixes for one file when one of them is what the agent stopped
+  doing. A single, highly relevant recipe may spend up to 3000 characters instead of the
+  shared quote ceiling, because a fix that is cut off is a fix that is not applied. The
+  block opens with <code>&gt; [!IMPORTANT]</code> and its dead ends under
+  <code>## Known dead ends (DO NOT ATTEMPT)</code>, which the models that repeat abandoned
+  approaches are least likely to ignore.</li>
+<li><strong>The miner writes less noise, and reads an undo as a verdict.</strong> Patches that change
+  nothing but lockfiles or build output no longer quote themselves into a recipe; a
+  <code>git checkout --</code> / <code>git restore</code> / <code>git revert</code> of a file the turn just changed is
+  mined as <code>reverted_paths</code>, the explicit negative signal that the advice was applied
+  and rejected; <code>turn_added_lines</code> hands the credit assignment the side of the adoption
+  comparison that cannot be recomputed later.</li>
+<li><strong>A repository can bootstrap its knowledge base from its own history.</strong>
+  <code>llm-router-agentic-kb-learner --bootstrap-git REPO_ROOT</code> (with <code>--bootstrap-limit</code>
+  and <code>--bootstrap-since</code>) reads the commit subjects that say a change repaired
+  something — <code>fix</code>, <code>bugfix</code>, <code>hotfix</code>, <code>repair</code>, <code>correct</code>, <code>revert</code> — and publishes
+  one recipe per file each touched, with the commit's patch quoted and the subject as
+  the signature, through the same publisher the proxy uses, so re-running a bootstrap
+  is a no-op. A cold deployment on its first project has no meta-prior to start from and
+  no labels of its own yet; the fix commits it already made are the closest thing to
+  either, and a commit that only bumped a lockfile is a dependency, not a fix, and is
+  skipped. A repository without a git history is nothing, not an error.</li>
+<li><strong>The verdict is attributed across the turns it actually spans, and checked against
+  what the agent did.</strong> A request's documents are kept in a window of
+  <code>_ATTRIBUTION_HORIZON</code> (3) requests instead of the one turn the layer used to claim,
+  so an agent that is shown a fix, edits on the next turn and runs the test that proves
+  it on the one after is credited: the verdict walks the window from the newest request
+  to the oldest, each injection judged at its own delay, discounted by
+  <code>_ATTRIBUTION_DISCOUNT</code> (0.85) per turn of it, and a turn that proves nothing keeps
+  the window it was given — a no-verdict is not a verdict of zero, and the entries wait
+  for one. A document is credited once per verdict, at the nearest injection that
+  showed it: three consecutive showings and one green test are one piece of evidence,
+  not three, because counting the same evidence three times is the self-reinforcement
+  the monitors exist to catch. <strong>The label is now checked against the change itself.</strong>
+  A document that shares a file with a resolved turn is credited <code>1.0</code> as <code>adopted</code> when
+  the turn repeated at least 40% of the lines the document's diff adds — shown, adopted,
+  green is the only causal chain the layer can observe; it is logged as an exposure with
+  no label when it repeated less than 5% of them — same file, none of the change, the
+  turn had its own reason to be there, and a credit it did not cause is not a credit.
+  A document about a file the agent reverted is labelled <code>-1.0</code> as <code>reverted</code>, whatever
+  else the turn shows: applied and then undone is the strongest negative available
+  without waiting for the failure to come back.</li>
+<li><strong>The ranker fits the ranking, not just the labels.</strong> <code>learning.loss</code> gains
+  <code>pairwise</code> beside the original <code>pointwise</code>: the objective is then the
+  log-likelihood of the order, one comparison at a time — the probability that the
+  document a request credited should have stood above the one it blamed — built only
+  from pairs of opposite judgements of the <em>same</em> request, capped at 20000 and taken in
+  a deterministic order so the same corpus fits to the same weights. The Newton step is
+  RankNet's, over the difference of the two feature vectors, with the same ridge prior
+  and the same backtracking as the pointwise fit. A corpus whose verdicts never
+  contradict a request has an order to learn and nothing to learn it from, and the fit
+  falls back to pointwise — and the report names which of the two actually ran, because
+  "pairwise was asked" and "pairwise fitted" are two different answers.</li>
+<li><strong>A cold repository starts from what the others learned.</strong> <code>compute_meta_prior</code>
+  takes the mean of the weight vectors the scopes this pass <em>accepted</em> — a fit the gate
+  refused carries the neutral vector, and a neutral vector is not a repository's
+  opinion, it is the absence of one — and refuses to write it at all below
+  <code>meta_prior_min_scopes</code> (3) accepted scopes, because one repository's weights are
+  that repository's accidents and a prior of accidents is worse than the policy. The
+  learner reads the prior once per pass (<code>meta_prior_enabled</code>, off by default), fits
+  every touched scope from it as a MAP prior, and rewrites it from what this pass
+  accepted; a pass that accepted nothing leaves the prior alone, because a pass that
+  saw no evidence is not a reason to forget the evidence an earlier pass saw. The prior
+  lives at <code>{prefix}:meta_prior</code> under the same schema the snapshots use, and a prior of
+  another schema or the wrong length is read as no prior.</li>
+<li><strong>The candidate carries the state the document sits in.</strong> <code>CandidateFeatures</code> grows
+  from 15 to 22 features, at the end of the vector so the order of the first fifteen
+  is unchanged: <code>score_x_path</code> and <code>sig_x_cmd</code> (the interactions the plan named),
+  <code>agent_loop_level</code> (saturating at eight — the first try wants the general and the
+  third wants the specific, the verified, the about-this-failure), <code>is_human_doc</code>
+  (documentation is prose about how the repository does things; a recipe is a record of
+  what happened, and a corpus that varies only one of the two cannot identify the
+  weight of the other), <code>patch_sim_prior</code> (how much of the document's diff the turn's
+  own change repeats — the label the credit assignment reads, as the feature the model
+  reads it with), <code>query_intent_align</code> (a fix in debug, a procedure in implement, a
+  page in plan — whether the match is the kind of document the turn is looking for,
+  which text matching cannot see) and <code>error_class_match</code> (the class of the exception,
+  <code>KeyError</code> not the message, matched case-folded; both halves of the pair must name
+  the class). <code>SNAPSHOT_SCHEMA</code> is now 2, and a snapshot of another schema is refused,
+  not read under the wrong names.</li>
+<li><strong>The tune searches the space instead of walking it.</strong> <code>--search bayesian</code> replaces
+  the grid with a TPE walk on a <code>--evaluations</code> budget (default 40): the first eight
+  measurements are uniform, each one after that is proposed by the ratio of the
+  Parzen-window density of the measurements that earned most to the density of the
+  rest, half the candidates drawn from each, and a proposal that repeats a measured
+  point is resampled and then given up on in favour of a uniform draw. The search
+  ranks on the multi-criteria objective the plan named —
+  <code>hit + 0.3·recall − λ·chars − 1.5·max(0, floor − precision)</code> — because a point that
+  cannot keep the precision floor pays a penalty that grows without bound as it misses
+  it, and a very high hit rate cannot buy its way under a constraint the number
+  contains. The walk is deterministic under <code>--seed</code>: the same dataset, budget and seed
+  propose the same points in the same order, which is the only reason a report saying
+  "the search found this" can be checked by anyone but the machine that found it.
+  <code>--write-policy</code> writes the chosen point next to the report as
+  <code>agentic_knowledge.tuned.json</code>, a proposal with the numbers it claims so the merge
+  into the real policy is a diff against the evidence: the layer never reads the file,
+  and a tool that edits the policy it measured against has answered its own question.</li>
+<li><strong>The feature table the fit can move is named in the report.</strong> A corpus that varies
+  none of a feature's values cannot identify its weight, and the report of a fit now
+  says which features it could move — the varied ones inside the learnable set — so a
+  scope that "learned nothing" can be read as "the corpus held no variation to learn
+  from" rather than as a failure of the fit.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="link to this section">#</a></h3>
+<ul>
+<li><strong>Indexing stops masking by default; the scrubbing is an opt-in.</strong> The worker ran
+  every document through <code>FastMasker</code> and threw the mappings away, which is the right
+  deal for a secret and the wrong one for a sentence: the IBAN anchor reads a
+  two-letter word as a country code (<code>must</code> is <code>MU</code>), consumes the words behind it up
+  to that country's account length, and — when an <code>x</code> falls inside the run, as the <code>x</code>
+  of <code>external</code> does — skips the checksum that would have refused it. A guide of this
+  repository's own came back as <code>outbound content {BANK_ACCOUNT_…}nal policy</code>,
+  indexed with a hole in the middle of a sentence and no mapping to put the words
+  back, and the hole is what the next agent reads. Masking now hangs off
+  <code>write.index_masking_enabled</code> / <code>LLM_ROUTER_KNOWLEDGE_AGENTIC_INDEX_MASKING_ENABLED</code>,
+  default <code>false</code>: the body, the header's free-text values and the metadata are
+  written as they arrived, the masker is never constructed, and the rule that a value
+  the reader filters on is never masked holds for free. A deployment that indexes
+  documents it considers sensitive turns it on and pays for the damaged text.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="link to this section">#</a></h3>
+<ul>
+<li><strong>The attribution window no longer loses a verdict a turn early.</strong> <code>_settle_feedback</code>
+  popped the whole window on every request, so a turn that neither proved nor
+  disproved what the previous one showed dropped the previous entry before the next
+  verdict could read it: the multi-turn credit the window exists for never arrived.
+  The entries are now walked, and only the ones the verdict of this turn read leave;
+  the rest stay, capped at the horizon by the arrival that keeps writing them.</li>
+<li><strong><code>_commit_patch</code> runs in the repository it shows the patch of.</strong> The <code>git show</code>
+  that quotes a bootstrap commit's change to a file was run from the process's working
+  directory, so on a machine where the layer's own checkout is a different repository
+  it resolved the commit — or the path — against the wrong history. The repository the
+  bootstrap was asked on is the repository the patch is shown from.</li>
+<li><strong><code>LabelStore</code> reports a failed write instead of raising.</strong> The store's <code>merge</code>
+  caught a Redis failure and called a <code>_warn</code> helper it did not define, so the first
+  write failure of a pass turned the pass into an exception rather than into a logged
+  warning and a local copy of the corpus.</li>
+<li>
+<p><strong>The tune's <code>--search</code>, <code>--evaluations</code> and <code>--write-policy</code> flags exist.</strong> <code>main</code>
+  read all three from the parser, and <code>build_parser</code> defined none of them, so the
+  Bayesian search could only be reached by calling <code>tune()</code> directly; a run with
+  <code>--search bayesian</code> on the command line failed with an unrecognized argument.</p>
+</li>
+<li>
+<p><strong>The knowledge layer can learn from its own traffic (<code>learning</code>, opt-in).</strong> The layer has
+  always voted on what it injected — a verified fix credits the block, a returning failure
+  blames it — but every number that turns those votes into a ranking was chosen by hand.  They
+  can be estimated instead, and <code>learning.py</code> is the estimation: a document's reputation is a
+  Beta posterior with a half-life and Thompson sampling (so a recipe nobody has needed for two
+  months drifts back to <em>unknown</em> instead of staying famous), a per-scope ridge logistic
+  regression over the features a candidate already carries is fitted offline, and a per
+  <code>(mode, kind)</code> bandit learns what a character of one source's budget is worth.  Nothing
+  trains on the request path: the proxy reads a reputation from one hash and a versioned
+  snapshot from one key, writes the features it showed to a bounded training stream, and every
+  multiplier is clamped to the <code>0.3 … 1.5</code> range the static counter already used.  A fit the
+  holdout cannot separate, or a scope with too few labels, publishes a <em>neutral</em> snapshot —
+  which reads as <code>1.0</code> and is the layer as it behaves today.  The policy JSON is never
+  overwritten by a model; the model multiplies and the policy clamps.
+  <strong>The verdict is now graded per document</strong> rather than credited to the whole block:
+  <code>+1.0</code> names the failure that was fixed, <code>+0.5</code> shares a touched file or the command that
+  went green, <code>0.0</code> proves nothing about that document and trains nothing, <code>-1.0</code> was about the
+  failure that came back, <code>-0.3</code> rode along in a block that did not help; a document whose own
+  header names nothing falls back to the block's verdict, marked <code>coarse</code> so a fit can tell the
+  two kinds of credit apart.  A graded verdict enters the fit as its <strong>direction</strong> with weight
+  <code>|label|</code> — half an observation of success, a third of an observation against — because the
+  likelihood is Bernoulli's; putting the graded number in the target instead makes <code>+0.5</code> an
+  observation that <code>p = 0.5</code>, which teaches nothing while still counting as labelled when the
+  fit is gated, so a scope of plausible verdicts would clear the holdout and publish a model
+  that had learned nothing.  Off by default (<code>learning.enabled</code>,
+  <code>LLM_ROUTER_KNOWLEDGE_AGENTIC_LEARNING_ENABLED</code>); <strong>the training log is written either way</strong>,
+  because a label can only be attached to an exposure that was recorded while it happened, and
+  collecting with learning off is the recommended first step.
+  <code>llm-router-agentic-kb-learner</code> drains the stream, fits every scope and publishes; the
+  annotation carries <code>model_id</code>, <code>holdout_auc</code> and <code>labelled</code>, so "why was this recipe first"
+  is answered from the response.</p>
+</li>
+<li><strong>The injection votes live in Redis, not in one worker.</strong> <code>FeedbackTracker</code> was built without
+  a client, so a verdict counted in one process was invisible to the others and gone on
+  restart — the shared reputation the changelog had promised never existed.  The plugin now
+  wires one fork-aware handle through a lazy client to the tracker, the reputation store, the
+  bandit, the training stream and the model snapshots; with no Redis each keeps the in-process
+  state it had before, and <code>metrics.feedback.source</code> says which of the two is answering.</li>
+<li><strong>The learner keeps a labelled corpus, not just a batch.</strong> The stream is a queue and a queue
+  is trimmed, so a model fitted on the newest batch models only what survived <code>MAXLEN</code> this
+  hour.  One hash per scope accumulates every settled judgement, keyed by (session, generation,
+  document) so a re-injection of the same document in the same generation corrects one record
+  instead of duplicating it, and an unlabelled exposure never overwrites a judgement.  The
+  learner resumes from a persisted cursor: a restart reads only what has not been read, and the
+  batch decides <em>which</em> scopes are worth refitting while the corpus decides what the fit says.</li>
+<li><strong>The holdout is split by session, not by sample.</strong> A sample-level split puts two injections
+  of one session on opposite sides, so the holdout measures how well the model remembers that
+  session rather than how well it generalises.  A session now stays whole, and a corpus of a
+  single session keeps it in the fit instead of training on nothing and scoring on the data it
+  was meant to measure.</li>
+<li><strong>A label counts for what its evidence is worth.</strong> A counterfactual verdict — the next turn
+  mined a fix, and this document could have caused it — is stronger evidence than the coarse
+  rule that credits everything that was on screen, and the two are no longer weighed equally:
+  a coarse label moves the fit half as far, the direction of a verdict untouched.  A fit is
+  gated on the weighted evidence it rests on (<code>learning.min_evidence</code>), reported as
+  <code>evidence</code>, and refused with <code>evidence_below_threshold</code> when a corpus of many weak labels
+  has not actually observed much.</li>
+<li><strong>The learner command bounds its own work.</strong> <code>--max-records</code> caps what one pass reads,
+  <code>--window</code> bounds the corpus per scope, <code>--reset-cursor</code> starts at the head of the stream,
+  and <code>--show</code> prints the weight vector of every touched scope.</li>
+<li><strong>A disabled learner is absent, not a vote of one.</strong> With <code>learning.enabled: false</code> the read
+  path no longer asks the learner for a multiplier at all: a <code>1.0</code> from a disabled learner
+  would have silently overwritten the static feedback counter's <code>0.3 … 1.5</code>, so "learning off"
+  would still have been steering. The switch is checked first, and a disabled policy is
+  treated as absent — no ranking vote, no snapshot read, no <code>model_id</code> in the annotation next
+  to <code>enabled: false</code>. The collection is not off with it: exposures keep landing in the
+  training stream, because a label can only attach to an exposure that was written down while
+  it happened.</li>
+<li><strong>The replay measures what the learned path adds.</strong> The counterfactual replay of
+  <code>knowledge/agentic_knowledge/evaluation.py</code> gains a fourth variant, <code>read_learned</code>, beside
+  <code>no_kb</code>, <code>read</code> and <code>read_escalate</code>: it walks the sessions in order with a real
+  <code>LearningPolicy</code> in memory — one per scope, because the holdout split is by session — and
+  the anti-leak rule stays a rule about time, the model a request may see having been fitted
+  on labels already earned when that request was scored. The report gains
+  <code>model_uplift_vs_read</code> — the difference of the two hit rates with a bootstrap interval
+  resampled by session (200 draws, fixed seed), because the turns of one session are not
+  independent evidence; one session reports a point and no interval, and says so — and
+  <code>char_efficiency</code>, <code>turns_saved</code> per <code>injected_chars_per_turn</code>, the number the layer is
+  actually paid for, because knowledge costs tokens. A per-scope appendix records how often
+  the fit ran and which gate refused it, so "the model never fitted" and "the model fitted
+  and was refused" stay two different answers.</li>
+<li><strong>A published fit keeps what it replaced, and can go back.</strong> A publish now retires the
+  snapshot it displaces into <code>{key_prefix}:model_history:{scope}</code>, newest first, deduplicated
+  by <code>model_id</code>, capped at <code>learning.snapshot_history_size</code> (8; 0 keeps only the live key),
+  and <code>llm-router-agentic-kb-learner --history</code> prints the model in force and what a rollback
+  could reach, with each row's own holdout AUC and sample count. <code>--rollback &lt;model_id&gt;</code>
+  copies one of them back to the live key and retires what it displaces, so a rollback is
+  itself reversible; an id that is not in the history is refused, because a rollback to a
+  model nobody fitted is a fresh publish wearing a disguise.</li>
+<li><strong>The scoreboard reads the learned state of a scope.</strong> <code>llm-router-agentic-kb-stats
+  --learning</code> prints, per scope: the model in force and the evidence it was fitted on, the
+  history a rollback could reach, the label corpus it rests on, the bandit's value per
+  <code>(mode, kind)</code>, and the self-reinforcement monitors of the training log — the share of
+  documents with more than 50 exposures and the heaviest of them, the trend the plan's
+  "does it grow monotonically" is about. The scoreboard rows are unchanged; <code>--json</code> gains a
+  <code>learning</code> block for a dashboard to consume.</li>
+<li><strong>The policy's thresholds can be searched on a replayed dataset.</strong> <code>llm-router-agentic-kb-tune</code>
+  walks the Cartesian product of the values the operator names — <code>min_similarity</code>,
+  <code>strong_recipe_score</code>, <code>loop_threshold</code>, and a factor on each source's shipped weight —
+  replays every point, and reports the one maximizing <code>recipe_hit_rate − λ ·
+  injected_chars_per_turn</code> under the constraint <code>escalation_precision ≥ --precision-floor</code>
+  (a missing floor is 1.0: only escalate when it is the loop). The report is JSON and
+  markdown with the winner and the deltas against the shipped policy on the same sessions, so
+  a pull request can quote it; a point below the floor is reported with the reason and not
+  selected. It writes nothing to the policy: the file is the operator's to change, and a
+  tune that edits the policy it measured against has already answered its own question.</li>
+<li><strong>The annotation names the multiplier of each candidate.</strong> The read's <code>learning</code> block gains
+  a <code>candidates</code> map, one entry per injected document: the multiplier it got and the three
+  factors that made it — the document reputation, the per-scope model (with its exploration
+  flag) and the source bandit's value-per-character — so "why was this recipe first" is
+  answerable from the response itself, not from a log nobody kept.</li>
+<li><strong>How the router learns, end to end.</strong> <code>agentic_routing/README_LEARNING.md</code> writes down
+  every mechanism that adapts behaviour over time or consumes labelled data: the frozen
+  index, the calibration loop and its grid, the session memory, and the knowledge learned
+  path — features field by field, labels and how traffic becomes a target, the Redis layout,
+  the publishing gates, the <code>read_learned</code> replay and its uplift interval, the response
+  annotation, the threshold grid and its objective, and what is never learned.</li>
+<li><strong>An exposure remembers whether the ranking explored.</strong> Every training-stream record
+  carries <code>exploration</code>: <code>explore</code> when the model's Laplace spread was drawn for that
+  document on that request, <code>greedy</code> when its mean was taken.  It is written with the
+  exposure and not reconstructed, because the draw belongs to the request — an off-policy
+  reading of the corpus (IPS, a doubly-robust estimate, or the plain question of how much
+  of what the layer learned was paid for by exploring) needs the policy that produced the
+  vote, and that policy is gone by the time a verdict does.  A document ranked twice in a
+  generation and explored once counts as explored, and the ledger of draws is bounded to a
+  generation's window: a draw older than that is a fact about a ranking nobody is holding.</li>
+<li><strong>The replay measures the reputation loop on its own.</strong> The counterfactual replay gains
+  <code>read_reputation</code> beside <code>read_learned</code>: the same walker with the learner's other two
+  loops held back — the document's Beta posterior, no fitted weights, no source arm, in a
+  namespace of its own — and the report gains <code>reputation_uplift_vs_read</code>, the same
+  session-bootstrapped interval as the model's.  It exists because a learned variant that
+  lost ground said nothing about <strong>which</strong> of the three loops lost it: the reputation
+  uplift is the phase-2 criterion read on its own, and the difference between the two
+  uplifts is what the fitted model and the arms add on top of it.</li>
+<li><strong>A learner pass holds a lock, and only one pass at a time.</strong> A pass now takes
+  <code>{prefix}:learner:lock</code> (<code>SET NX EX learning.lock_ttl_seconds</code>, four hours by default)
+  before it drains anything, and a pass that finds it held logs one line and exits without
+  fitting: two overlapping passes read the same cursor, publish over each other, and leave
+  two histories with no record of which fit won — which is how a cron whose previous run is
+  still going, or a second impatient operator, used to end up deciding what a scope serves.
+  Release is a compare-and-delete on the token the pass was given, so a pass that outlived
+  its own TTL cannot delete the lock a later pass has since taken.  <code>--force</code> writes past a
+  held lock when an operator has decided that pass will not finish; <code>--lock-ttl</code> moves how
+  long a crash is overridable in.</li>
+<li><strong>The scoreboard reads the shape of the corpus, and how much of the log was paid for
+  exploring.</strong> The <code>--learning</code> view's corpus block gains a <strong>per-feature mean and standard
+  deviation</strong> over the labelled rows: the shape of the input the next fit will read, which is the
+  only way "the fit refused because the input moved" becomes a claim anyone can check, and a
+  feature whose standard deviation is <code>0</code> is a feature the fit prunes before it starts (the
+  hand-printed view names how many of the fifteen that is).  A scope with nothing labelled gets
+  no distribution at all, because a distribution over unlabelled exposures describes the traffic
+  rather than the corpus.  The log's monitors gain the window's <strong>explored share</strong> — the records
+  whose ranking drew the model's Laplace spread instead of taking its mean — counted from the
+  record's own <code>exploration</code> field, because a greedy vote is one the policy already serving would
+  have cast anyway, and a corpus of nothing else tells a fit what the current model believes, not
+  what is true.  A record written before the field existed counts as greedy, the behaviour it was
+  written under.</li>
+<li><strong>The tune can no longer meet its escalation floor by escalating on nothing.</strong> A precision
+  floor is satisfiable by a point whose loop threshold is high enough never to fire: it never
+  escalates, it never escalates wrongly, and it reads as flawless on the one number the search
+  was constrained by, while catching none of the loops the dataset recorded.  The replay now
+  counts the ground-truth loops each variant was shown and reports the variant's
+  <code>escalation_recall</code> — the share of them it escalated on — and <code>llm-router-agentic-kb-tune</code>
+  gates a point on <code>--recall-floor</code> beside the precision floor, refuses a point that breaks both
+  with both reasons, and prints the number in both delta tables and in the objective line, where
+  the absence of a floor is said out loud rather than left for a reader to notice.  A dataset
+  with no loops meets the floor by definition: nothing to catch is not a recall of zero.</li>
+<li>
+<p><strong>The tune selects on calibration and is judged on a holdout.</strong> <code>--holdout-session</code>
+  names sessions the grid may not select on (the operator's own holdout wins over any
+  fraction), <code>--holdout-fraction</code> splits the dataset by a hash of <code>--seed</code> and the session
+  id so two runs split the same way, and a fraction never eats the calibration.  Every grid
+  point now carries what it earned on each half and the report holds two delta tables — the
+  one the winner was chosen on and the one it was judged on — because a point selected on
+  the sessions it reports has been fitted to them, which is the criterion the plan set for
+  this command and the tool did not enforce until now.  A run with no holdout named says so
+  in the report instead of printing a column of zeros.</p>
+</li>
+<li>
+<p><strong>A learner's reputation now keeps the clock its owner keeps.</strong> <code>LearningPolicy</code> built
+  its <code>DocReputation</code> without the injected clock, so a replay that counts its turns and a
+  test that freezes time both decayed reputation against the wall clock instead: a
+  posterior half-decayed against its own timestamps, an exposure count that truncated a
+  judgement away, and a report that could not be reproduced from its seed.  The policy's
+  clock is passed through now, and the replay's counter is the only clock the learned path
+  reads.</p>
+</li>
+<li><strong>The ranker's feedback is the deployment's, not one process'.</strong> <code>all_feedback()</code> answered
+  from process memory, so every worker ranked the same recipe by the votes <em>its</em> requests had
+  cast, and a restart zeroed the whole reputation the static counter had been built to keep
+  shared. The shared hashes are now read in one <code>SCAN</code> pass over the feedback namespace with a
+  pipeline of <code>HGETALL</code>s, trusted for 5 s so a keyspace walk is paid at most once per worker
+  per generation, and a shared read that fails falls back to the local verdicts rather than to
+  an empty answer — the local ones are re-read on every call, because without a shared store
+  they are all there is. <code>metrics.feedback.source</code> says which of the two answered.</li>
+<li><strong>The first verdict of a freshly booted process is no longer held back.</strong> The rate-limit
+  of the feedback push compared <code>time.monotonic()</code> against a "never pushed" sentinel of
+  <code>0.0</code>, but the clock has no fixed origin: on a machine whose uptime is below the interval
+  — a runner, a container, a proxy restarted in the first hour — the sentinel reads as
+  "pushed a moment ago", and every settled verdict of that boot was gated away silently.
+  "Never" is <code>None</code> now, and the interval counts from the push that actually reached the
+  engine.</li>
+<li><strong>A timeout the operator set is the timeout the layer uses.</strong> Both <code>read.sse_timeout_seconds</code>
+  (<code>…_SSE_API_TIMEOUT</code>) and <code>read.timeout_seconds</code> (<code>…_READ_TIMEOUT_SECONDS</code>) were clamped to a
+  hard 10 s, silently: a deployment that set <code>40</code> waited 10 and read the failure as a broken
+  timeout setting rather than as a ceiling nobody had set. The ceiling is now 60 s — a limit on a
+  typo, not a policy — and a clamp that does bite logs a warning naming the setting it clamped
+  and the number it settled on.  What bounds a request remains <code>read.timeout_seconds</code>, the
+  budget.</li>
+</ul>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="link to this section">#</a></h3>
+<ul>
+<li><strong>A literal question is asked of the engine's text index alone.</strong> When the tokens of a query
+  are mostly identifiers — an exception class, a dotted module path, a <code>::</code>-qualified name, an
+  underscored function — the request drops the vector leg: no embedding of the query, no round
+  trip to the vector store, and no cosine drifting to whatever the code merely resembles. The
+  share that decides is <code>read.fts_only_min_identifier_share</code> (<code>…_FTS_ONLY_MIN_IDENTIFIER_SHARE</code>,
+  default <code>0.5</code>; <code>0</code> keeps every search on both legs), and it counts only tokens that look like
+  code — the prose words of a question never count, so a query that merely <em>mentions</em> one
+  identifier among its words still asks both legs. The engine answers such a search on its own
+  scale, <code>score_scale: "fts"</code>: a <code>Postgres</code> text rank, which <code>escalation.strong_recipe_scores</code>
+  leaves unnamed and so measures against the fallback <code>strong_recipe_score</code>. The fast path asks
+  the engine that already supports it (<code>lexical_only</code> in the search options, added to the engine
+  beside this change) and says so in the read's own log line.</li>
+<li><strong>The read path stops asking the engine a question a turn cannot have.</strong> A turn
+  that named no file, met no failure and ran no command builds its query from its
+  own sentence alone, and below a dozen characters that sentence is an
+  acknowledgement, not a question; such a turn now makes no search at all instead
+  of three. A short turn that carries any of the three structured signals is still
+  asked, so the guard is about what a query is built from, not about how briefly
+  the operator wrote.</li>
+<li><strong>An identical question, asked twice in one generation, reaches the engine once.</strong>
+  <code>KnowledgeStore</code> keeps a short-lived, per-process memo of the answers it has
+  already given to a frozen <code>SearchRequest</code>, so a read that asks the same question
+  of the same collection more than once pays the transport only the first time.
+  Only a real answer is remembered — a down engine and a collection not indexed
+  yet are states that change, and both are asked again. A memo hit carries
+  <code>reason: "memo"</code>, and the scoreboard counts it as <code>memo_hits</code>, the saving read
+  against <code>searches_per_request</code>; the <code>llm-router-agentic-kb-stats</code> table gains a
+  <code>memo</code> column.</li>
+<li><strong><code>agentic_knowledge</code> measures itself, and says so on one line.</strong> <code>KnowledgeMetrics</code> counts every read-path
+  request onto a per-scope, per-day Redis hash and derives the rates the knowledge layer is judged by:
+  <code>adoption_rate</code> (of the turns shown knowledge, how many went on to mine a verified fix),
+  <code>knowledge_help_rate</code> (the same verdict per document), <code>failure_turn_share</code> and <code>loop_turn_share</code> (meeting a
+  failure at all, and meeting it often enough to be stuck — the layer's own threshold decides which is which),
+  and <code>escalation_rate</code>. Written once per request after the payload is final, in one pipelined <code>HINCRBY</code>,
+  fire-and-forget: a Redis that cannot be written costs a metric and never a request. Without Redis the
+  counters still count, in process only. The new <code>llm-router-agentic-kb-stats</code> command reads them back as a
+  table or as JSON, for one repository or several, over a window of days; a rate with no measurement behind
+  it is <code>null</code>, never <code>0.0</code>, so a quiet day cannot be read as a bad one.</li>
+<li><strong>The counterfactual replay scores retrieval, not just recall.</strong> Each reading variant's report gains
+  <code>precision_at_3</code> and <code>mrr</code> against the document that eventually closed the failure, ranked where the search
+  returned it and at a document's first appearance. These are measured offline because a live request has no
+  ground truth — only the replay knows which document the agent went on to need.</li>
+<li><strong>The knowledge the layer shows is scored by the engine, not only by one process.</strong> The feedback the read
+  path settles — a turn that verified a fix credits the document it was shown, a turn that repeated the same
+  failure blames it — now increments a shared Redis hash and, once a policy interval has passed, is handed to
+  the engine's <code>update_knowledge_quality</code> endpoint as absolute totals: a name the engine does not accept stays
+  queued for the next attempt, and a verdict that outlives a restart is the deployment's verdict, not one
+  worker's. A document is paired with the collection it was retrieved from while the block is still in hand,
+  so the push asks the engine for the right one.</li>
+<li><strong>A source chooses how its full-text keywords are combined.</strong> The keywords of a turn are a disjunction of
+  candidate signals — an exception class, a file stem, an identifier — and the engine's default conjunction
+  asked the full-text leg to hold all of them in one chunk, which no recipe does: with fifteen keywords the
+  lexical half of a hybrid search retrieved nothing. A source may now say <code>keywords_match: "any"</code> or <code>"and"</code>,
+  the mode sets the default for its sources, and a bucket that mixes sources keeps the strictest, because one
+  request cannot hold two match modes at once. The shipped policy asks <code>any</code>, where the failure shapes the
+  query, so a stack trace retrieves the recipe mined from the same stack trace by literal token again.</li>
+</ul>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="link to this section">#</a></h3>
+<ul>
+<li>
+<p><strong>The snapshot schema is 2.</strong> Snapshots carry the 22-feature order, and
+  <code>load_snapshot</code> refuses a snapshot of schema 1 instead of reading fifteen weights
+  under the first fifteen of twenty-two names: the order of the weights is the schema,
+  and a misread is worse than a refusal, because a refusal is served by the policy
+  until the model is republished and a misread is served by a model nobody can
+  explain. The learner republishes on the first pass after an upgrade.</p>
+</li>
+<li>
+<p><strong><code>agentic_knowledge</code> reads the escalation threshold on the scale the recipe was scored on.</strong>
+  <code>escalation.strong_recipe_scores</code> states a bound per retrieval scale (<code>cosine</code>, <code>rrf</code>,
+  <code>reranker</code>, or <code>""</code> for a hit whose scale the engine did not state); <code>escalation.strong_recipe_score</code>
+  stays as the fallback for a scale the table leaves unnamed, so a deployment that set only the float
+  keeps exactly the behaviour it set. A row may be <code>null</code> — "decide by identity, not by score" — which
+  is what the shipped policy now says for <code>reranker</code>, replacing the special case that was hard-coded
+  there: a squashed cross-encoder logit is not a relevance, and one number read on three scales was
+  three silent rules. <code>EscalationPolicy.strong_recipe_reason</code> asks
+  <code>AgenticKnowledgeConfig.threshold_for_scale(hit.score_scale)</code> per hit, and the start-up check names
+  the label a bound came from instead of assuming one scale for the whole deployment.
+  Overridable as JSON with <code>LLM_ROUTER_KNOWLEDGE_AGENTIC_STRONG_RECIPE_SCORES</code>.</p>
+</li>
+<li><strong>A new recipe retires the older recipe of the same failure.</strong> A recipe is keyed by the failure it
+  solves, not by the patch that solved it, so a second recipe for the same signature is a correction:
+  the first fix met a wall that is no longer there, and a reader who is shown it walks into the same
+  moved wall. The worker keeps the pairing in Redis under the failure's digest, and a recipe older than
+  <code>write.supersede_after_days</code> — one day by default, zero for off — is deactivated on the indexing of the
+  newer one: taken out of the search, not deleted, so the quality the verdicts put on the document
+  survives the retirement, and a reader who asks by name still finds it. A same-day refinement retires
+  nothing.</li>
+</ul></article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="docs/plugin-semantic-biencoder-routing.html"><span class="dir">&larr; previous</span><span class="pt">Bi-encoder semantic routing guide</span></a><a class="next" href="docs/plugin-fast-masker.html"><span class="dir">next &rarr;</span><span class="pt">FastMasker plugin guide</span></a></nav>
+<footer class="doc-meta">
+<div class="meta-row"><span class="meta-k">repository</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router-plugins">llm-router-plugins</a></div>
+<div class="meta-row"><span class="meta-k">source</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router-plugins/blob/v0.1.9/CHANGELOG.md">CHANGELOG.md</a></div>
+<div class="meta-row"><span class="meta-k">last commit</span><time datetime="2026-12-05T20:33:28+01:00"><a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/e3a432e">2026-12-05</a></time></div>
+<div class="meta-row"><span class="meta-k">built from</span><span class="mono"><a href="https://github.com/radlab-dev-group/llm-router-plugins/tree/v0.1.9">v0.1.9</a>&nbsp;@&nbsp;<a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/e3a432e">e3a432e</a></span></div>
+<p class="hint">Generated from the Markdown file in the repository: commit a change and the next build republishes it.</p>
+</footer>
+<footer class="foot"><div class="foot-inner">
+<span class="mono">llm-router &middot; docs are generated from the repository by <code>tools/build_docs.py</code></span>
+<span class="mono"><a href="https://github.com/radlab-dev-group/llm-router-plugins/tree/v0.1.9">0.1.9</a> @ <a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/e3a432e">e3a432e</a></span>
+<span class="mono"><a href="../../../privacy.html">privacy</a> &middot; <a href="../../../privacy.html#cookies" data-consent-open>cookie settings</a></span>
+</div></footer>
+</main>
+<aside class="dtoc" id="dtoc"><h2 class="toc-title">on this page</h2><div class="toc-body"><ul><li><a href="#summary">Summary</a></li><li><a href="#unreleased">[Unreleased]</a><ul><li><a href="#added">Added</a></li><li><a href="#changed">Changed</a></li><li><a href="#fixed">Fixed</a></li><li><a href="#added_1">Added</a></li><li><a href="#changed_1">Changed</a></li></ul></li></ul></div></aside>
+</div>
+</body>
+</html>

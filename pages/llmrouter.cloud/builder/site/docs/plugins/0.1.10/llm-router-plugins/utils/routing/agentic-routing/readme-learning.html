@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../../../../../assets/consent.js" defer data-privacy="../../../../../../../privacy.html"></script>
+<title>Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved · v0.1.10 · llm-router docs</title>
+<meta name="description" content="# Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved This document describes, end to end, every mechanism in `agentic_routing` that adapts behaviour over time or that consumes labelled data …">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved · v0.1.10 · llm-router docs">
+<meta property="og:description" content="# Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved This document describes, end to end, every mechanism in `agentic_routing` that adapts behaviour over time or that consumes labelled data …">
+<meta name="docs-version" content="0.1.10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070a'/%3E%3Cpath d='M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7' stroke='%2300e59b' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../../../../assets/docs.css">
+<link rel="stylesheet" href="../../../../../../assets/pygments.css">
+<script src="../../../../../../assets/docs.js" defer></script>
+</head>
+<body class="page" data-version="0.1.10" data-search="../../../../search.json" data-latest="1.1.13" data-repo="plugins" data-docs-root="../../../../../../">
+<a class="skip" href="#main">skip to content</a>
+<header class="topbar">
+<div class="topbar-inner">
+<button class="burger" id="burger" aria-label="Toggle documentation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+<a class="brand" href="../../../../../../.."><svg width="21" height="21" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b1119" stroke="#1a232e"/><path d="M8 22V10M8 16h9M17 10v12M17 13h7M17 19h7" stroke="#00e59b" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>llm<span class="dash">-</span>router</span><span class="brand-docs">/docs</span></a>
+<div class="topbar-right">
+<form class="search" id="search" role="search" autocomplete="off">
+<span class="search-icon" aria-hidden="true">&#8981;</span>
+<input id="q" type="search" placeholder="search this version" aria-label="Search documentation" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<kbd>/</kbd>
+<div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+</form>
+
+<a class="iconbtn" href="https://github.com/radlab-dev-group/llm-router-plugins" aria-label="Repository on GitHub" title="Repository on GitHub"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.46-.53.42-.02.72.39.82.55.48.81 1.25.94 1.56.73.2-.27.6-.94.94-1.13-.01-.2-.05-.82-.14-.98-.6.1-1.22.2-1.87.2-1.9 0-3.62-1.13-3.62-3.53 0-.78.28-1.42.74-1.92-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.8 6.8 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.5.74 1.14.74 1.92 0 2.41-1.47 3.53-3.87 3.72.3.26.57.77.57 1.56 0 1.13-.012.04-.01 2.32 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</div>
+</div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><nav class="nav-tree" aria-label="Documentation"><div data-nav-repo="router"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router</span></summary><div data-router-context><div class="side-head"><span class="side-v mono">v1.1.13</span><span class="side-tag live">latest</span></div><a class="side-hub" href="../../../../../../router/1.1.13/index.html">documentation index</a></div><label class="vselect side-versions"><span class="sr-only">llm-router version</span><select id="versions-router" data-switch="router" aria-label="llm-router documentation version"><option value="../../../../../../router/1.1.13/index.html" data-version="1.1.13" data-root="../../../../../../router/1.1.13/index.html" selected>1.1.13  · latest</option>
+<option value="../../../../../../router/1.1.12/index.html" data-version="1.1.12" data-root="../../../../../../router/1.1.12/index.html">1.1.12</option>
+<option value="../../../../../../router/1.1.11/index.html" data-version="1.1.11" data-root="../../../../../../router/1.1.11/index.html">1.1.11</option>
+<option value="../../../../../../router/1.1.10/index.html" data-version="1.1.10" data-root="../../../../../../router/1.1.10/index.html">1.1.10</option>
+<option value="../../../../../../router/1.1.9/index.html" data-version="1.1.9" data-root="../../../../../../router/1.1.9/index.html">1.1.9</option>
+<option value="../../../../../../router/1.1.8/index.html" data-version="1.1.8" data-root="../../../../../../router/1.1.8/index.html">1.1.8</option>
+<option value="../../../../../../router/1.1.7/index.html" data-version="1.1.7" data-root="../../../../../../router/1.1.7/index.html">1.1.7</option>
+<option value="../../../../../../router/1.1.6/index.html" data-version="1.1.6" data-root="../../../../../../router/1.1.6/index.html">1.1.6</option>
+<option value="../../../../../../router/1.1.5/index.html" data-version="1.1.5" data-root="../../../../../../router/1.1.5/index.html">1.1.5</option>
+<option value="../../../../../../router/1.1.4/index.html" data-version="1.1.4" data-root="../../../../../../router/1.1.4/index.html">1.1.4</option>
+<option value="../../../../../../router/1.1.3/index.html" data-version="1.1.3" data-root="../../../../../../router/1.1.3/index.html">1.1.3</option>
+<option value="../../../../../../router/1.1.2/index.html" data-version="1.1.2" data-root="../../../../../../router/1.1.2/index.html">1.1.2</option>
+<option value="../../../../../../router/1.1.1/index.html" data-version="1.1.1" data-root="../../../../../../router/1.1.1/index.html">1.1.1</option>
+<option value="../../../../../../router/1.1.0/index.html" data-version="1.1.0" data-root="../../../../../../router/1.1.0/index.html">1.1.0</option>
+<option value="../../../../../../router/1.0.8/index.html" data-version="1.0.8" data-root="../../../../../../router/1.0.8/index.html">1.0.8</option>
+<option value="../../../../../../router/1.0.7/index.html" data-version="1.0.7" data-root="../../../../../../router/1.0.7/index.html">1.0.7</option>
+<option value="../../../../../../router/1.0.6/index.html" data-version="1.0.6" data-root="../../../../../../router/1.0.6/index.html">1.0.6</option>
+<option value="../../../../../../router/1.0.5/index.html" data-version="1.0.5" data-root="../../../../../../router/1.0.5/index.html">1.0.5</option>
+<option value="../../../../../../router/1.0.4/index.html" data-version="1.0.4" data-root="../../../../../../router/1.0.4/index.html">1.0.4</option>
+<option value="../../../../../../router/1.0.3/index.html" data-version="1.0.3" data-root="../../../../../../router/1.0.3/index.html">1.0.3</option>
+<option value="../../../../../../router/1.0.1/index.html" data-version="1.0.1" data-root="../../../../../../router/1.0.1/index.html">1.0.1</option>
+<option value="../../../../../../router/1.0.0/index.html" data-version="1.0.0" data-root="../../../../../../router/1.0.0/index.html">1.0.0</option>
+<option value="../../../../../../router/0.9.6/index.html" data-version="0.9.6" data-root="../../../../../../router/0.9.6/index.html">0.9.6</option>
+<option value="../../../../../../router/0.9.5/index.html" data-version="0.9.5" data-root="../../../../../../router/0.9.5/index.html">0.9.5</option>
+<option value="../../../../../../router/0.9.4/index.html" data-version="0.9.4" data-root="../../../../../../router/0.9.4/index.html">0.9.4</option>
+<option value="../../../../../../router/0.9.2/index.html" data-version="0.9.2" data-root="../../../../../../router/0.9.2/index.html">0.9.2</option>
+<option value="../../../../../../router/0.9.1/index.html" data-version="0.9.1" data-root="../../../../../../router/0.9.1/index.html">0.9.1</option>
+<option value="../../../../../../router/0.9.0/index.html" data-version="0.9.0" data-root="../../../../../../router/0.9.0/index.html">0.9.0</option>
+<option value="../../../../../../router/0.8.0/index.html" data-version="0.8.0" data-root="../../../../../../router/0.8.0/index.html">0.8.0</option>
+<option value="../../../../../../router/0.7.0/index.html" data-version="0.7.0" data-root="../../../../../../router/0.7.0/index.html">0.7.0</option>
+<option value="../../../../../../router/0.6.9/index.html" data-version="0.6.9" data-root="../../../../../../router/0.6.9/index.html">0.6.9</option>
+<option value="../../../../../../router/0.6.8/index.html" data-version="0.6.8" data-root="../../../../../../router/0.6.8/index.html">0.6.8</option>
+<option value="../../../../../../router/0.6.7/index.html" data-version="0.6.7" data-root="../../../../../../router/0.6.7/index.html">0.6.7</option>
+<option value="../../../../../../router/0.6.6/index.html" data-version="0.6.6" data-root="../../../../../../router/0.6.6/index.html">0.6.6</option>
+<option value="../../../../../../router/0.6.5/index.html" data-version="0.6.5" data-root="../../../../../../router/0.6.5/index.html">0.6.5</option>
+<option value="../../../../../../router/0.6.4/index.html" data-version="0.6.4" data-root="../../../../../../router/0.6.4/index.html">0.6.4</option>
+<option value="../../../../../../router/0.6.3/index.html" data-version="0.6.3" data-root="../../../../../../router/0.6.3/index.html">0.6.3</option>
+<option value="../../../../../../router/0.6.2/index.html" data-version="0.6.2" data-root="../../../../../../router/0.6.2/index.html">0.6.2</option>
+<option value="../../../../../../router/0.6.1/index.html" data-version="0.6.1" data-root="../../../../../../router/0.6.1/index.html">0.6.1</option>
+<option value="../../../../../../router/0.6.0/index.html" data-version="0.6.0" data-root="../../../../../../router/0.6.0/index.html">0.6.0</option>
+<option value="../../../../../../router/0.5.2/index.html" data-version="0.5.2" data-root="../../../../../../router/0.5.2/index.html">0.5.2</option>
+<option value="../../../../../../router/0.5.1/index.html" data-version="0.5.1" data-root="../../../../../../router/0.5.1/index.html">0.5.1</option>
+<option value="../../../../../../router/0.5.0/index.html" data-version="0.5.0" data-root="../../../../../../router/0.5.0/index.html">0.5.0</option>
+<option value="../../../../../../router/0.4.6/index.html" data-version="0.4.6" data-root="../../../../../../router/0.4.6/index.html">0.4.6</option>
+<option value="../../../../../../router/0.4.5/index.html" data-version="0.4.5" data-root="../../../../../../router/0.4.5/index.html">0.4.5</option>
+<option value="../../../../../../router/0.4.4/index.html" data-version="0.4.4" data-root="../../../../../../router/0.4.4/index.html">0.4.4</option>
+<option value="../../../../../../router/0.4.3/index.html" data-version="0.4.3" data-root="../../../../../../router/0.4.3/index.html">0.4.3</option>
+<option value="../../../../../../router/0.4.2/index.html" data-version="0.4.2" data-root="../../../../../../router/0.4.2/index.html">0.4.2</option>
+<option value="../../../../../../router/0.4.1/index.html" data-version="0.4.1" data-root="../../../../../../router/0.4.1/index.html">0.4.1</option>
+<option value="../../../../../../router/0.4.0/index.html" data-version="0.4.0" data-root="../../../../../../router/0.4.0/index.html">0.4.0</option>
+<option value="../../../../../../router/0.3.1/index.html" data-version="0.3.1" data-root="../../../../../../router/0.3.1/index.html">0.3.1</option>
+<option value="../../../../../../router/0.3.0/index.html" data-version="0.3.0" data-root="../../../../../../router/0.3.0/index.html">0.3.0</option>
+<option value="../../../../../../router/0.2.3/index.html" data-version="0.2.3" data-root="../../../../../../router/0.2.3/index.html">0.2.3</option>
+<option value="../../../../../../router/0.2.2/index.html" data-version="0.2.2" data-root="../../../../../../router/0.2.2/index.html">0.2.2</option>
+<option value="../../../../../../router/0.2.1/index.html" data-version="0.2.1" data-root="../../../../../../router/0.2.1/index.html">0.2.1</option>
+<option value="../../../../../../router/0.2.0/index.html" data-version="0.2.0" data-root="../../../../../../router/0.2.0/index.html">0.2.0</option>
+<option value="../../../../../../router/0.1.1/index.html" data-version="0.1.1" data-root="../../../../../../router/0.1.1/index.html">0.1.1</option>
+<option value="../../../../../../router/0.1.0/index.html" data-version="0.1.0" data-root="../../../../../../router/0.1.0/index.html">0.1.0</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/overview.html">Getting started</a></h2><ul><li><a href="../../../../../../router/1.1.13/overview.html">Overview</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/installation.html">Installation</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-api/docs/env-definitions.html">Configuration</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/env-definitions.html">Environment Variables</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/models-config.html">Models configuration description (JSON)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-api/docs/keepalive.html">Routing &amp; resilience</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/keepalive.html">Keep‑Alive Utility Overview</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/lb-strategies.html">Load Balancing Strategies</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-api/core/auditor/index.html">Security &amp; auditing</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-api/core/auditor/index.html">Auditing subsystem – llm-router</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/authentication.html">Authentication &amp; Authorization</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/rate-limiting.html">Rate Limiting</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-api/docs/routing-metrics.html">Observability</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/routing-metrics.html">Router Prometheus Metrics</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-api/index.html">REST API</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-api/index.html">REST API reference</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/endpoints/index.html">Endpoints Overview</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/endpoint-dev.html">Endpoint Development Guide</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-cli/index.html">CLI</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-cli/index.html">llm-router CLI — Command Reference</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/llm-router-lib/index.html">Python library</a></h2><ul><li><a href="../../../../../../router/1.1.13/llm-router-lib/index.html">llmrouterlib</a></li><li><a href="../../../../../../router/1.1.13/llm-router-lib/response-models.html">Response models</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/helm-charts/index.html">Deployment</a></h2><ul><li><a href="../../../../../../router/1.1.13/helm-charts/index.html">LLM‑Router Helm Chart</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/examples/index.html">Examples</a></h2><ul><li><a href="../../../../../../router/1.1.13/examples/index.html">Integration Examples with LLM Router</a></li><li><a href="../../../../../../router/1.1.13/examples/quickstart/index.html">Full Stack with Local Models</a></li><li><a href="../../../../../../router/1.1.13/examples/integration/index.html">Integration smoke scripts</a></li><li><a href="../../../../../../router/1.1.13/examples/readme-llamaindex.html">Using LlamaIndex with Local Models via the LLM‑Router</a></li><li><a href="../../../../../../router/1.1.13/examples/quickstart/google-gemma3-12b-it/vllm.html">vLLM + google/gemma‑3‑12b‑it – Quick‑Start Guide (Ubuntu)</a></li><li><a href="../../../../../../router/1.1.13/examples/quickstart/speakleash-bielik-11b-v2-3-instruct/vllm.html">vLLM + speakleash/Bielik-11B-v2.3-Instruct – Przewodnik Szybkiego Startu (Ubuntu)</a></li><li><a href="../../../../../../router/1.1.13/examples/quickstart/speakleash-bielik-11b-v2-3-instruct/index.html">🚀 Przewodnik Szybkiego Startu dla speakleash/Bielik-11B-v2.3-Instruct z vLLM &amp; LLM‑Router</a></li><li><a href="../../../../../../router/1.1.13/examples/quickstart/google-gemma3-12b-it/index.html">🚀 Quick‑Start Guide for google/gemma-3-12b‑it with vLLM &amp; LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/changelog.html">Release notes</a></h2><ul><li><a href="../../../../../../router/1.1.13/changelog.html">Changelog</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../router/1.1.13/docs/ci.html">Other docs</a></h2><ul><li><a href="../../../../../../router/1.1.13/docs/ci.html">CI/CD</a></li><li><a href="../../../../../../router/1.1.13/llm-router-api/docs/tracing.html">Request Tracing — the id a request is known by</a></li></ul></section></details></div><div data-nav-repo="plugins"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-plugins</span></summary><div class="side-head"><span class="side-v mono">v0.1.10</span><span class="side-tag live">latest</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-plugins version</span><select id="versions-plugins" data-switch="plugins" aria-label="llm-router-plugins documentation version"><option value="readme-learning.html" data-version="0.1.10" data-root="../../../../index.html" selected>v0.1.10  · latest</option>
+<option value="../../../../../0.1.9/llm-router-plugins/utils/routing/agentic-routing/readme-learning.html" data-version="0.1.9" data-root="../../../../../0.1.9/index.html">v0.1.9</option>
+<option value="../../../../../0.1.8/index.html" data-version="0.1.8" data-root="../../../../../0.1.8/index.html">v0.1.8</option>
+<option value="../../../../../0.1.7/index.html" data-version="0.1.7" data-root="../../../../../0.1.7/index.html">v0.1.7</option>
+<option value="../../../../../0.1.6/index.html" data-version="0.1.6" data-root="../../../../../0.1.6/index.html">v0.1.6</option>
+<option value="../../../../../0.1.5/index.html" data-version="0.1.5" data-root="../../../../../0.1.5/index.html">v0.1.5</option>
+<option value="../../../../../0.1.4/index.html" data-version="0.1.4" data-root="../../../../../0.1.4/index.html">v0.1.4</option>
+<option value="../../../../../0.1.3/index.html" data-version="0.1.3" data-root="../../../../../0.1.3/index.html">v0.1.3</option>
+<option value="../../../../../0.1.2/index.html" data-version="0.1.2" data-root="../../../../../0.1.2/index.html">v0.1.2</option>
+<option value="../../../../../0.1.1/index.html" data-version="0.1.1" data-root="../../../../../0.1.1/index.html">v0.1.1</option>
+<option value="../../../../../0.1.0/index.html" data-version="0.1.0" data-root="../../../../../0.1.0/index.html">v0.1.0</option>
+<option value="../../../../../0.0.6/index.html" data-version="0.0.6" data-root="../../../../../0.0.6/index.html">v0.0.6</option>
+<option value="../../../../../0.0.5/index.html" data-version="0.0.5" data-root="../../../../../0.0.5/index.html">v0.0.5</option>
+<option value="../../../../../0.0.2/index.html" data-version="0.0.2" data-root="../../../../../0.0.2/index.html">v0.0.2</option>
+<option value="../../../../../0.0.1/index.html" data-version="0.0.1" data-root="../../../../../0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../index-2.html">Plugins overview</a></h2><ul><li><a href="../../../../index-2.html">Plugins overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../maskers/fast-masker/index.html">Masker plugins</a></h2><ul><li><a href="../../../maskers/fast-masker/index.html">Overview</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="claude-code/index.html">Routing plugins</a></h2><ul><li><a href="claude-code/index.html">Claude Code Model Swap (agenticroutingclaude_code)</a></li><li><a href="codex/index.html">Codex CLI Routing (agenticroutingcodex)</a></li><li><a href="codex/codex-eval-howto-en.html">Codex routing calibration and evaluation</a></li><li><a href="codex/codex-eval-howto-pl.html">Kalibracja i ewaluacja routingu Codexa</a></li><li><a href="readme-learning.html" class="active">Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved</a></li><li><a href="../semantic-biencoder/index.html">Semantic BiEncoder Routing (semanticbiencoderrouting)</a></li><li><a href="../index.html">Semantic Routing Plugins</a></li><li><a href="../simple-semantic/index.html">Simple Semantic Routing (simplesemanticrouting)</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../knowledge/agentic-knowledge/index.html">Utility plugins</a></h2><ul><li><a href="../../knowledge/agentic-knowledge/index.html">Agentic knowledge layer (agentic_knowledge)</a></li><li><a href="../../codex-mcp/index.html">Codex MCP tool compatibility (codexmcpcompat)</a></li><li><a href="../../rag/langchain-rag.html">LangChain RAG Plugin for LLM‑Router</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../scripts/plugins/auto-codex/eval/index.html">Plugin scripts</a></h2><ul><li><a href="../../../../scripts/plugins/auto-codex/eval/index.html">Codex routing — offline corpus and replay</a></li><li><a href="../../../../scripts/plugins/auto-codex/payload-parser/index.html">Codex routing — per-request payload export</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../docs/plugin-agentic-routing-claude-code.html">Other plugins docs</a></h2><ul><li><a href="../../../../docs/plugin-agentic-routing-claude-code.html">Agentic Claude Code routing guide</a></li><li><a href="../../../../docs/plugin-agentic-routing-codex.html">Agentic Codex routing guide</a></li><li><a href="../../../../docs/plugin-semantic-biencoder-routing.html">Bi-encoder semantic routing guide</a></li><li><a href="../../../../changelog.html">Changelog</a></li><li><a href="../../../../docs/plugin-fast-masker.html">FastMasker plugin guide</a></li><li><a href="../../../../docs/knowledge-base.en.html">Knowledge base operator guide</a></li><li><a href="../../../../docs/plugin-langchain-rag.html">LangChain RAG plugin guide</a></li><li><a href="../../../../docs/plugin-nask-guard.html">NASK guardrail guide</a></li><li><a href="../../../../docs/plugin-pii-masker.html">PII masker plugin guide</a></li><li><a href="../../../../docs/kb-fix-plan.pl.html">Plan naprawy warstwy wiedzy (agentic_knowledge)</a></li><li><a href="../../../../docs/knowledge-base.pl.html">Przewodnik operatora bazy wiedzy</a></li><li><a href="../../../../docs/plugin-simple-semantic-routing.html">Simple semantic routing guide</a></li><li><a href="../../../../docs/plugin-sojka-guard.html">Sojka guardrail guide</a></li></ul></section></details></div><div data-nav-repo="services"><details class="nav-group"><summary class="nav-repo"><span class="repo-name">llm-router-services</span></summary><div class="side-head"><span class="side-v mono">v0.0.4</span><span class="side-tag live">latest</span></div><label class="vselect side-versions"><span class="sr-only">llm-router-services version</span><select id="versions-services" data-switch="services" aria-label="llm-router-services documentation version"><option value="../../../../../../services/0.0.4/index.html" data-version="0.0.4" data-root="../../../../../../services/0.0.4/index.html" selected>v0.0.4  · latest</option>
+<option value="../../../../../../services/0.0.3/index.html" data-version="0.0.3" data-root="../../../../../../services/0.0.3/index.html">v0.0.3</option>
+<option value="../../../../../../services/0.0.2/index.html" data-version="0.0.2" data-root="../../../../../../services/0.0.2/index.html">v0.0.2</option>
+<option value="../../../../../../services/0.0.1/index.html" data-version="0.0.1" data-root="../../../../../../services/0.0.1/index.html">v0.0.1</option></select></label><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../services/index-2.html">Services overview</a></h2><ul><li><a href="../../../../../../services/index-2.html">llm-router services</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../services/llm-router-services/guardrails/index.html">Guardrail services</a></h2><ul><li><a href="../../../../../../services/llm-router-services/guardrails/index.html">Guardrails Package</a></li><li><a href="../../../../../../services/llm-router-services/guardrails/speakleash/index.html">Integration of Bielik‑Guard‑0.1B as llm‑router guardrail service (Sojka)</a></li><li><a href="../../../../../../services/llm-router-services/guardrails/nask/index.html">Integration of HerBERT‑PL‑Guard with the naskpibguard_app.py Service</a></li></ul></section><section class="nav-sec open"><h2 class="nav-sec-title"><a href="../../../../../../services/docker/index.html">Docker &amp; deployment</a></h2><ul><li><a href="../../../../../../services/docker/index.html">LLM‑Router Services – Docker Build &amp; Run Guide</a></li></ul></section></details></div></nav><div class="side-foot"><a href="../../../../../../..">&larr;&nbsp;landing page</a><a class="mono" href="../../../../search.json">search.json</a></div></aside>
+<main class="main" id="main"><nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../../../../../..">llm-router</a><span class="sep">/</span><a href="../../../../index.html">docs</a><span class="sep">/</span><a href="claude-code/index.html">Routing plugins</a><span class="sep">/</span><em>Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved</em>
+</nav>
+<article class="prose"><h1 id="learning-in-agentic-routing-how-the-router-learns-where-the-data-comes-from-and-what-gets-saved">Learning in Agentic Routing — how the router learns, where the data comes from, and what gets saved<a class="headerlink" href="#learning-in-agentic-routing-how-the-router-learns-where-the-data-comes-from-and-what-gets-saved" title="link to this section">#</a></h1>
+<p>This document describes, end to end, every mechanism in <code>agentic_routing</code> that
+adapts behaviour over time or that consumes labelled data — i.e. everything
+that sits between "static configuration" and "a model that changes on its
+own". It covers the Codex routing plugin (<code>agentic_routing_codex</code>), the only
+agentic plugin with a learned component, and — because the two are designed to
+be read together — the sibling <code>agentic_knowledge</code> learned path, which is the
+only place in the repository where labels from live traffic are fitted into
+weights.</p>
+<p>The short version, before the details:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Where it lives</th>
+<th>Speed</th>
+<th>What is "learned"</th>
+<th>What is saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding index build</td>
+<td><code>utils/routing/embedder.py</code></td>
+<td>offline, at plugin startup (or manually)</td>
+<td>nothing — a frozen set of vectors over hand-written mode descriptions/examples</td>
+<td><code>index.faiss</code> + <code>docstore.pkl</code></td>
+</tr>
+<tr>
+<td>Offline calibration</td>
+<td><code>codex/evaluation.py</code> + <code>scripts/codex-tune-eval.sh</code></td>
+<td>offline, human-driven</td>
+<td>threshold/margin (and, by human decision, descriptions/examples)</td>
+<td>JSON reports + a new config file</td>
+</tr>
+<tr>
+<td>Session memory</td>
+<td><code>codex/state.py</code></td>
+<td>online, per request</td>
+<td>a <em>reliable phase</em> per session and a <em>carried decision</em> per command generation</td>
+<td>Redis hash (versioned, TTL-bounded)</td>
+</tr>
+<tr>
+<td>Knowledge learned path</td>
+<td><code>knowledge/agentic_knowledge/learning.py</code></td>
+<td>online counting + offline fitting</td>
+<td>per-document Beta posterior, per-scope ridge logistic regression, per-source bandit</td>
+<td>Redis: training stream, label corpus, model snapshots + a per-scope rollback history, reputation hashes, arm hash</td>
+</tr>
+</tbody>
+</table>
+<p><code>agentic_routing_claude_code</code> has <strong>no</strong> learning at all: it rewrites
+<code>payload["model"]</code> by model-name match and exits. It is mentioned only as a
+boundary.</p>
+<hr />
+<h2 id="1-what-learning-means-in-this-codebase">1. What "learning" means in this codebase<a class="headerlink" href="#1-what-learning-means-in-this-codebase" title="link to this section">#</a></h2>
+<p>There are exactly four places where behaviour changes as a function of data
+that was <em>observed</em> rather than <em>written</em>, and they run at deliberately
+different speeds. Keeping them separate is a design decision, not an accident:</p>
+<ol>
+<li>
+<p><strong>The embedding index is not a trained model.</strong> It is a biencoder (a frozen
+   sentence-transformer checkpoint) applied to a small, human-maintained text
+   corpus that lives in the plugin JSON config. Building the index is a
+   <em>compilation</em> step: same inputs, same vectors, every time. The "model"
+   part (the embedding weights) is never touched; only the index of
+   <em>exemplars</em> is rebuilt. This is documented in §4–§5.</p>
+</li>
+<li>
+<p><strong>Calibration is the only loop that changes decision parameters.</strong>
+   <code>threshold</code> and <code>min_margin</code> are the numbers the semantic layer compares
+   its cosine similarities against. They are not fitted by gradient descent;
+   they are searched on a labelled corpus with a deterministic grid, selected
+   on a calibration split and verified on a holdout split. The loop is
+   human-in-the-loop: the script proposes, the operator disposes. This is
+   documented in §6–§7.</p>
+</li>
+<li>
+<p><strong>Session memory is online but not statistical.</strong> It remembers, per
+   session, the last reliable phase and the last accepted semantic decision,
+   inside the <em>generation</em> (the current user command) that produced them. It
+   is a bounded cache with a compare-and-set lock, not a model: it has no
+   weights, no distribution, no update rule beyond "a newer reliable signal
+   replaces the old one". Its learning is the learning of <em>continuity</em>, not
+   of <em>prediction</em>. This is documented in §8.</p>
+</li>
+<li>
+<p><strong>The knowledge learned path is the only true statistical learner in the
+   repository.</strong> It consumes graded labels produced from live traffic
+   ("the fix was verified", "the same failure came back"), maintains a Beta
+   posterior per document, fits a ridge logistic regression per repository
+   scope, and runs a bandit over source arms. Nothing trains on the request
+   path; the request path only reads a snapshot and appends to a log. This is
+   documented in §9–§12.</p>
+</li>
+</ol>
+<p>A request that reaches the router is never failed because of any of these
+mechanisms: every one of them fails open to the static configuration.</p>
+<hr />
+<h2 id="2-where-the-data-comes-from">2. Where the data comes from<a class="headerlink" href="#2-where-the-data-comes-from" title="link to this section">#</a></h2>
+<h3 id="21-the-mode-table-the-training-corpus-of-the-semantic-layer">2.1 The mode table (the "training corpus" of the semantic layer)<a class="headerlink" href="#21-the-mode-table-the-training-corpus-of-the-semantic-layer" title="link to this section">#</a></h3>
+<p><code>llm_router_plugins/resources/routing/agentic_routing_codex.json</code>, section
+<code>codex_modes</code>. Eight modes are defined; six of them participate in semantic
+routing (<code>aux_title</code> and <code>compaction</code> are resolved by request class and never
+indexed — <code>CLASS_ROUTED_MODES</code> is excluded in
+<code>CodexRoutingPlugin._build_router</code>).</p>
+<p>For every mode the JSON carries the text that becomes the index:</p>
+<table>
+<thead>
+<tr>
+<th>mode</th>
+<th>model</th>
+<th>description (chars)</th>
+<th>examples</th>
+<th>example chars</th>
+<th>keywords</th>
+<th>phrases</th>
+<th>patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan</code></td>
+<td><code>qwen/Qwen3.8-Flash-Next</code></td>
+<td>356</td>
+<td>25</td>
+<td>1546</td>
+<td>15</td>
+<td>25</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>implement</code></td>
+<td><code>qwen/Qwen3.8-Flash-Next</code></td>
+<td>515</td>
+<td>25</td>
+<td>1281</td>
+<td>23</td>
+<td>31</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>qwen/Qwen3.8-27B</code></td>
+<td>443</td>
+<td>25</td>
+<td>1218</td>
+<td>11</td>
+<td>30</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>git_review</code></td>
+<td><code>qwen/Qwen3.8-27B</code></td>
+<td>521</td>
+<td>29</td>
+<td>1377</td>
+<td>24</td>
+<td>69</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td><code>qwen/Qwen3.8-Flash-Next</code></td>
+<td>506</td>
+<td>36</td>
+<td>1880</td>
+<td>16</td>
+<td>40</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>debug</code></td>
+<td><code>qwen/Qwen3.8-Flash-Next</code></td>
+<td>408</td>
+<td>29</td>
+<td>1375</td>
+<td>27</td>
+<td>30</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>aux_title</code></td>
+<td><code>qwen/Qwen3.8-27B</code></td>
+<td>152</td>
+<td>10</td>
+<td>432</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>compaction</code></td>
+<td><code>qwen/Qwen3.8-27B</code></td>
+<td>206</td>
+<td>10</td>
+<td>651</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>That is the entire semantic "training set": 6 descriptions plus 169 examples
+for the indexed modes, in Polish and English, written by hand. Each mode's
+<code>examples</code> list is the per-class exemplar set; each <code>description</code> is the
+per-class label statement. The keywords/phrases/patterns of the same block
+feed the <em>heuristic</em> layer, not the embedding layer.</p>
+<p>The JSON also carries the decision parameters themselves (<code>settings.semantic.*</code>
+and <code>settings.heuristic_*</code>) — see §3 — so the config file is both the data and
+the parameters of the model it serves.</p>
+<h3 id="22-the-labelled-evaluation-corpus">2.2 The labelled evaluation corpus<a class="headerlink" href="#22-the-labelled-evaluation-corpus" title="link to this section">#</a></h3>
+<p><code>tests/data/codex_routing_quality.json</code> — 73 cases, schema version 1:</p>
+<ul>
+<li>splits: <strong>10 calibration, 63 holdout</strong> (a session or a <code>sequence</code> may never
+  span both splits; the loader rejects a corpus that does);</li>
+<li>expected modes: <code>implement</code> 28, <code>test</code> 22, <code>git_review</code> 8, <code>review</code> 5,
+  <code>plan</code> 4, <code>debug</code> 3, <code>aux_title</code> 2, <code>compaction</code> 1;</li>
+<li>2 cases are <code>ambiguous</code> (no prefix before the decision determines a mode;
+  they are excluded from accuracy and break labelled transition runs);</li>
+<li>49 cases carry a <code>sequence</code> (9 distinct sequences), 50 carry <code>metadata</code>
+  (session/thread/turn identifiers for replay isolation), 34 a
+  <code>source_session</code>, 5 a <code>payload</code>.</li>
+</ul>
+<p>A case is one <strong>request prefix</strong> — the payload the router saw at the moment a
+decision had to be made — paired with the work mode a human reading only what
+came <em>before</em> that decision would label. The file's own <code>description</code> states
+the rules: labels describe the current action, not the eventual deliverable of
+a compound task; a session belongs to one split; ambiguous prefixes are
+excluded from accuracy and break transition runs; special requests are scored
+separately; the historical baseline covers only its original case IDs; session
+IDs are anonymized.</p>
+<p>45 cases carry a free-text <code>provenance</code>: 6 name the exact log file and line
+they came from (e.g. <code>"User prompt from
+agents-conversation/codex/conv-01/default-session-prepare-tests.log:765;
+minimal input reconstructed, not a full captured payload."</code>), 11 say plainly
+that the input is reconstructed or a synthetic continuation (e.g. <code>"Synthetic
+continuation of log-git-first-phase."</code>), and the rest explain why a case is
+shaped as it is — including the ambiguous ones (<code>"A 401 from the embedding
+backend, not a failing test: nothing before the decision says what the agent
+does next, so the case is reported as ambiguous."</code>).</p>
+<p>Two hard rules keep this corpus honest:</p>
+<ol>
+<li><strong>Holdout must never leak into the index.</strong> The dataset description says so
+   out loud: "Holdout must not be copied into semantic examples." Calibrating
+   against the holdout retires it and requires a new independent set.</li>
+<li><strong>Historical routing decisions are not labels.</strong> The replay always re-runs
+   the <em>current</em> implementation; the report is a measurement of the code in
+   the checkout, not of what the production router decided at record time.</li>
+</ol>
+<h3 id="23-recorded-traffic-unlabelled-for-regression-and-case-mining">2.3 Recorded traffic (unlabelled, for regression and case mining)<a class="headerlink" href="#23-recorded-traffic-unlabelled-for-regression-and-case-mining" title="link to this section">#</a></h3>
+<p><code>agents-conversation/codex/</code> holds router debug logs with full request bodies
+indented (the format <code>scripts/plugins/auto_codex/eval/extract_payloads.py</code>
+requires — a one-line body is not recovered). The pipeline:</p>
+<div class="codehilite"><pre><span></span><code>agents-conversation/codex/*.log
+   │  extract_payloads.py      (one JSON line per request: payload + recorded decision)
+   ▼
+corpus.jsonl  (~793 requests ≈ 180 MB — scratch only, never committed)
+   │  replay.py [--determinism|--semantic]   (re-run the current code over the corpus)
+   ▼
+decisions.jsonl
+   │  compare_history.py / inspect_case.py   (diagnose what moved)
+   ▼
+per-source agreement + recorded→current confusion table
+</code></pre></div>
+
+<p><code>replay.py</code> checks three invariants on every run: <code>apply()</code> raises nothing
+(fail-open); an unrouted payload comes back byte-for-byte the same object; a
+routed payload gains exactly <code>agent_mode</code> and <code>routing</code>. <code>--determinism</code>
+replays the corpus backwards through a second plugin instance and asserts the
+decisions are identical — a hidden dependence on request order would show up
+here.</p>
+<p>Recorded decisions are paired with payloads <strong>in stream order</strong>, so a payload
+whose decision line never arrived keeps <code>recorded: null</code>, and an interleaved
+decision can be mispaired; both cases are reported by <code>--list-unrouted</code>.
+This directory measures <em>what moved</em>, not correctness — correctness belongs
+to the labelled corpus in §2.2 and the metrics in §6.</p>
+<h3 id="24-live-traffic-the-knowledge-learned-path-only">2.4 Live traffic (the knowledge learned path only)<a class="headerlink" href="#24-live-traffic-the-knowledge-learned-path-only" title="link to this section">#</a></h3>
+<p>The <code>agentic_knowledge</code> plugin reads the work state the router has already
+derived (<code>payload["routing"]</code>, <code>payload["agent_mode"]</code>, <code>payload["model"]</code>),
+retrieves from the Semantic Search Engine, and injects a context block. From
+that loop it produces the only labels the repository trains on:</p>
+<ul>
+<li><strong>Exposures</strong> — every injected document, with its features, logged to the
+  training stream with <code>label = 0.0</code>, <em>before</em> any verdict exists. Written
+  whether or not learning is enabled, because a label can only attach to an
+  exposure that was written down while it happened.</li>
+<li><strong>Verdicts</strong> — on the <em>next turn</em> of the same session, the settle path
+  (<code>plugin.py::_settle_feedback</code> / <code>_learn_from_verdict</code>) grades each injected
+  document against the evidence of that turn (mined fix, repeated failure
+  signature, touched paths, commands that went green). See §9.3 for the full
+  label table.</li>
+</ul>
+<p>The training record carries features and names, never content: no text, no
+paths, no command, no absolute location. A record that carried a path would
+undo the worker's masking "from the other side".</p>
+<hr />
+<h2 id="3-the-configuration-that-is-the-model">3. The configuration that is the model<a class="headerlink" href="#3-the-configuration-that-is-the-model" title="link to this section">#</a></h2>
+<p><code>llm_router_plugins/resources/routing/agentic_routing_codex.json</code>. Precedence:
+<code>…_CONFIG</code> env var (raw JSON or a file path, no silent fall-through) → the
+supplied file → the bundled default. Environment variables then override the
+file. Every override is logged.</p>
+<h3 id="31-the-decision-parameters-what-calibration-can-move">3.1 The decision parameters (what calibration can move)<a class="headerlink" href="#31-the-decision-parameters-what-calibration-can-move" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Shipped value</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings.trigger_model</code></td>
+<td><code>auto_codex</code></td>
+<td>the <code>payload["model"]</code> value that activates the plugin</td>
+</tr>
+<tr>
+<td><code>settings.fallback_mode</code></td>
+<td><code>implement</code></td>
+<td>the floor: a main turn never resolves to anything weaker than this</td>
+</tr>
+<tr>
+<td><code>settings.heuristic_enabled</code></td>
+<td><code>true</code></td>
+<td>the keyword layer participates</td>
+</tr>
+<tr>
+<td><code>settings.heuristic_min_score</code></td>
+<td><code>3.0</code></td>
+<td>minimum keyword score to accept a heuristic match</td>
+</tr>
+<tr>
+<td><code>settings.heuristic_min_margin</code></td>
+<td><code>1.0</code></td>
+<td>required lead over the runner-up; ties always abstain</td>
+</tr>
+<tr>
+<td><code>settings.heuristic_weights</code></td>
+<td>keyword 1.0, phrase 2.0, pattern 3.0</td>
+<td>default signal weights; per-keyword weights and <code>":w"</code> phrase suffixes take precedence</td>
+</tr>
+<tr>
+<td><code>settings.heuristic_negation_pattern</code></td>
+<td>(PL/EN prohibition regex)</td>
+<td>local action prohibitions (<code>nie uruchamiaj</code>, <code>do not run</code>, …); scope ends at sentence boundaries, contrastive <code>ale</code>/<code>but</code>, or a new positive action; an empty regex disables filtering</td>
+</tr>
+<tr>
+<td><code>settings.classify_max_chars</code></td>
+<td><code>4000</code></td>
+<td>parser history budget</td>
+</tr>
+<tr>
+<td><code>settings.semantic.enabled</code></td>
+<td><code>true</code></td>
+<td>master switch of the embedding layer</td>
+</tr>
+<tr>
+<td><code>settings.semantic.threshold</code></td>
+<td><code>0.44</code></td>
+<td>minimum cosine similarity for a semantic acceptance</td>
+</tr>
+<tr>
+<td><code>settings.semantic.aggregation</code></td>
+<td><code>per_target_top_k</code></td>
+<td>required for Codex: a complete, balanced per-mode ranking</td>
+</tr>
+<tr>
+<td><code>settings.semantic.min_margin</code></td>
+<td><code>0.002</code></td>
+<td>absolute floor on the lead over the runner-up</td>
+</tr>
+<tr>
+<td><code>settings.semantic.min_margin_relative</code></td>
+<td><code>0.004</code></td>
+<td>the lead must also reach this fraction of the runner-up's own similarity — the term that travels with the embedding model</td>
+</tr>
+<tr>
+<td><code>settings.semantic.intent_max_chars</code></td>
+<td><code>2000</code></td>
+<td>independent budget of the intent section</td>
+</tr>
+<tr>
+<td><code>settings.semantic.phase_max_chars</code></td>
+<td><code>2000</code></td>
+<td>independent budget of the phase section</td>
+</tr>
+<tr>
+<td><code>settings.semantic.top_k</code></td>
+<td><code>4</code></td>
+<td>best fragments per mode in the balanced ranking</td>
+</tr>
+<tr>
+<td><code>settings.semantic.chunk_size</code></td>
+<td><code>256</code></td>
+<td>tokens per index chunk</td>
+</tr>
+<tr>
+<td><code>settings.semantic.chunk_overlap</code></td>
+<td><code>64</code></td>
+<td>overlap between adjacent index chunks</td>
+</tr>
+<tr>
+<td><code>embedding_model</code></td>
+<td><code>/mnt/data2/llms/models/community/google/embeddinggemma-300m</code></td>
+<td>the frozen biencoder checkpoint (local path in the shipped config)</td>
+</tr>
+<tr>
+<td><code>settings.vector_store_path</code></td>
+<td><code>""</code> (empty)</td>
+<td>FAISS persistence directory; empty means in-memory</td>
+</tr>
+</tbody>
+</table>
+<p><code>settings.semantic</code> is validated on load. Five fields are <strong>required</strong> —
+<code>aggregation</code>, <code>min_margin</code> (finite, in <code>[0, 2]</code>), <code>min_margin_relative</code>
+(finite, in <code>[0, 1)</code>), <code>intent_max_chars</code> and <code>phase_max_chars</code> (positive
+integers) — and a missing one is a <code>KeyError</code>, not a default: required values
+are reported, not filled from another JSON file. The rest have defaults:
+<code>enabled</code> true, <code>threshold</code> 0.44, <code>chunk_size</code> 256, <code>chunk_overlap</code> 64,
+<code>top_k</code> 4.</p>
+<h3 id="32-environment-overrides">3.2 Environment overrides<a class="headerlink" href="#32-environment-overrides" title="link to this section">#</a></h3>
+<p>Prefix <code>LLM_ROUTER_ROUTING_SEMANTIC_AGENTIC_CODEX_</code>. The full set:</p>
+<ul>
+<li>config: <code>…_CONFIG</code></li>
+<li>routing: <code>…_TRIGGER</code>, <code>…_FALLBACK_MODE</code></li>
+<li>heuristic: <code>…_HEURISTIC_ENABLED</code>, <code>…_HEURISTIC_MIN_SCORE</code>, <code>…_HEURISTIC_MIN_MARGIN</code>, <code>…_CLASSIFY_MAX_CHARS</code></li>
+<li>semantic: <code>…_MODEL</code> (embedding model), <code>…_SEMANTIC_ENABLED</code>, <code>…_SIMILARITY_THRESHOLD</code>, <code>…_TOP_K</code>, <code>…_CHUNK_SIZE</code>, <code>…_CHUNK_OVERLAP</code>, <code>…_PERSIST_DIR</code> (wins over <code>vector_store_path</code>)</li>
+<li>per-mode signals: <code>…_MODE_&lt;mode&gt;_KEYWORDS</code> (pipe-separated)</li>
+<li>memory: <code>…_MEMORY_ENABLED</code>, <code>…_MEMORY_BACKEND</code>, <code>…_MEMORY_TTL_SECONDS</code>, <code>…_MEMORY_MAX_SESSIONS</code>, <code>…_MEMORY_MAX_EVENTS</code>, <code>…_MEMORY_MAX_CALLS</code>, <code>…_MEMORY_KEY_PREFIX</code>, <code>…_MEMORY_MAX_RETRIES</code>, <code>…_MEMORY_CARRY_DECISIONS</code>, <code>…_MEMORY_DECISION_SWITCH_MARGIN</code>, <code>…_MEMORY_DECISION_MAX_REQUESTS</code>, <code>…_MEMORY_DECISION_MAX_AGE_SECONDS</code></li>
+<li>Redis connection (never in JSON, by design): <code>…_REDIS_HOST</code>, <code>…_REDIS_PORT</code>, <code>…_REDIS_DB</code>, <code>…_REDIS_PASSWORD</code>, <code>…_REDIS_PROTOCOL</code>, <code>…_REDIS_USERNAME</code>, <code>…_REDIS_SSL</code>, <code>…_REDIS_SSL_CA_CERTS</code>, <code>…_REDIS_SSL_CERTFILE</code>, <code>…_REDIS_SSL_KEYFILE</code>, <code>…_REDIS_SSL_CERT_REQS</code>, <code>…_REDIS_SOCKET_CONNECT_TIMEOUT</code>, <code>…_REDIS_SOCKET_TIMEOUT</code></li>
+</ul>
+<p>At startup the plugin also <strong>lints</strong> the signals and warns about settings that
+can never score (an uncompileable or upper-case pattern, a mode without
+<code>model_name</code>, <code>chunk_overlap</code> not below <code>chunk_size</code>) without changing
+anything.</p>
+<h3 id="33-the-session-memory-policy">3.3 The session-memory policy<a class="headerlink" href="#33-the-session-memory-policy" title="link to this section">#</a></h3>
+<p><code>settings.memory</code> (shipped values in parentheses): <code>enabled</code> (false — the
+shipped config is stateless), <code>backend</code> (redis; <code>memory</code> is for isolated
+replay and tests only), <code>ttl_seconds</code> (900), <code>max_sessions</code> (10000),
+<code>max_events</code> (64), <code>max_calls</code> (32), <code>key_prefix</code>
+(<code>llm-router:codex-routing</code>), <code>max_retries</code> (1), <code>carry_decisions</code> (true —
+within the disabled section, so enabling memory also enables decision carry),
+<code>decision_switch_margin</code> (0.008), <code>decision_max_requests</code> (12),
+<code>decision_max_age_seconds</code> (180).</p>
+<p><code>decision_switch_margin</code> is deliberately larger than <code>semantic.min_margin</code>:
+staying on the remembered mode is cheap, moving off it is not.</p>
+<hr />
+<h2 id="4-the-training-step-building-the-faiss-index">4. The "training" step: building the FAISS index<a class="headerlink" href="#4-the-training-step-building-the-faiss-index" title="link to this section">#</a></h2>
+<p><code>llm_router_plugins/utils/routing/embedder.py::EmbeddingRouter</code>.</p>
+<p>Startup sequence (<code>initialize()</code>, once per process):</p>
+<ol>
+<li><code>_load_model()</code> — <code>SentenceTransformer(embedding_model, device="cpu",
+   trust_remote_code=True)</code>. The weights are the frozen checkpoint from §3.1;
+   nothing is fine-tuned.</li>
+<li>If <code>persist_dir</code> is set and <code>_load_index()</code> succeeds, the saved index is
+   used and the build is skipped.</li>
+<li>Otherwise <code>_build_index()</code> runs, then <code>_save_index()</code>.</li>
+</ol>
+<p><code>_build_index()</code>, per routing target (the six non-class modes):</p>
+<ol>
+<li>texts = <code>["Target: {name}. {description}"] + examples</code> — the label
+   statement first, then the exemplars, in order;</li>
+<li>each text is split with <code>_split_into_chunks(text, 256, 64, tokenizer)</code> — a
+   token-based sliding window (stride <code>chunk_size - overlap</code>); a text that
+   fits in one window stays whole;</li>
+<li>the chunks are encoded in one batch and <strong>L2-normalised</strong>, so the FAISS
+   inner product is exactly cosine similarity;</li>
+<li>the first batch creates <code>faiss.IndexFlatIP(dim)</code>; all chunks are added;</li>
+<li><code>_doc_store[doc_id] = target.name</code> records which mode owns each vector.</li>
+</ol>
+<p>So the index is a bag of 175 short texts (one description plus 25–36
+examples per indexed mode) turned into unit vectors. The model is the frozen
+checkpoint; the <em>data</em> is the JSON; the build is deterministic.</p>
+<h3 id="41-saving-the-model-the-index">4.1 Saving the model (the index)<a class="headerlink" href="#41-saving-the-model-the-index" title="link to this section">#</a></h3>
+<p><code>save_index()</code> writes two files into <code>persist_dir</code>:</p>
+<ul>
+<li><code>{persist_dir}/index.faiss</code> — the FAISS flat inner-product index;</li>
+<li><code>{persist_dir}/docstore.pkl</code> — the <code>doc_id → target_name</code> pickle.</li>
+</ul>
+<p>On the next <code>initialize()</code>, <code>_load_index()</code>:</p>
+<ul>
+<li>loads both files (a missing directory or file falls through to a fresh
+  build);</li>
+<li>encodes <code>"."</code> and compares the resulting dimension with the index's <code>d</code>;</li>
+<li>on a dimension mismatch (i.e. a different embedding model) it logs a
+  warning and <strong>rebuilds</strong> instead of serving a wrong-dimensionality index;</li>
+<li>a corrupted index (no <code>.d</code>) or an un-pickleable docstore also rebuilds.</li>
+</ul>
+<p>What forces a rebuild (per the shipped guidance): a change of the embedding
+model, of the set of indexed modes, of any description or example, or of the
+chunking parameters. <code>threshold</code>, <code>min_margin</code>, <code>top_k</code> and the query
+budgets do <strong>not</strong> require re-embedding. The engine does not auto-invalidate
+after a config change — the safe move is a new, versioned directory. The FAISS
+index and the Redis session memory are independent; calibrating embeddings
+must not flush Redis.</p>
+<p>The evaluator deliberately ignores any persisted index: it rebuilds in
+memory, so a stale saved index cannot hide a description/example change
+(<code>metadata.persistent_index</code> is always <code>false</code> in a report).</p>
+<hr />
+<h2 id="5-inference-how-one-request-is-decided">5. Inference: how one request is decided<a class="headerlink" href="#5-inference-how-one-request-is-decided" title="link to this section">#</a></h2>
+<h3 id="51-the-cascade">5.1 The cascade<a class="headerlink" href="#51-the-cascade" title="link to this section">#</a></h3>
+<p><code>codex/classifier.py::CodexModeClassifier.classify</code>. Layers in fixed order;
+the first one that can answer wins; a request queries the vector store at
+most once, and only when every cheaper layer stayed silent.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Layer</th>
+<th>Source code</th>
+<th>What it reads</th>
+<th>Confidence reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>explicit</td>
+<td><code>SOURCE_EXPLICIT</code></td>
+<td><code>agent_mode</code> / <code>codex_mode</code> / <code>metadata.agent_mode</code> in the payload</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>class</td>
+<td><code>SOURCE_CLASS</code></td>
+<td>request class: <code>compaction</code> &gt; <code>aux_title</code> &gt; <code>main</code> (strict priority)</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>collaboration</td>
+<td><code>SOURCE_COLLABORATION_MODE</code></td>
+<td>the <code>&lt;collaboration_mode&gt;</code> block: <code># Plan Mode</code></td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>phase</td>
+<td><code>SOURCE_PHASE</code></td>
+<td>evidence from the active turn's assistant/tool activity (<code>detect_phase_evidence</code>), or the remembered evidence of the same generation</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>carried phase</td>
+<td><code>SOURCE_MEMORY</code></td>
+<td>the phase the memory carried forward when no fresh evidence exists</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>heuristic</td>
+<td><code>SOURCE_HEURISTIC</code></td>
+<td>keyword scoring of the latest user intent (<code>test</code>, <code>git_review</code>, <code>review</code>, <code>debug</code>)</td>
+<td><code>score / (score + 1)</code> — strength, not a calibrated probability</td>
+</tr>
+<tr>
+<td>6</td>
+<td>semantic</td>
+<td><code>SOURCE_SEMANTIC</code></td>
+<td>embedding cosine over the mode descriptions and examples</td>
+<td>the cosine itself</td>
+</tr>
+<tr>
+<td>6b</td>
+<td>carried decision</td>
+<td><code>SOURCE_MEMORY</code></td>
+<td>the last accepted semantic decision of this generation, when the current ranking is too weak to unsettle it</td>
+<td>1.0 when the ranking also accepted (the hint renews); the fallback mode's own cosine, read from the ranking, when the ranking refused</td>
+</tr>
+<tr>
+<td>7</td>
+<td>fallback</td>
+<td><code>SOURCE_FALLBACK</code></td>
+<td>nothing</td>
+<td>0.0 (with the fallback mode's own cosine where available)</td>
+</tr>
+</tbody>
+</table>
+<p>Two invariants protect the tail: a main turn never falls below
+<code>fallback_mode</code>, and a deterministic layer's confidence is derived from its
+own signal — the cascade never invents a probability it does not have.</p>
+<h3 id="52-what-goes-into-the-embedding">5.2 What goes into the embedding<a class="headerlink" href="#52-what-goes-into-the-embedding" title="link to this section">#</a></h3>
+<p><code>codex/semantic.py::_build_semantic_parts</code>. Two independently budgeted
+sections, each encoded separately and then combined:</p>
+<ul>
+<li><strong>intent</strong> — the latest user text, capped at <code>intent_max_chars</code>;</li>
+<li><strong>phase</strong> — the newest assistant <code>output_text</code> parts, plus a <em>structural</em>
+  description of the current tool activity (<code>describe_activity</code>: which action
+  ran, which recognised phase, success/failure, how many files a patch
+  touched). The raw tool output is <strong>never</strong> embedded — a large read would
+  otherwise let the topic of a file stand in for what the agent is doing.
+  Repeated actions collapse into one clause; distinct actions are capped by
+  <code>activity_description_limit</code>.</li>
+</ul>
+<p><code>route_context(parts)</code> encodes each section in its own query-window budget
+(a section longer than the model context is split into overlapping windows,
+capped at <code>MAX_QUERY_WINDOWS = 4</code> from the head), L2-normalises the mean of
+the per-section unit vectors, and performs <strong>one</strong> FAISS lookup. A request
+with no text at all never reaches the router.</p>
+<h3 id="53-the-balanced-ranking">5.3 The balanced ranking<a class="headerlink" href="#53-the-balanced-ranking" title="link to this section">#</a></h3>
+<p>With <code>aggregation = per_target_top_k</code> the router searches the <strong>whole</strong> index
+(<code>k = ntotal</code>), groups the similarities by target, keeps the best
+<code>min(top_k, min available fragments)</code> per mode, and averages them. Every
+configured mode must be present in the ranking — a ranking that does not
+cover all modes is rejected as incomplete (and the production layer fails
+open). This is what makes a <em>lead over the runner-up</em> readable at all:
+the scores are balanced, not a global top-k that can leave a mode unranked.</p>
+<h3 id="54-the-acceptance-rule">5.4 The acceptance rule<a class="headerlink" href="#54-the-acceptance-rule" title="link to this section">#</a></h3>
+<p><code>codex/semantic.py::assess</code>, in this exact order:</p>
+<ol>
+<li>no usable mapping, or a non-finite / out-of-<code>[-1,1]</code> similarity → refuse
+   (<code>no ranking</code>);</li>
+<li>the ranking is not a complete, duplicate-free, finite coverage of the
+   indexed modes, or the reported top similarity does not match the ranking's
+   own score for that target → refuse (<code>incomplete ranking</code>);</li>
+<li>similarity below <code>threshold</code> → refuse (<code>below threshold</code>);</li>
+<li>the named target is not a configured mode → refuse (<code>incomplete ranking</code>);</li>
+<li>there is no runner-up at all → <strong>accept</strong>;</li>
+<li><code>margin &lt;= 0</code> (a tie or an inversion) → refuse (<code>tie</code>);</li>
+<li>accept when <code>margin &gt;= max(min_margin, min_margin_relative ×
+   runner_up_similarity)</code> — an absolute floor plus a term that scales with
+   the scores, because cosines of one request live in a narrow band
+   (0.55 and 0.9 do not mean the same thing);</li>
+<li>otherwise, if the runner-up <strong>is</strong> the caller's fallback mode, accept with
+   reason <code>runner-up is fallback</code>: refusing and accepting land on the same
+   mode, so refusing would throw away only the ranking's own signal;</li>
+<li>anything left → refuse (<code>ambiguous</code>).</li>
+</ol>
+<p>Every refusal is reported as a <em>reason</em>, never as a probability. The decision
+is written back by <code>annotate_routing</code>: <code>payload["model"]</code> is rewritten,
+<code>payload["agent_mode"]</code> set, and <code>payload["routing"]</code> carries
+<code>plugin</code>, <code>similarity</code>, <code>source</code>, <code>codex_class</code>, <code>collaboration_mode</code>,
+<code>request_kind</code>, <code>thread_id</code>, <code>turn_id</code> plus the diagnostic fields
+<code>reason</code>, <code>evidence</code>, <code>memory</code>, <code>semantic</code> only when they say something.</p>
+<p>The plugin itself fails open at every stage: a payload it cannot parse or
+classify is returned as the same object; a memory read failure re-runs the
+classifier statelessly; a broken router disables the semantic layer and
+nothing else.</p>
+<hr />
+<h2 id="6-the-calibration-loop-the-only-place-parameters-are-learned-from-data">6. The calibration loop: the only place parameters are learned from data<a class="headerlink" href="#6-the-calibration-loop-the-only-place-parameters-are-learned-from-data" title="link to this section">#</a></h2>
+<p><code>codex/evaluation.py</code> — an offline replay of the <strong>current</strong> implementation
+over the labelled corpus of §2.2. No generation model is called; the report
+is always a replay of the code in the checkout, so a change in the cascade
+shows up as a change in the numbers instead of being blended with recorded
+history.</p>
+<h3 id="61-variants">6.1 Variants<a class="headerlink" href="#61-variants" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>What ran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deterministic</code></td>
+<td>the cascade without the semantic layer — what a <code>semantic.enabled=false</code> deployment runs; fully reproducible</td>
+</tr>
+<tr>
+<td><code>stateful</code></td>
+<td>the deterministic cascade plus session memory, one fresh in-memory store per session sequence (a replay never touches real Redis)</td>
+</tr>
+<tr>
+<td><code>cascade</code></td>
+<td>the full cascade with the semantic layer — what a full deployment does</td>
+</tr>
+<tr>
+<td><code>semantic_only</code></td>
+<td>the semantic ranking alone for main turns (request-class routing kept for the helpers); a diagnostic, not an accuracy upper bound</td>
+</tr>
+</tbody>
+</table>
+<p>A router failure during evaluation is a <code>RuntimeError</code>, not a fallback: an
+evaluation that silently degraded to the fallback would report a lookup
+outage as a routing choice.</p>
+<h3 id="62-metrics">6.2 Metrics<a class="headerlink" href="#62-metrics" title="link to this section">#</a></h3>
+<p>Everything is computed on the <strong>mode</strong>, not the model — reassigning
+<code>model_name</code> in the config moves the auxiliary model metrics and leaves the
+mode metrics byte-for-byte identical.</p>
+<ul>
+<li><code>mode_accuracy</code>, <code>main_mode_accuracy</code>, <code>model_accuracy</code>;</li>
+<li>per-mode <code>total</code> / <code>correct</code> / <code>predicted</code> / <code>recall</code> / <code>precision</code>;</li>
+<li><code>mode_confusion</code> (expected → predicted) and <code>model_confusion</code>;</li>
+<li><code>sources</code> (how often each cascade layer decided) and <code>fallback_reasons</code>;</li>
+<li><code>semantic_acceptance_rate</code>, <code>fallback_rate</code>, <code>ambiguous_rate</code>;</li>
+<li><strong>transitions</strong>, per session sequence: <code>pairs</code>, <code>expected_switches</code>,
+  <code>actual_switches</code>, <code>missed_switches</code>, <code>unnecessary_switches</code>,
+  <code>mean_switch_delay</code> (steps needed to reach the newly expected value; a
+  prediction already right has delay 0), <code>censored_switches</code> (never caught up
+  within the run). Special requests do not advance main-work time; an
+  ambiguous prefix ends a labelled run.</li>
+<li><code>mean_routing_ms</code> (diagnostic — two diagnostic passes and cache warm-up
+  mean this is not a production latency benchmark).</li>
+</ul>
+<p>Ambiguous cases are tallied separately and excluded from accuracy, so an
+unlabeled prefix can neither inflate nor pollute a number.</p>
+<h3 id="63-the-command">6.3 The command<a class="headerlink" href="#63-the-command" title="link to this section">#</a></h3>
+<div class="codehilite"><pre><span></span><code>python -m llm_router_plugins.utils.routing.agentic_routing.codex.evaluation \
+  --config llm_router_plugins/resources/routing/agentic_routing_codex.json \
+  --dataset tests/data/codex_routing_quality.json \
+  --split calibration|holdout|all \
+  [--no-semantic] \
+  [--baseline tests/data/codex_routing_baseline.json]
+</code></pre></div>
+
+<ul>
+<li><code>--no-semantic</code> replays the deterministic and stateful variants without
+  loading any embedding model (milliseconds); semantic evaluation requires
+  <code>semantic.enabled</code> and <code>per_target_top_k</code>.</li>
+<li><code>--baseline</code> compares all variants against a frozen replay snapshot
+  <strong>only on shared case IDs and unchanged labels</strong>; new cases never receive
+  invented historical predictions, and a changed label aborts the run. The
+  baseline's model names are remapped with today's config so mode metrics
+  stay mapping-independent; the per-case regression test keeps an aggregate
+  gain from hiding a loss on a formerly correct case.</li>
+<li>the report carries <code>config_sha256</code>, <code>dataset_sha256</code>, <code>baseline_sha256</code>,
+  <code>metrics_version: 2</code>, the embedding model, the threshold and margin, the
+  split, and <code>initialization_ms</code>.</li>
+</ul>
+<p><code>tests/data/codex_routing_baseline.json</code> is a frozen replay snapshot with
+unverified provenance — a comparison point, not proof of the implementation
+before the phase/memory changes.</p>
+<h3 id="64-the-automated-grid-scriptscodex-tune-evalsh">6.4 The automated grid: <code>scripts/codex-tune-eval.sh</code><a class="headerlink" href="#64-the-automated-grid-scriptscodex-tune-evalsh" title="link to this section">#</a></h3>
+<p>This is the machine half of the calibration loop. It:</p>
+<ol>
+<li>copies the source config and dataset into a fresh output directory and
+   evaluates the <strong>source config on calibration</strong> first (that is the
+   tie-breaker's anchor: an exact tie keeps the source config);</li>
+<li>for every pair of <code>--thresholds</code> (default <code>0.40 0.44 0.48 0.52 0.56</code>) and
+   <code>--margins</code> (default <code>0.001 0.005 0.02 0.05</code>), writes a candidate config,
+   runs a <strong>real replay on calibration only</strong> (each point reloads the
+   embedding model, so the default grid is expensive), and appends the
+   result to <code>candidates.jsonl</code>;</li>
+<li>ranks candidates by <code>cascade.main_mode_accuracy</code> descending, then fewer
+   <code>missed_switches</code>, then fewer <code>unnecessary_switches</code>, then overall
+   <code>mode_accuracy</code>, then the candidate index (the source config first), and
+   writes <code>selection.json</code> + <code>selected-config.json</code>;</li>
+<li><strong>only after freezing the selection</strong> runs holdout for both the source and
+   the selected config and writes <code>holdout-comparison.json</code>.</li>
+</ol>
+<p>The holdout is never used to select thresholds — that is the whole point of
+the two splits. The script does not train embeddings, does not improve
+examples, does not tune heuristics, does not install dependencies, does not
+touch production Redis, and does not deploy the winner: it produces configs,
+reports and per-run logs, and the operator decides.</p>
+<hr />
+<h2 id="7-the-human-calibration-procedure">7. The human calibration procedure<a class="headerlink" href="#7-the-human-calibration-procedure" title="link to this section">#</a></h2>
+<p>The shipped guide is <code>CODEX_EVAL_HOWTO_PL.md</code> / <code>CODEX_EVAL_HOWTO_EN.md</code>; the
+summary of what a calibration run actually changes:</p>
+<ol>
+<li><strong>Freeze a reference point</strong> — run the source config on both splits and
+   keep the report.</li>
+<li><strong>Find where errors occur</strong> — the mode confusion matrix and the transition
+   counters name the pairs and the sequences worth a look; <code>compare_history</code>
+   and <code>inspect_case</code> mine individual disagreements from recorded traffic.</li>
+<li><strong>Improve descriptions and examples</strong> — the <em>data</em> of §2.1. This is the
+   only change that moves the embeddings themselves; it requires a new index
+   (new versioned <code>PERSIST_DIR</code>) and is calibrated on the calibration split
+   only. Do not copy evaluation prompts into indexed examples.</li>
+<li><strong>Select threshold and margin</strong> — the grid of §6.4, on calibration only.</li>
+<li><strong>Tune other parameters only afterward</strong> — heuristic score/margin, the
+   section budgets; these do not require re-embedding.</li>
+<li><strong>Select by quality, not by acceptance count</strong> — a configuration that
+   accepts more but confuses more is worse; the selection order of §6.4 is
+   written down precisely so this cannot be gamed by a single number.</li>
+<li><strong>Verify on the untouched holdout</strong> — the same embedding weights and the
+   same dataset; if the holdout regresses, the calibration overfit.</li>
+</ol>
+<p>What a calibration run may change: <code>threshold</code>, <code>min_margin</code>, <code>top_k</code>, the
+section budgets, the heuristic score/margin, and (by human decision) the
+mode descriptions and examples. What it may never do: touch the embedding
+weights, mix splits, or write to production state.</p>
+<hr />
+<h2 id="8-online-learning-the-session-memory">8. Online learning: the session memory<a class="headerlink" href="#8-online-learning-the-session-memory" title="link to this section">#</a></h2>
+<p><code>codex/state.py</code>. This is the only routing state that survives a request, and
+it is a <strong>continuity</strong> memory, not a statistical one: no weights, no counts,
+no distribution — the last <em>reliable</em> phase of the current command generation,
+plus the last <em>accepted</em> decision of that generation.</p>
+<h3 id="81-why-it-exists">8.1 Why it exists<a class="headerlink" href="#81-why-it-exists" title="link to this section">#</a></h3>
+<p>Codex runs one action per model call. Between two calls the user's command
+does not change, but the evidence does: the test suite has now run, the patch
+has landed, the failure arrived. A stateless cascade re-reads whatever the
+client happened to send and can lose the thread between two requests of the
+same action — especially when the history arrives <strong>incrementally</strong> (the
+result of a call it already showed, without the call). The memory carries a
+reliable phase across that gap.</p>
+<p>It lives in <strong>Redis</strong>, shared by every worker pointed at the same instance and
+namespace; there is deliberately <strong>no local-process cache</strong>, because two
+workers holding two ideas of the same session's phase is worse than no memory
+at all. The <code>memory</code> backend exists only for isolated replay and contract
+tests, and warns about exactly that.</p>
+<h3 id="82-identity-what-one-memory-belongs-to">8.2 Identity: what one memory belongs to<a class="headerlink" href="#82-identity-what-one-memory-belongs-to" title="link to this section">#</a></h3>
+<div class="codehilite"><pre><span></span><code>{key_prefix}:v{STATE_SCHEMA_VERSION}:{session_id}:{thread_id}:{agent_name}
+</code></pre></div>
+
+<p><code>session_id</code>, <code>thread_id</code> and <code>agent_name</code> come from <code>client_metadata</code> (and
+<code>x-codex-turn-metadata</code>); a component that is not <code>[A-Za-z0-9._-]{1,128}</code> is
+replaced by <code>~</code> plus a 16-hex-character SHA-256 prefix, so a client-supplied
+identifier can neither forge a key nor escape the namespace. Without both a
+session and a thread identifier there is nothing to isolate and routing stays
+stateless rather than guessing. <code>turn_id</code> is the <strong>generation</strong>: it separates
+the current command from the one before it inside one thread, and it is what
+turns an older or causally incomparable update into a <em>conflict</em> instead of an
+overwrite. A new command resets the phase.</p>
+<p>There is no automatic installation identifier in the key: independent
+installations sharing a Redis instance must choose distinct
+<code>MEMORY_KEY_PREFIX</code> values.</p>
+<h3 id="83-what-a-record-holds-and-what-it-never-holds">8.3 What a record holds (and what it never holds)<a class="headerlink" href="#83-what-a-record-holds-and-what-it-never-holds" title="link to this section">#</a></h3>
+<p>Serialized as compact JSON tagged with <code>STATE_SCHEMA_VERSION = 1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code>, <code>kind</code>, <code>reason</code></td>
+<td>the remembered mode and the kind/reason of the evidence that produced it (<code>announcement</code>, <code>command</code>, <code>patch</code>, <code>test_failure</code>)</td>
+</tr>
+<tr>
+<td><code>gen</code></td>
+<td><code>turn_id</code> of the command generation</td>
+</tr>
+<tr>
+<td><code>ev</code>, <code>fp</code></td>
+<td>identifier and 16-hex digest of the evidence (a digest of <em>structure</em>: tool name, command shape, status — never its content)</td>
+</tr>
+<tr>
+<td><code>pending</code>, <code>calls</code></td>
+<td>call identifiers opened and not yet settled, bounded by <code>max_calls</code></td>
+</tr>
+<tr>
+<td><code>seen</code>, <code>seen_calls</code>, <code>history</code></td>
+<td>recently accounted event/call identifiers and the causal frontier of the transcript, bounded by <code>max_events</code></td>
+</tr>
+<tr>
+<td><code>retired</code></td>
+<td>generations that have been superseded</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>digest of the window/context identity, so a changed context is visible</td>
+</tr>
+<tr>
+<td><code>ver</code>, <code>ts</code></td>
+<td>the compare-and-set version and the wall-clock second of the last evidence change</td>
+</tr>
+<tr>
+<td><code>dec</code>, <code>dec_ts</code>, <code>dec_seq</code>, <code>dec_n</code></td>
+<td>the remembered <em>decision</em> of this generation: its mode, when it was written, the request ordinal it was written at, and how many requests have leaned on it</td>
+</tr>
+<tr>
+<td><code>reset</code></td>
+<td>a bare "this generation started fresh" marker</td>
+</tr>
+</tbody>
+</table>
+<p>Never: model names, conversation text, tool output, file contents, credentials
+or full session identifiers. A damaged, unknown-version or non-object record
+is dropped and reported as a <code>miss</code> — the memory never evaluates or imports
+what it read.</p>
+<h3 id="84-how-a-write-is-made-safe">8.4 How a write is made safe<a class="headerlink" href="#84-how-a-write-is-made-safe" title="link to this section">#</a></h3>
+<p>Every write runs the Lua script <code>_ATOMIC_WRITE_SCRIPT</code> server-side:</p>
+<ol>
+<li>read the current record and its <code>ver</code>; if <code>ver != expected_version</code>,
+   return <code>conflict</code> (optimistic lock — two workers cannot interleave a read,
+   a merge and a write);</li>
+<li>decide whether the write is <strong>metadata-only</strong>: if every evidence-bearing
+   field (<code>gen</code>, <code>mode</code>, <code>kind</code>, <code>reason</code>, <code>ev</code>, <code>fp</code>, <code>action</code>, <code>reset</code>)
+   equals the stored one, the record's original timestamp and remaining TTL
+   are preserved (a decision-hint refresh must not make a session look
+   fresher than it is), and an already-expired record becomes a <code>conflict</code>;</li>
+<li>otherwise write with the full <code>ttl_seconds</code>;</li>
+<li>maintain <code>{key_prefix}:v{N}:sessions</code>, a sorted set of session keys scored
+   by expiry: prune entries already expired, and on overflow above
+   <code>max_sessions</code> delete the oldest keys <strong>whose name starts with this
+   namespace's prefix</strong> — pruning never touches anything outside it, and the
+   keyspace is never scanned.</li>
+</ol>
+<p><code>read</code> returns <code>hit</code>, <code>miss</code>, <code>expired</code> (it lived here, the TTL won) or
+<code>unavailable</code> (Redis could not be reached). <code>remember_decision</code> returns
+<code>written</code>, <code>unchanged</code>, <code>skipped</code>, <code>conflict</code> or <code>unavailable</code> with a reason —
+diagnostics, never exceptions.</p>
+<p>The client is built lazily per process (<code>_connection()</code> re-arms on a pid
+change), so a worker forked from a preloaded application never inherits its
+parent's sockets; when memory is enabled, construction checks connectivity
+with a <code>PING</code> on a temporary client and closes it. Redis errors also emit a
+<code>WARNING</code> with a traceback in which <code>redis://…@</code> credentials and the
+configured username/password are masked — treat those logs as sensitive for
+anything else they may contain.</p>
+<h3 id="85-what-the-memory-may-and-may-not-do">8.5 What the memory may and may not do<a class="headerlink" href="#85-what-the-memory-may-and-may-not-do" title="link to this section">#</a></h3>
+<ul>
+<li>It is consulted only <strong>after</strong> the current turn's own evidence
+  (<code>SOURCE_PHASE</code> outranks it), and it never re-decides a phase on its own —
+  it stores the phase the cascade actually routed with.</li>
+<li>It never stores a fallback, a weak/refused semantic match, a title request
+  or a compaction: those are not facts about what the agent is doing.</li>
+<li>Replaying the same history is a <strong>no-op</strong>: identical evidence in the same
+  generation does not bump the version, so a retry cannot age a session
+  artificially.</li>
+<li>Causal continuity is verified before anything is carried. <code>resolve_memory</code>
+  walks the activity of the active turn against <code>history</code> and classifies the
+  relation as <code>fresh</code>, <code>extension</code>, <code>replay</code>, <code>incremental output</code> or
+  <code>new generation</code>; a reordered, stale or incomparable history, a changed
+  context, or a missing causal frontier is a <strong>conflict</strong>, and a conflict
+  permits stateless routing from the payload but contributes no memory and
+  overwrites nothing.</li>
+<li>A failed linked test command settles into <code>failure_mode</code> (<code>debug</code>): the
+  pending call must match the stored action token and the configured test
+  mode, and the execution status must parse as a failure.</li>
+</ul>
+<h3 id="86-the-carried-decision-the-second-faster-loop">8.6 The carried decision (the second, faster loop)<a class="headerlink" href="#86-the-carried-decision-the-second-faster-loop" title="link to this section">#</a></h3>
+<p>One user command becomes hundreds of model calls. If the ranking wavers by a
+few thousandths of a cosine between two modes, those calls land on different
+models. <code>decision_hint</code> answers inside the generation that produced it, and
+only while <code>decision_requests &lt; decision_max_requests</code> (12) and
+<code>now - decision_at &lt;= decision_max_age_seconds</code> (180). Fresh phase evidence
+always outranks it.</p>
+<p><code>_carried_decision</code> then weighs the current ranking against the hint: the hint
+survives when the ranking's target is the hint, when there is no margin at
+all, or when the margin is below <code>decision_switch_margin</code> (0.008) — a
+different mode must lead clearly to take over. A carried decision is written
+by <code>_remember_hint</code>, which never resets a phase, never replaces a newer hint
+(<code>decision_seq</code>), and keeps the record's evidence time and TTL. It is stored
+<em>beside</em> the evidence, never instead of it, and reports itself in the
+annotation as <code>source=memory</code>, <code>reason="carried decision"</code>,
+<code>semantic=&lt;outcome of the ranking that did not win&gt;</code>.</p>
+<h3 id="87-failure-behaviour">8.7 Failure behaviour<a class="headerlink" href="#87-failure-behaviour" title="link to this section">#</a></h3>
+<p><code>routing.memory</code> distinguishes <code>disabled</code>, <code>unconfigured</code> (invalid policy or
+ENV, missing host, missing Redis client library), <code>unavailable</code> (connection or
+operation failure), <code>hit</code>, <code>miss</code>, <code>expired</code>, <code>conflict</code>. <code>unavailable</code> is a
+broken deployment; <code>miss</code> is an ordinary cold start. A memory error never
+fails a request and never activates a process-local fallback; if the <em>read</em>
+itself raises, the plugin re-runs the classifier without memory and marks the
+decision <code>unavailable</code>. Connection and socket timeouts default to 1 s per
+operation. Restarting a worker keeps the state; restarting Redis without
+persistence loses it, which costs only the carried phase. To reset memory,
+remove that installation's exact versioned keys and its session index — never
+<code>FLUSHDB</code>, never a broad prefix.</p>
+<hr />
+<h2 id="9-the-learned-path-next-door-where-labels-come-from-and-what-fits-them">9. The learned path next door: where labels come from and what fits them<a class="headerlink" href="#9-the-learned-path-next-door-where-labels-come-from-and-what-fits-them" title="link to this section">#</a></h2>
+<p><code>agentic_routing</code> produces the work state; <code>agentic_knowledge</code> (which sits
+behind it in the pipeline and reads <code>payload["routing"]</code>, <code>payload["agent_mode"]</code>
+and <code>payload["model"]</code> exactly as the router left them) is what turns traffic
+into labels and weights. It is documented here because it is the only place in
+this repository where a model is fitted, and because its features are the
+router's own outputs.</p>
+<p>One rule explains the whole shape: <strong>nothing trains on the request path.</strong> A
+proxied request has a small read budget and must fail open, so the request
+path only <em>reads</em> (one reputation hash, one snapshot <code>GET</code>) and <em>appends</em> (the
+features it saw, to a training stream). Fitting happens in a separate process,
+and what it publishes is a versioned, clamped, auditable snapshot. A model
+that cannot beat the policy publishes the policy.</p>
+<h3 id="91-the-three-learners">9.1 The three learners<a class="headerlink" href="#91-the-three-learners" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Question</th>
+<th>Model</th>
+<th>Where it runs</th>
+<th>How it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document</td>
+<td>does this advice work?</td>
+<td>Beta posterior with a half-life, sampled by Thompson's rule</td>
+<td>online, as counting</td>
+<td>a multiplier in <code>mult_min … mult_max</code> (0.3 … 1.5)</td>
+</tr>
+<tr>
+<td>candidate features</td>
+<td>which features predict that advice works?</td>
+<td>logistic ranker over 22 features — <code>pointwise</code> likelihood, or <code>pairwise</code> (RankNet) over the order inside one request — damped Newton, corpus-scaled ridge, Laplace spread per weight, optionally started from the cross-scope meta-prior</td>
+<td>offline, <code>llm-router-agentic-kb-learner</code></td>
+<td>a versioned snapshot read with one <code>GET</code> + 60 s local cache; the spread is the exploration term</td>
+</tr>
+<tr>
+<td>source per mode</td>
+<td>what is a character of this source's budget worth here?</td>
+<td>Beta posterior per <code>(mode, kind)</code> with the character cost averaged in</td>
+<td>online, as counting</td>
+<td>a value-per-character; the hand-written policy <code>weight</code> is the prior for an untried arm</td>
+</tr>
+</tbody>
+</table>
+<p>All three return <code>1.0</code> when they do not know, and all three are clamped to the
+same range the static counter already used — so Redis down, a refused
+snapshot, or a corpus too small to fit all degrade to "the layer as it
+behaves today". One asymmetry on purpose: with <code>learning.enabled: false</code> the
+policy is <strong>absent, not neutral</strong>. A <code>1.0</code> from a disabled learner would still
+steer, because the static vote it replaces already carries the counter
+multiplier of <code>0.3 … 1.5</code>; so the read path checks the switch first, and the
+annotation reports <code>enabled: false</code> with no <code>model_id</code> next to it. The
+collection is not off with it: exposures keep landing in the training stream,
+because a label can only attach to an exposure that was written down while it
+happened.</p>
+<h3 id="92-the-features-the-training-data-field-by-field">9.2 The features (the training data, field by field)<a class="headerlink" href="#92-the-features-the-training-data-field-by-field" title="link to this section">#</a></h3>
+<p><code>FEATURE_NAMES</code> — 22 numbers, in order: <code>bias</code>, <code>score</code>, <code>score_sq</code>,
+<code>scale_rrf</code>, <code>scale_reranker</code>, <code>signature_match</code>, <code>path_match</code>,
+<code>path_stem_match</code>, <code>command_match</code>, <code>age_days_log</code>, <code>upvotes_log</code>,
+<code>downvotes_log</code>, <code>exposure_log</code>, <code>rank</code>, <code>size_share</code>, then seven added at
+the end so the order of the first fifteen is unchanged: <code>score_x_path</code>,
+<code>sig_x_cmd</code>, <code>agent_loop_level</code>, <code>is_human_doc</code>, <code>patch_sim_prior</code>,
+<code>query_intent_align</code>, <code>error_class_match</code>.</p>
+<p><code>CandidateFeatures.vector()</code> builds them from what the assembler already holds:
+the normalized score clamped to <code>[0,1]</code> and its square; one-hot of the scale
+the engine reported the score on (<code>rrf</code>, <code>reranker</code>); whether the candidate's
+signature matched; whether it names a touched path or a path stem
+(<code>/4</code>); whether it declares the verification command; <code>log1p</code> of the document's
+age in days, its upvotes, downvotes and exposures; the engine rank
+(<code>/20</code>, capped); and the share of the mode's character budget the document
+consumes. The seven that came later: two interactions (<code>score × path_match</code>,
+<code>signature_match × command_match</code> — an effect that only exists when both
+halves hold is invisible to an additive fit); the turn's loop level
+(saturating at eight: the first try wants the general page, the third try
+wants the verified recipe about this exact failure); whether the document is
+prose a person wrote rather than a record of what happened; the share of the
+document's diff that the turn's own change repeats (the same number the
+adoption check labels with, read as a feature); whether the document's kind
+is the kind the turn is looking for (a fix in <code>debug</code>, a procedure in
+<code>implement</code>); and whether both failures name the same exception class
+(<code>KeyError</code>, not its message). No text, no path, no command — features and
+short names only,
+because the worker masks documents before indexing them and a training record
+carrying a path would undo that from the other side.</p>
+<p>Only a subset may ever move:
+<code>_LEARNABLE = (1, 5, 6, 7, 8, 9, 13, 15, 16, 17, 18, 19, 20, 21)</code> —
+<code>score</code>, <code>signature_match</code>, <code>path_match</code>, <code>path_stem_match</code>, <code>command_match</code>,
+<code>age_days_log</code>, <code>rank</code>, and all seven of the new features. A feature the corpus never varied (every document of
+one repository is the same <code>kind</code>), or one another feature determines
+(<code>score</code> vs <code>score_sq</code> when all scores sit in one range; the two scale
+dummies when every hit came on the same scale), is <strong>pruned</strong> rather than
+fitted, and the pruning is reported in the fit report (<code>collinear</code>) instead of
+silent: splitting one effect across two arbitrary weights is not learning.
+Correlation at or above <code>0.995</code> counts as one feature wearing two names.</p>
+<h3 id="93-the-labels-how-traffic-becomes-a-target">9.3 The labels (how traffic becomes a target)<a class="headerlink" href="#93-the-labels-how-traffic-becomes-a-target" title="link to this section">#</a></h3>
+<p>Written on the settle path, graded per document against the evidence of the
+turn that settles it (its signature, its touched files, the command that went
+green, the change it made). The settle is not due the turn after the
+injection: a request's documents stay in an attribution window of three
+requests (<code>_ATTRIBUTION_HORIZON</code>), a settled verdict walks the window from
+newest to oldest, and each injection is judged at its own delay with the
+label discounted 0.85 (<code>_ATTRIBUTION_DISCOUNT</code>) per turn of it — shown,
+edited, green two turns later is the normal shape of agent work, and the
+layer used to lose exactly that label. A turn that proves nothing keeps the
+window it was given. A document is credited once per verdict, at the nearest
+injection that showed it, so three showings and one green test are one piece
+of evidence, not three:</p>
+<table>
+<thead>
+<tr>
+<th>label</th>
+<th>when</th>
+<th>weight in the fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+1.0</code> confirmed</td>
+<td>the document names the very failure that was verified fixed on the turn</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>+1.0</code> adopted</td>
+<td>the turn repeated at least 40% of the lines the document's diff adds (<code>_ADOPTION_CONFIRMED</code>): shown, applied, green</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>+0.5</code> plausible</td>
+<td>the turn was resolved and the document shares a touched file or declares the command that just went green</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><code>0.0</code> unattributed</td>
+<td>the turn was resolved and this document has nothing in common with it — or shares a file but repeated under 5% of the change (<code>_ADOPTION_FLOOR</code>): same file, none of the change, the turn had its own reason — logged as an exposure, fitted as nothing</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>-1.0</code> debunked</td>
+<td>the same failure came back and the document was about it</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>-1.0</code> reverted</td>
+<td>the agent reverted a file the document is about (the miner's <code>reverted_paths</code>): applied and undone is the strongest negative that does not wait for the failure to return</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>-0.3</code> rejected</td>
+<td>the failure came back and the document is unrelated to it</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td><code>±1.0</code> coarse</td>
+<td>the document names neither a signature nor a file (a plain text hit): the whole-block verdict, marked so a fit can tell the two kinds of credit apart</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Every record also carries <code>exploration</code>: whether the ranking that showed the
+document drew the model's Laplace spread or took its mean. It is written with
+the exposure rather than reconstructed afterwards, because the draw belongs to
+the request — an off-policy reading of this corpus (IPS, a doubly-robust
+estimate, or simply "how much of what we learned was paid for by exploring")
+needs the policy that produced the vote, and that policy is gone by the time a
+verdict does. A document ranked twice in one generation and explored once
+counts as explored; a draw older than a generation's window of documents is
+dropped, because it is a fact about a ranking nobody is holding.</p>
+<p><code>0.0</code> is not a downvote: it means "this turn proves nothing about this
+document", and training it as a failure would teach the model that being shown
+is bad. A coarse credit is worth half a counterfactual one (<code>_KIND_CREDIT</code>:
+counterfactual 1.0, coarse 0.5); an unknown kind is credited fully, because a
+new kind of label is a reason to look at the weighting, not to silently drop
+labels.</p>
+<p>The graded number is read as <strong>direction plus weight</strong>, not as a target: the
+likelihood is Bernoulli, so <code>label &gt;= 0</code> is an observation of success with
+weight <code>label</code>, and <code>label &lt; 0</code> an observation of failure with weight
+<code>|label|</code>. Folding a signed label into the target makes the objective
+unbounded (it keeps falling as <code>p</code> falls and the fit runs to the clip);
+folding a graded label into the target as <code>0.5</code> states "p = 0.5" — the one
+thing a corpus can state without teaching anything — while still counting as
+labelled when the fit is gated. Both failures are documented in the code
+because both are easy to ship.</p>
+<h3 id="94-where-the-corpus-lives-and-what-it-takes-to-publish">9.4 Where the corpus lives, and what it takes to publish<a class="headerlink" href="#94-where-the-corpus-lives-and-what-it-takes-to-publish" title="link to this section">#</a></h3>
+<ul>
+<li><strong>Training stream</strong> (<code>learning.stream_key</code>, default <code>agentic_kb:training</code>):
+  a Redis Stream, <code>XADD … MAXLEN ~100000</code>, one record per exposure and per
+  settled verdict. Bounded and lossy by design; written whether or not
+  learning is enabled, because a label can only attach to an exposure that was
+  written down while it happened.</li>
+<li><strong>Label corpus</strong> (<code>{key_prefix}:labels:{scope}</code>, one Redis hash per scope,
+  field = <code>(session, generation, document)</code>) the <em>accumulation</em> of settled
+  judgements, deduplicated by construction, verdict-wins-over-exposure, TTL =
+  4 × <code>half_life_seconds</code> (default 30 days ⇒ 120). The learner fits on the
+  corpus, never on the batch it drained: the batch decides <em>which</em> scopes are
+  worth refitting, the corpus decides what the fit says.</li>
+<li><strong>Cursor</strong> (<code>{key_prefix}:learner:cursor</code>): the stream id the last pass
+  stopped at; a pass resumes, folds what is new, fits, publishes, saves.</li>
+<li><strong>Snapshot</strong> (<code>{key_prefix}:model:{scope}</code>): <code>schema</code>, <code>scope</code>, <code>model_id</code>
+  (<code>{scope}:{unix}:{labelled}:{auc}</code>), <code>trained_at</code>, <code>samples</code>, <code>labelled</code>,
+  <code>positive</code>, <code>holdout_auc</code>, <code>features</code>, <code>arms</code>, the weight vector <code>w</code> and the
+  Laplace diagonal <code>diag</code>. <code>schema</code> is 2 (the 22-feature order); a snapshot
+  of another schema, or with a <code>features</code> list that differs from this build's
+  <code>FEATURE_NAMES</code>, is <strong>refused</strong>, not partially applied — the order of the
+  weights is the schema, and a misread is a model nobody can explain.</li>
+<li><strong>History</strong> (<code>{key_prefix}:model_history:{scope}</code>): the snapshots a publish
+  retired, newest first, deduplicated by <code>model_id</code>, capped at
+  <code>snapshot_history_size</code> (8; 0 keeps only the live key). A rollback copies a
+  row back to the live key and retires whatever it displaces, so a rollback
+  is itself reversible; an id that is not in the history is refused.</li>
+<li><strong>Reputation</strong> (<code>DocReputation</code>) per document: <code>a</code>, <code>b</code>, <code>e</code>, <code>t</code> in one
+  hash at <code>{key_prefix}:rep:{document_name}</code>, TTL 4 × half-life, with a local mirror; <strong>arms</strong>
+  (<code>{key_prefix}:arms</code>): <code>a</code>, <code>b</code>, <code>chars</code>, <code>n</code> per <code>mode|kind</code>.</li>
+<li><strong>Meta-prior</strong> (<code>{key_prefix}:meta_prior</code>), when
+  <code>learning.meta_prior_enabled</code> (off by default): the mean of the weight
+  vectors the last pass <em>accepted</em>, written only once
+  <code>meta_prior_min_scopes</code> (3) scopes have accepted, under the snapshot's
+  schema. A cold scope starts its fit from it as a MAP prior instead of
+  from zero — the features that made a verified fix useful somewhere are
+  not unrelated here — and the ridge pulls it toward this scope's own
+  labels as they arrive. A pass that accepted nothing leaves the prior
+  alone; a prior of another schema or the wrong length reads as no prior.</li>
+</ul>
+<p>Publishing requires all three gates: <code>labelled &gt;= min_samples</code> (200),
+<code>holdout_auc &gt;= min_holdout_auc</code> (0.6), and weighted
+<code>evidence &gt;= min_evidence</code> (default 100). Any miss publishes a <strong>neutral</strong> snapshot —
+weights at zero, reads as <code>1.0</code> everywhere — and the log line says which gate
+refused (<code>too_few_labels</code>, <code>holdout_auc_below_floor</code>,
+<code>evidence_below_threshold</code>). "The learner did not run" and "the learner
+declined to publish" are two different sentences, and the report keeps them
+apart.</p>
+<p><code>learning.loss</code> names the objective the fit climbs: <code>pointwise</code> (the
+default) is the original likelihood, one judgement at a time; <code>pairwise</code> is
+RankNet's log-likelihood of the <strong>order</strong>, built from pairs of opposite
+judgements of the <em>same</em> request — the document a turn credited above the one
+it blamed — capped at 20 000 pairs and taken in a deterministic order, with
+the same ridge prior and backtracking. A corpus whose verdicts never
+contradict a request falls back to pointwise, and the fit report names which
+of the two ran. The holdout split is <strong>by session</strong>, not by sample
+(sample-level splits leak: the same session's injections share context),
+keeping at least one session on each side; a scope with a single session
+trains on all of it rather than scoring a model against itself. The ridge is corpus-scaled —
+<code>l2 × n / 100</code> (default <code>l2 = 32</code>) — so the prior keeps the same strength of
+belief at any sample size, and Newton steps are damped by backtracking on the
+penalized log-likelihood, because an undamped step from zero throws every
+weight (including the noise features') to <code>weight_clip</code> on a separable corpus.
+The exploration term is the Laplace standard deviation of the probability
+(delta method on the logistic link) computed with the true curvature
+<code>p (1 - p)</code> at the optimum, scaled by <code>explore_coeff</code> (0.25), and applied on
+<code>explore_rate</code> (0.1) of requests.</p>
+<h3 id="95-running-the-learner">9.5 Running the learner<a class="headerlink" href="#95-running-the-learner" title="link to this section">#</a></h3>
+<div class="codehilite"><pre><span></span><code>llm-router-agentic-kb-learner                       # one pass: drain, merge, fit, publish
+llm-router-agentic-kb-learner --scope webapp        # one scope
+llm-router-agentic-kb-learner --holdout 0.2 --seed 0
+llm-router-agentic-kb-learner --max-records 50000   # cap one pass&#39;s stream reads
+llm-router-agentic-kb-learner --window 20000        # corpus ceiling per scope
+llm-router-agentic-kb-learner --reset-cursor        # ignore the saved cursor
+llm-router-agentic-kb-learner --show                # print each touched scope&#39;s weights
+llm-router-agentic-kb-learner --arms                # print the bandit&#39;s view per (mode, kind)
+llm-router-agentic-kb-learner --bootstrap-git /path/to/repo --scope webapp
+                                                    # seed the scope from its fix commits
+</code></pre></div>
+
+<p>It needs Redis and nothing else — no engine, no embedder, no reranker — and it
+is not a daemon: a pass is a pass, which makes <code>cron</code> the natural supervisor.
+A pass takes a lock (<code>{prefix}:learner:lock</code>, <code>SET NX EX
+learning.lock_ttl_seconds</code>, default four hours) before it drains anything, and
+a pass that finds it held says so and exits without fitting: two overlapping
+passes would read the same cursor, publish over each other, and leave two
+histories with no record of which fit won. Release is compare-and-delete by
+the token the pass was given, so a pass that ran past its own TTL cannot
+delete the lock a later pass has since taken. <code>--force</code> writes past a held
+lock when an operator has decided the pass will not finish; <code>--lock-ttl</code>
+moves the crash window.
+It writes nothing to the engine and touches no policy: the policy's thresholds
+and source weights are never overwritten by a model; the model multiplies,
+the policy clamps. That clamp is the brake an operator can read in a diff.</p>
+<p>Two commands answer the cold start from the outside.
+<code>--bootstrap-git REPO_ROOT</code> (with <code>--bootstrap-limit</code> 50 and
+<code>--bootstrap-since &lt;git date&gt;</code>) reads the repository's fix commits — subjects
+matching <code>fix</code>, <code>bugfix</code>, <code>hotfix</code>, <code>repair</code>, <code>correct</code>, <code>revert</code> — and
+publishes one recipe per file each touched, through the same publisher the
+proxy uses, so re-running is a no-op; lockfile-only commits are skipped and a
+directory that is not a repository is nothing, not an error. It needs
+<code>--scope</code>: history is knowledge about <em>a</em> repository. The meta-prior
+(<code>learning.meta_prior_enabled</code>) covers the other direction — a scope with no
+history of its own starting from the scopes beside it — and neither is
+required: a scope with neither starts at zero and earns its weights the slow
+way.</p>
+<p>Learning is off by default (<code>learning.enabled: false</code>), and "off" is not
+"empty": the learner has <strong>no vote at all</strong> — it is not consulted, its
+snapshot is not read, and the static feedback counters keep their own
+multiplier — while <strong>the training log still runs</strong>. Collecting with learning
+off is the recommended first step: it costs one bounded stream write per
+settled turn, changes no ranking (not the counters, not the order), and is the
+corpus a later phase trains on.</p>
+<h3 id="96-measuring-the-learned-path-the-read_learned-replay">9.6 Measuring the learned path: the <code>read_learned</code> replay<a class="headerlink" href="#96-measuring-the-learned-path-the-read_learned-replay" title="link to this section">#</a></h3>
+<p>The same offline replay that measures the static layer
+(<code>knowledge/agentic_knowledge/evaluation.py</code>, the command
+<code>python -m llm_router_plugins.utils.knowledge.agentic_knowledge.evaluation
+--dataset …</code>) carries two learned variants, next to <code>no_kb</code>, <code>read</code> and
+<code>read_escalate</code>. <code>read_learned</code> walks the sessions in order with a real
+<code>LearningPolicy</code> in memory — one per <strong>scope</strong>, because the holdout split is
+by session and a corpus of one session has nothing to hold out — and the
+anti-leak rule stays a rule about time: the model a request may see was
+fitted on labels already earned when that request was scored, and on nothing
+earned later. The replay's gates are tighter than the deployment's
+(<code>min_samples: 12</code>, <code>min_evidence: 8.0</code>, <code>min_holdout_auc: 0.6</code>) because the
+question is "would the learned path have ranked better", not "is this dataset
+a statistically legal corpus"; determinism is kept with one seeded generator
+per scope and a clock that is a counter, so a model id built from the second
+a fit ran cannot move between two runs of the same dataset. A scope without
+labels yet reads the neutral snapshot, which reorders nothing, so the variant
+degrades to <code>read</code> rather than to a guess. <code>read_reputation</code> is the same
+walker with the learner's other two loops held back: the document's Beta
+posterior on its own, no fitted weights and no source arm, in a namespace of
+its own. It exists because a learned variant that loses ground says nothing
+about <strong>which</strong> of the three loops lost it, and the plan's phase-2 criterion
+is about the reputation loop alone: <code>reputation_uplift_vs_read</code> is that
+loop's number, and the difference between <code>model_uplift_vs_read</code> and it is
+what the fitted model and the arms add on top.</p>
+<p>What the report adds on top of the per-variant counters:</p>
+<ul>
+<li><code>model_uplift_vs_read</code> — <code>recipe_hit_rate(read_learned) −
+  recipe_hit_rate(read)</code>, with a bootstrap confidence interval resampled
+  <strong>by session</strong> (200 draws, fixed seed), because the turns of one session
+  are not independent evidence; one session reports a point and no interval,
+  and says so instead of inventing one.</li>
+<li><code>reputation_uplift_vs_read</code> — the same measurement for the reputation
+  variant: the phase-2 gate, read before a fitted model is worth its cost.</li>
+<li><code>char_efficiency</code> — <code>turns_saved / injected_chars_per_turn</code>: the number the
+  layer is actually being paid for, because knowledge costs tokens.</li>
+<li>a per-scope appendix: how many times the fit ran, how many times it was
+  accepted, which gates refused it, the last holdout AUC, and the model ids
+  it published along the way.</li>
+</ul>
+<p>The <code>no_kb</code> baseline is counted once for the whole report, not per variant,
+because it is the counterfactual the other variants are measured against —
+and <code>turns_saved</code> for any variant is the difference to that one baseline.</p>
+<h3 id="97-how-much-evidence-each-loop-needs">9.7 How much evidence each loop needs<a class="headerlink" href="#97-how-much-evidence-each-loop-needs" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>what</th>
+<th>roughly when it starts to matter</th>
+<th>what it does before that</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>document reputation</td>
+<td>~20–30 labels per scope</td>
+<td><code>1.0</code> under <code>min_observations</code>; the posterior is wide and the clamp holds it</td>
+</tr>
+<tr>
+<td>per-scope model</td>
+<td>~1 000 labels per scope</td>
+<td>a neutral snapshot is published; the layer is the static one</td>
+</tr>
+<tr>
+<td>source bandit</td>
+<td>~100 labels per arm</td>
+<td>the arm returns the policy weight from the JSON</td>
+</tr>
+</tbody>
+</table>
+<p>A scope with a few dozen labels is served mostly by the policy and the
+reputation; the model's share grows with the evidence, through the Laplace
+spread, rather than with a switch.</p>
+<h3 id="98-the-response-annotation-why-this-recipe-was-first">9.8 The response annotation: why this recipe was first<a class="headerlink" href="#98-the-response-annotation-why-this-recipe-was-first" title="link to this section">#</a></h3>
+<p>The read path answers from the response itself, not from a log nobody kept.
+<code>payload</code> carries a <code>learning</code> block whenever the layer ran: <code>enabled</code>, the
+serving <code>model_id</code>, the <code>holdout_auc</code> and <code>labelled</code> the snapshot was fitted
+with, the <code>range</code> the product is clamped to, the bandit's arm values, and —
+per candidate document — the multiplier it got and the three factors that
+made it:</p>
+<div class="codehilite"><pre><span></span><code>&quot;learning&quot;: {
+  &quot;enabled&quot;: true,
+  &quot;model_id&quot;: &quot;webapp:1763347200:1412:0.710&quot;,
+  &quot;holdout_auc&quot;: 0.71,
+  &quot;labelled&quot;: 1412,
+  &quot;range&quot;: [0.3, 1.5],
+  &quot;candidates&quot;: {
+    &quot;fixes/api-500.md&quot;: {&quot;mult&quot;: 1.31, &quot;rep&quot;: 1.2, &quot;model&quot;: 1.08, &quot;arm&quot;: 1.03, &quot;explore&quot;: false}
+  }
+}
+</code></pre></div>
+
+<p><code>mult = clamp(rep × model × arm)</code>: the document reputation (Beta posterior),
+the per-scope ranker (with the Laplace spread when the request drew
+exploration), and the source bandit's value-per-character for the candidate's
+<code>mode|kind</code>. A disabled deployment reports <code>enabled: false</code> and no <code>model_id</code>
+— the switch is visible next to the absence of a model, which is the point of
+treating a disabled learner as absent.</p>
+<h3 id="99-the-threshold-grid-llm-router-agentic-kb-tune">9.9 The threshold grid: <code>llm-router-agentic-kb-tune</code><a class="headerlink" href="#99-the-threshold-grid-llm-router-agentic-kb-tune" title="link to this section">#</a></h3>
+<p>The policy's own numbers — <code>min_similarity</code> (the retrieval floor),
+<code>strong_recipe_score</code>, <code>loop_threshold</code>, and a factor on each source's
+<code>weight</code> — are the operator's, and they stay the operator's: the command
+measures a grid, reports, and writes nothing to the policy file. It replays
+every point of the Cartesian product (the order is the order the operator
+named, so point 17 of the report is reproducible as a tuple) and reports the
+point that maximizes</p>
+<div class="codehilite"><pre><span></span><code>recipe_hit_rate − λ · injected_chars_per_turn
+</code></pre></div>
+
+<p>under two constraints the operator sets:
+<code>escalation_precision ≥ --precision-floor</code> (a missing floor is <code>1.0</code>, i.e.
+"only escalate when it is the loop") and, when named,
+<code>escalation_recall ≥ --recall-floor</code>. The recall is the share of the turns the
+dataset marks as loops that the point escalated on — the denominator belongs to
+the dataset, not to the point — and it exists because a precision floor on its
+own is satisfiable by doing nothing: a threshold high enough never escalates,
+never escalates wrongly, and reads as flawless on the one number the search was
+constrained by, while catching none of the loops it was shown. A dataset with no
+loops meets the recall floor by definition rather than reporting a zero.
+The selection is made on the calibration half and the holdout half is only
+measured: <code>--holdout-session</code> names the sessions the operator already keeps,
+<code>--holdout-fraction</code> splits them by a hash of <code>--seed</code> and the session id so
+two runs split the same way, and a fraction never eats the calibration. Every
+point carries what it earned on each half, and the report holds two delta
+tables — the one the grid was chosen on, and the one it was judged on —
+because a point selected on the sessions it reports has been fitted to them.
+With no holdout named the report says so rather than printing a column of
+zeros. The report is JSON + markdown with the winner and the deltas against
+the shipped policy on the same sessions, so a pull request can quote it:</p>
+<div class="codehilite"><pre><span></span><code>llm-router-agentic-kb-tune --dataset tests/data/eval.json \
+  --min-similarity 0.25 0.35 0.45 --strong-recipe-score 0.5 0.6 0.7 \
+  --loop-threshold 2 3 4 --weight-factor 0.8 1.0 1.2 \
+  --lambda 0.001 --precision-floor 0.8 \
+  [--recall-floor 0.5]     # of the dataset&#39;s loops, the share to escalate on
+  [--holdout-fraction 0.3] [--seed 11]   # or --holdout-session ID, repeatable
+  [--per-category-factors]   # one exponential grid per source category
+  [--search bayesian --evaluations 60]   # TPE walk instead of the full grid
+  [--write-policy]           # also write agentic_knowledge.tuned.json
+  [--output tune-report/]
+</code></pre></div>
+
+<p>A point that misses a floor is reported with the reason
+(<code>escalation precision below floor</code>, <code>escalation recall below floor</code>, or both)
+and is not selected; if no point is eligible the report says so and names the
+best of the ineligible rather than silently promoting one. The grid is deliberately small and explicit: a
+search that can find a better policy on the dataset it was searched on has
+found a policy that fits that dataset, and the holdout the operator keeps is
+the one thing it cannot see.</p>
+<p><code>--search bayesian</code> is for the space the grid cannot walk — more dimensions,
+or a replay too slow for a Cartesian product. It spends <code>--evaluations</code> (40)
+replays as a Tree-structured Parzen Estimator walk: eight uniform points
+first, each one after that proposed by the ratio of the Parzen density of
+the measurements that earned most to the density of the rest, ranked on the
+multi-criteria objective</p>
+<div class="codehilite"><pre><span></span><code>hit + 0.3 · recall − λ · chars − 1.5 · max(0, precision_floor − precision)
+</code></pre></div>
+
+<p>so a point under the precision floor pays a penalty that grows the further
+under it sits and no hit rate buys its way out. The walk is seeded by
+<code>--seed</code>: the same dataset, budget and seed propose the same points in the
+same order, because a report the search writes has to be checkable by anyone
+but the machine that wrote it. <code>--write-policy</code> writes the chosen point next
+to the report as <code>agentic_knowledge.tuned.json</code> — a proposal, with the
+numbers it claims, that the layer never reads; merging it into the policy is
+the operator's, and the diff is against the evidence the report carries.</p>
+<h3 id="910-the-scoreboards-view-of-the-learned-state">9.10 The scoreboard's view of the learned state<a class="headerlink" href="#910-the-scoreboards-view-of-the-learned-state" title="link to this section">#</a></h3>
+<p><code>llm-router-agentic-kb-stats --learning</code> reads, per scope: the model in
+force (<code>model_id</code>, holdout AUC, labelled, when it was trained), the history a
+rollback could reach (with each row's own AUC and sample count), the corpus
+it rests on (the label store's counts), the bandit's arms, and the
+self-reinforcement monitors of the training log — the documents with the
+most exposures and the heaviest of them — so the operator can see a
+document's reputation and the model that serves it from one command. The
+scoreboard rows themselves are unchanged; <code>--learning</code> adds a <code>learning</code>
+block to <code>--json</code> for a dashboard to consume.</p>
+<p>Two of the numbers in that block are there to be read over time rather than
+once. The corpus carries a <strong>per-feature mean and standard deviation</strong> over the
+labelled rows: the shape of the input the next fit will read, which is the only
+way "the fit refuses because the input moved" becomes a checkable claim, and a
+feature with a standard deviation of <code>0</code> is one the fit prunes before it starts.
+The log carries its <strong>explored share</strong> — the records whose ranking drew the
+model's spread instead of taking its mean — because a greedy vote is one the
+policy already serving would have cast anyway, and a corpus made of nothing else
+tells a fit what the current model believes, not what is true. Both are read off
+the window the stream still holds, which is bounded by design and is exactly the
+window the next fit sees.</p>
+<hr />
+<h2 id="10-what-is-never-learned">10. What is never learned<a class="headerlink" href="#10-what-is-never-learned" title="link to this section">#</a></h2>
+<ul>
+<li><strong>No model weights are updated anywhere in the routing path.</strong> The
+  embedding checkpoint is loaded, never fine-tuned; the heuristic weights, the
+  mode table and every threshold come from configuration.</li>
+<li><strong>No online learning from outcomes in routing.</strong> A routing decision is never
+  scored by what happened next; there is no reward, no bandit and no gradient
+  on the Codex cascade. The only online state is the session memory of §8,
+  and it decays by TTL rather than by evidence.</li>
+<li><strong>No feedback from the answer's quality.</strong> Evaluating answer quality, token
+  cost or provider latency across the mapped models requires a separate
+  generation experiment; nothing in the router measures it.</li>
+<li><strong>No automatic reconfiguration.</strong> No loop writes a config file, restarts a
+  worker, or rebuilds an index. Calibration produces artefacts; a human ships
+  them. <code>llm-router-agentic-kb-tune</code> (§9.9) is the same discipline for the
+  knowledge policy: it replays, ranks and reports, and never edits the file it
+  measured against — a tune that rewrote the policy it scored has already
+  answered its own question.</li>
+<li><strong>No unbounded authority for a learned number.</strong> Every learned multiplier is
+  clamped to a configured range, and the policy's own thresholds stay the
+  operator's. A model's snapshot is refused outright when its <code>features</code> do
+  not match this build's <code>FEATURE_NAMES</code>, and a rollback refuses an id that
+  is not in the history it could honestly restore.</li>
+<li><strong>No cross-installation learning.</strong> Session keys are namespaced per
+  installation; knowledge scopes are per repository; nothing aggregates across
+  deployments.</li>
+<li><strong><code>agentic_routing_claude_code</code> learns nothing.</strong> Its mapping from Claude
+  Code tier aliases to gateway models is static configuration, matched on the
+  model name alone.</li>
+</ul>
+<hr />
+<h2 id="11-operating-it">11. Operating it<a class="headerlink" href="#11-operating-it" title="link to this section">#</a></h2>
+<h3 id="111-which-change-requires-which-action">11.1 Which change requires which action<a class="headerlink" href="#111-which-change-requires-which-action" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Rebuild the index?</th>
+<th>Re-run calibration?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threshold</code>, <code>min_margin</code>, <code>min_margin_relative</code></td>
+<td>no</td>
+<td>selection is exactly this — calibration grid, then holdout</td>
+</tr>
+<tr>
+<td><code>top_k</code>, <code>chunk_size</code>, <code>chunk_overlap</code></td>
+<td>chunking: yes; <code>top_k</code>: no</td>
+<td>yes, the ranking shape moves</td>
+</tr>
+<tr>
+<td>a mode <code>description</code> or <code>examples</code></td>
+<td><strong>yes</strong> (new versioned <code>PERSIST_DIR</code>)</td>
+<td>yes, and never copy holdout prompts into examples</td>
+</tr>
+<tr>
+<td>the set of indexed modes</td>
+<td><strong>yes</strong></td>
+<td>yes; the evaluator refuses an index missing configured targets</td>
+</tr>
+<tr>
+<td>the embedding model</td>
+<td><strong>yes</strong> (dimension check rebuilds, but a same-dimension swap will not be caught — use a new directory)</td>
+<td>yes, absolutely: thresholds are model-specific</td>
+</tr>
+<tr>
+<td>heuristic keywords/phrases/patterns, <code>heuristic_min_score</code>, <code>heuristic_min_margin</code></td>
+<td>no</td>
+<td>run <code>--no-semantic</code> first, then the full report</td>
+</tr>
+<tr>
+<td>memory policy (<code>MEMORY_*</code>)</td>
+<td>no</td>
+<td><code>stateful</code> variant in the report is the measurement</td>
+</tr>
+<tr>
+<td>mode → <code>model_name</code> mapping</td>
+<td>no</td>
+<td>mode metrics are unchanged by construction; only the model appendix moves</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-reading-a-decision">11.2 Reading a decision<a class="headerlink" href="#112-reading-a-decision" title="link to this section">#</a></h3>
+<p>One log line per routed request carries the whole story:</p>
+<div class="codehilite"><pre><span></span><code>Codex routing: mode=test source=heuristic model=qwen/Qwen3.8-27B similarity=0.800 class=main reason=… evidence=command memory=hit semantic=accepted
+</code></pre></div>
+
+<p>and <code>payload["routing"]</code> carries the same fields plus the diagnostics of
+§5.4. <code>source</code> says which layer learned enough to answer; <code>semantic</code> says what
+the ranking supported even when it did not win; <code>memory</code> says whether the
+session's continuity contributed. The cheapest health check on a deployment is
+the distribution of <code>source</code> and <code>fallback_reasons</code> — the same two counters the
+evaluator reports.</p>
+<h3 id="113-costs-and-failure-modes-to-expect">11.3 Costs and failure modes to expect<a class="headerlink" href="#113-costs-and-failure-modes-to-expect" title="link to this section">#</a></h3>
+<ul>
+<li><strong>Semantic startup is expensive, per process</strong>: the embedding model loads on
+  CPU, roughly 25 s of startup in the recorded runs (<code>initialization_ms</code> in
+  every report). A persisted index skips the encoding of the corpus, not the
+  model load.</li>
+<li><strong>Query cost is bounded</strong>: at most <code>MAX_QUERY_WINDOWS = 4</code> embedding passes
+  for an over-length section, one FAISS lookup per request, and the lookup is
+  skipped entirely whenever a deterministic layer answered.</li>
+<li><strong>A missing <code>faiss</code> / <code>sentence_transformers</code> install disables semantics and
+  nothing else</strong> (<code>_MISSING_DEPENDENCIES_MESSAGE</code> names the env var to set
+  explicitly instead); the deterministic cascade is a supported production
+  configuration, not a degraded one.</li>
+<li><strong>Redis down is a <code>miss</code></strong>, never an error: routing continues statelessly.</li>
+<li><strong>The 73-case corpus is a regression starting point, not statistical proof.</strong>
+  It is small, and the holdout has been seen before; read the per-mode
+  confusion and transition counters, not just the accuracy headline.</li>
+</ul>
+<h3 id="114-where-to-look-for-each-piece">11.4 Where to look for each piece<a class="headerlink" href="#114-where-to-look-for-each-piece" title="link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>index build/save/load, chunking, query windows, aggregation</td>
+<td><code>../embedder.py</code></td>
+</tr>
+<tr>
+<td>cascade order, carried phase/decision, confidence semantics</td>
+<td><code>codex/classifier.py</code></td>
+</tr>
+<tr>
+<td>cosine acceptance rule, section budgets, ranking validation</td>
+<td><code>codex/semantic.py</code></td>
+</tr>
+<tr>
+<td>keyword scoring, negation, deduplication, ties</td>
+<td><code>codex/scoring.py</code></td>
+</tr>
+<tr>
+<td>phase evidence taxonomy and activity description</td>
+<td><code>codex/phase.py</code>, <code>codex/phase_config.py</code></td>
+</tr>
+<tr>
+<td>payload normalization, request classes, metadata locations</td>
+<td><code>codex/payload.py</code></td>
+</tr>
+<tr>
+<td>config loading, env overrides, validation, linting</td>
+<td><code>codex/config.py</code></td>
+</tr>
+<tr>
+<td>session memory, keys, CAS script, decision hints, statuses</td>
+<td><code>codex/state.py</code></td>
+</tr>
+<tr>
+<td>replay, metrics, splits, baseline comparison, report metadata</td>
+<td><code>codex/evaluation.py</code></td>
+</tr>
+<tr>
+<td>the grid and its selection rule</td>
+<td><code>../../../../scripts/codex-tune-eval.sh</code></td>
+</tr>
+<tr>
+<td>corpus, provenance and labelling rules</td>
+<td><code>../../../../tests/data/codex_routing_quality.json</code></td>
+</tr>
+<tr>
+<td>recorded-traffic pipeline</td>
+<td><code>../../../../scripts/plugins/auto_codex/eval/</code></td>
+</tr>
+<tr>
+<td>the full calibration guide</td>
+<td><code>codex/CODEX_EVAL_HOWTO_PL.md</code>, <code>codex/CODEX_EVAL_HOWTO_EN.md</code></td>
+</tr>
+<tr>
+<td>the learned path (reputation, ranker, bandit, stream, corpus, snapshot, history, rollback)</td>
+<td><code>../../knowledge/agentic_knowledge/learning.py</code></td>
+</tr>
+<tr>
+<td>the learner process (<code>--report</code>, <code>--show</code>, <code>--arms</code>, <code>--history</code>, <code>--rollback</code>)</td>
+<td><code>../../../../llm_router_plugins/cli/plugins/utils/agentic_knowledge/learner.py</code></td>
+</tr>
+<tr>
+<td>label grading on the settle path</td>
+<td><code>../../knowledge/agentic_knowledge/plugin.py</code></td>
+</tr>
+<tr>
+<td>the counterfactual replay and its five variants (<code>no_kb</code>, <code>read</code>, <code>read_escalate</code>, <code>read_learned</code>, <code>read_reputation</code>), the uplift bootstrap, <code>char_efficiency</code></td>
+<td><code>../../knowledge/agentic_knowledge/evaluation.py</code></td>
+</tr>
+<tr>
+<td>the threshold grid and its objective/constraint</td>
+<td><code>../../../../llm_router_plugins/cli/plugins/utils/agentic_knowledge/tune.py</code></td>
+</tr>
+<tr>
+<td>the scoreboard and <code>--learning</code></td>
+<td><code>../../../../llm_router_plugins/cli/plugins/utils/agentic_knowledge/stats.py</code></td>
+</tr>
+<tr>
+<td>the learning policy in the JSON (<code>enabled</code>, gates, bounds)</td>
+<td><code>../../../resources/knowledge/agentic_knowledge.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tests that pin the behaviour described here:
+<code>tests/test_codex_routing_quality.py</code> (evaluation plumbing and the per-case
+regression rule, without loading a model),
+<code>tests/test_codex_semantic_ranking.py</code> (the acceptance rule),
+<code>tests/test_codex_routing_state.py</code> and <code>tests/test_codex_memory_configuration.py</code>
+(memory semantics, CAS, conflicts, statuses),
+<code>tests/test_codex_routing_phase.py</code> (evidence taxonomy),
+<code>tests/test_agentic_routing_codex.py</code> (plugin contract, fail-open, annotation),
+<code>tests/test_codex_tune_eval_script.py</code> (the grid's selection discipline),
+and for the learned path next door:
+<code>tests/test_agentic_knowledge_learning.py</code> (the learners, the gates, fail-open,
+no content in a training record),
+<code>tests/test_agentic_knowledge_learning_plugin.py</code> and
+<code>tests/test_agentic_knowledge_learning_integration.py</code> (grading on the settle
+path, the annotation, Redis-backed feedback),
+<code>tests/test_agentic_knowledge_assembler.py</code> (the per-candidate multiplier and
+its detail),
+<code>tests/test_agentic_knowledge_evaluation.py</code> (the <code>read_learned</code> and
+<code>read_reputation</code> replays, the uplift intervals, <code>char_efficiency</code>),
+<code>tests/test_agentic_knowledge_metrics.py</code> (the <code>--learning</code> view),
+<code>tests/test_agentic_knowledge_tune.py</code> (the objective, the constraint, and
+that nothing writes the policy).</p></article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="codex/codex-eval-howto-pl.html"><span class="dir">&larr; previous</span><span class="pt">Kalibracja i ewaluacja routingu Codexa</span></a><a class="next" href="../semantic-biencoder/index.html"><span class="dir">next &rarr;</span><span class="pt">Semantic BiEncoder Routing (semanticbiencoderrouting)</span></a></nav>
+<footer class="doc-meta">
+<div class="meta-row"><span class="meta-k">repository</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router-plugins">llm-router-plugins</a></div>
+<div class="meta-row"><span class="meta-k">source</span><a class="mono" href="https://github.com/radlab-dev-group/llm-router-plugins/blob/v0.1.10/llm_router_plugins/utils/routing/agentic_routing/README_LEARNING.md">llm_router_plugins/utils/routing/agentic_routing/README_LEARNING.md</a></div>
+<div class="meta-row"><span class="meta-k">last commit</span><time datetime="2026-11-21T18:59:49+01:00"><a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/d7bfa9c">2026-11-21</a></time></div>
+<div class="meta-row"><span class="meta-k">built from</span><span class="mono"><a href="https://github.com/radlab-dev-group/llm-router-plugins/tree/v0.1.10">v0.1.10</a>&nbsp;@&nbsp;<a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/d7bfa9c">d7bfa9c</a></span></div>
+<p class="hint">Generated from the Markdown file in the repository: commit a change and the next build republishes it.</p>
+</footer>
+<footer class="foot"><div class="foot-inner">
+<span class="mono">llm-router &middot; docs are generated from the repository by <code>tools/build_docs.py</code></span>
+<span class="mono"><a href="https://github.com/radlab-dev-group/llm-router-plugins/tree/v0.1.10">0.1.10</a> @ <a href="https://github.com/radlab-dev-group/llm-router-plugins/commit/d7bfa9c">d7bfa9c</a></span>
+<span class="mono"><a href="../../../../../../../privacy.html">privacy</a> &middot; <a href="../../../../../../../privacy.html#cookies" data-consent-open>cookie settings</a></span>
+</div></footer>
+</main>
+<aside class="dtoc" id="dtoc"><h2 class="toc-title">on this page</h2><div class="toc-body"><ul><li><a href="#1-what-learning-means-in-this-codebase">1. What &quot;learning&quot; means in this codebase</a></li><li><a href="#2-where-the-data-comes-from">2. Where the data comes from</a><ul><li><a href="#21-the-mode-table-the-training-corpus-of-the-semantic-layer">2.1 The mode table (the &quot;training corpus&quot; of the semantic layer)</a></li><li><a href="#22-the-labelled-evaluation-corpus">2.2 The labelled evaluation corpus</a></li><li><a href="#23-recorded-traffic-unlabelled-for-regression-and-case-mining">2.3 Recorded traffic (unlabelled, for regression and case mining)</a></li><li><a href="#24-live-traffic-the-knowledge-learned-path-only">2.4 Live traffic (the knowledge learned path only)</a></li></ul></li><li><a href="#3-the-configuration-that-is-the-model">3. The configuration that is the model</a><ul><li><a href="#31-the-decision-parameters-what-calibration-can-move">3.1 The decision parameters (what calibration can move)</a></li><li><a href="#32-environment-overrides">3.2 Environment overrides</a></li><li><a href="#33-the-session-memory-policy">3.3 The session-memory policy</a></li></ul></li><li><a href="#4-the-training-step-building-the-faiss-index">4. The &quot;training&quot; step: building the FAISS index</a><ul><li><a href="#41-saving-the-model-the-index">4.1 Saving the model (the index)</a></li></ul></li><li><a href="#5-inference-how-one-request-is-decided">5. Inference: how one request is decided</a><ul><li><a href="#51-the-cascade">5.1 The cascade</a></li><li><a href="#52-what-goes-into-the-embedding">5.2 What goes into the embedding</a></li><li><a href="#53-the-balanced-ranking">5.3 The balanced ranking</a></li><li><a href="#54-the-acceptance-rule">5.4 The acceptance rule</a></li></ul></li><li><a href="#6-the-calibration-loop-the-only-place-parameters-are-learned-from-data">6. The calibration loop: the only place parameters are learned from data</a><ul><li><a href="#61-variants">6.1 Variants</a></li><li><a href="#62-metrics">6.2 Metrics</a></li><li><a href="#63-the-command">6.3 The command</a></li><li><a href="#64-the-automated-grid-scriptscodex-tune-evalsh">6.4 The automated grid: scripts/codex-tune-eval.sh</a></li></ul></li><li><a href="#7-the-human-calibration-procedure">7. The human calibration procedure</a></li><li><a href="#8-online-learning-the-session-memory">8. Online learning: the session memory</a><ul><li><a href="#81-why-it-exists">8.1 Why it exists</a></li><li><a href="#82-identity-what-one-memory-belongs-to">8.2 Identity: what one memory belongs to</a></li><li><a href="#83-what-a-record-holds-and-what-it-never-holds">8.3 What a record holds (and what it never holds)</a></li><li><a href="#84-how-a-write-is-made-safe">8.4 How a write is made safe</a></li><li><a href="#85-what-the-memory-may-and-may-not-do">8.5 What the memory may and may not do</a></li><li><a href="#86-the-carried-decision-the-second-faster-loop">8.6 The carried decision (the second, faster loop)</a></li><li><a href="#87-failure-behaviour">8.7 Failure behaviour</a></li></ul></li><li><a href="#9-the-learned-path-next-door-where-labels-come-from-and-what-fits-them">9. The learned path next door: where labels come from and what fits them</a><ul><li><a href="#91-the-three-learners">9.1 The three learners</a></li><li><a href="#92-the-features-the-training-data-field-by-field">9.2 The features (the training data, field by field)</a></li><li><a href="#93-the-labels-how-traffic-becomes-a-target">9.3 The labels (how traffic becomes a target)</a></li><li><a href="#94-where-the-corpus-lives-and-what-it-takes-to-publish">9.4 Where the corpus lives, and what it takes to publish</a></li><li><a href="#95-running-the-learner">9.5 Running the learner</a></li><li><a href="#96-measuring-the-learned-path-the-read_learned-replay">9.6 Measuring the learned path: the read_learned replay</a></li><li><a href="#97-how-much-evidence-each-loop-needs">9.7 How much evidence each loop needs</a></li><li><a href="#98-the-response-annotation-why-this-recipe-was-first">9.8 The response annotation: why this recipe was first</a></li><li><a href="#99-the-threshold-grid-llm-router-agentic-kb-tune">9.9 The threshold grid: llm-router-agentic-kb-tune</a></li><li><a href="#910-the-scoreboards-view-of-the-learned-state">9.10 The scoreboard&#x27;s view of the learned state</a></li></ul></li><li><a href="#10-what-is-never-learned">10. What is never learned</a></li><li><a href="#11-operating-it">11. Operating it</a><ul><li><a href="#111-which-change-requires-which-action">11.1 Which change requires which action</a></li><li><a href="#112-reading-a-decision">11.2 Reading a decision</a></li><li><a href="#113-costs-and-failure-modes-to-expect">11.3 Costs and failure modes to expect</a></li><li><a href="#114-where-to-look-for-each-piece">11.4 Where to look for each piece</a></li></ul></li></ul></div></aside>
+</div>
+</body>
+</html>
